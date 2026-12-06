@@ -12,16 +12,26 @@ import {
 import { useBoardAudio, type BoardSound } from '@/composables/useBoardAudio'
 import { useLichessTablebase } from '@/composables/useLichessTablebase'
 import { useLocale } from '@/composables/useLocale'
+import { useMaia3Policy } from '@/composables/useMaia3Policy'
 import {
-  TEMPERATURE,
-  TEMPERATURE_PAWNLESS_FIRST_TRY,
-  TEMPERATURE_PAWNLESS_RETRY,
+  useSelectorAblations,
+  type SelectorAblationMoves,
+} from '@/composables/useSelectorAblations'
+import { useDebugSettings } from '@/composables/useDebugSettings'
+import {
+  PRODUCTION_TUNING,
+  SELECTOR_ABLATION_NAMES,
+  type SelectorAblation,
+  selectionTemperature,
   useMoveSelector,
   type MoveSelectionResult,
 } from '@/composables/useMoveSelector'
 import { evaluatePuzzleGoal } from '@/utils/puzzleEvaluation'
 import { isAutoDraw, isAutoWin, type AutoResolveContext } from '@/utils/autoResolve'
-import { hasPawnsOnBoard } from '@/utils/chess'
+import {
+  SELECTOR_ABLATION_ARROW_COLORS,
+  selectorAblationBrush,
+} from '@/utils/selectorAblationArrows'
 import { useUserProfileStore } from '@/stores/userProfile'
 import { eloOf, useExercisesStore } from '@/stores/exercises'
 import type { BoardHistoryEntry, BoardSnapshot } from '@/utils/trainingSessionState'
@@ -87,6 +97,39 @@ const SQUARE_TINT_ALPHA = 0.5
 const ARROW_TAIL_INSET = 0.15 // origin end (Chessground starts it exactly at the centre)
 const ARROW_HEAD_INSET = 0.15 // destination end (on top of Chessground's small built-in margin)
 
+// The analysis arrows, each with its own brush. Several of them often point along the same
+// move, and drawn exactly on top of each other only the last one would show; instead each
+// one on an already-taken move is shifted sideways a little further, like a stack of cards,
+// in this order from the bottom of the stack up.
+const ANALYSIS_ARROW_BRUSHES = {
+  engineBest: { key: 'eb', color: '#6b7280' },
+  tablebaseBest: { key: 'tb', color: '#e6c200' },
+  ...Object.fromEntries(
+    SELECTOR_ABLATION_NAMES.map((ablation, i) => [
+      selectorAblationBrush(ablation),
+      { key: `sa${i}`, color: SELECTOR_ABLATION_ARROW_COLORS[ablation] },
+    ]),
+  ),
+  moveHover: { key: 'mh', color: '#22c55e' },
+}
+const ANALYSIS_ARROW_STACK_RANKS = new Map(
+  Object.values(ANALYSIS_ARROW_BRUSHES).map((brush, rank) => [brush.key, rank]),
+)
+// Hovering a move that already has an arrow highlights that arrow instead of drawing the
+// hover arrow over it: fully opaque, with a glow around it
+const HIGHLIGHTED_ARROW_GLOW = '#ffffff'
+// Sideways shift per stacked arrow, in board squares — about half an arrow's width
+const ANALYSIS_ARROW_STACK_OFFSET = 0.07
+
+// Selections agreeing on a move share one arrow, wider and opaque, striped in their colours.
+// Chessground's stroke is lineWidth / 64 board squares wide (its svg.js `lineWidth`), and the
+// arrowhead marker is drawn in units of that stroke width.
+const MERGED_ARROW_LINE_WIDTH = 14
+const MERGED_ARROW_STROKE_WIDTH = MERGED_ARROW_LINE_WIDTH / 64
+const MERGED_ARROW_STRIPE_WIDTH = 0.09 // board squares
+// Stripes run at this angle across the arrow, in the shaft and the head alike
+const MERGED_ARROW_STRIPE_ANGLE = 45
+
 const props = defineProps<{
   fen: string
   analysisSettings: AnalysisSettings
@@ -101,6 +144,7 @@ const emit = defineEmits<{
   'game-over': [result: GameResult]
   'goal-evaluated': [isOutsideGoal: boolean, wasAlreadyOutsideGoal: boolean]
   'analysis-update': [lines: EngineLine[], tablebaseResult: TablebaseResult | null, fen: string]
+  'ablation-update': [moves: SelectorAblationMoves, fen: string]
 }>()
 
 const boardEl = ref<HTMLElement | null>(null)
@@ -119,7 +163,10 @@ const engine = useStockfishEngine()
 const boardAudio = useBoardAudio()
 const { t } = useLocale()
 const tablebase = useLichessTablebase()
-const moveSelector = useMoveSelector()
+const maia3Policy = useMaia3Policy()
+const moveSelector = useMoveSelector(engine, PRODUCTION_TUNING, maia3Policy)
+const selectorAblations = useSelectorAblations(engine, maia3Policy)
+const { showSelectorAblations } = useDebugSettings()
 
 const historyEntries = ref<HistoryEntry[]>([])
 const historyIndex = ref(0)
@@ -378,6 +425,75 @@ function insetUserArrow(line: SVGLineElement): void {
   line.setAttribute('y2', String(y2 - unitY * head))
 }
 
+// The sideways direction a stack of arrows along this line fans out in: perpendicular to
+// it, towards the top of the screen (or to the right, for a vertical arrow)
+function stackDirection(dx: number, dy: number): [number, number] {
+  const length = Math.hypot(dx, dy)
+  const [normalX, normalY] = [-dy / length, dx / length]
+  const pointsUpOrRight = normalY < 0 || (normalY === 0 && normalX > 0)
+  return pointsUpOrRight ? [normalX, normalY] : [-normalX, -normalY]
+}
+
+// By the brush key the marker is named after, ignoring what merged (`sa<indexes>_<move>`) and
+// highlighted (`…h`) brushes add to it, so those rank with the brush they derive from
+function analysisArrowStackRank(marker: string): number | undefined {
+  const baseKey = marker.match(/^url\(#arrowhead-(eb|tb|mh|sa\d+)/)?.[1]
+  return baseKey === undefined ? undefined : ANALYSIS_ARROW_STACK_RANKS.get(baseKey)
+}
+
+// Chessground fills an arrowhead with its brush's colour, which for a merged arrow is the
+// shaft's stripe pattern — drawn in the marker's own units, a stroke width each, it would
+// come out several times too coarse. The head gets a pattern of its own, scaled to match.
+function stripeMergedArrowHeads(shapesSvg: Element): void {
+  for (const marker of shapesSvg.querySelectorAll('defs marker')) {
+    const indexes = marker.getAttribute('cgKey')?.match(/^sa([\d-]+)_/)?.[1]
+    const path = marker.querySelector('path')
+    if (!indexes || !path) continue
+    const fill = `url(#${mergedArrowHeadPatternId(indexes)})`
+    if (path.getAttribute('fill') !== fill) path.setAttribute('fill', fill)
+  }
+}
+
+// Chessground draws each shape as a <g> around a <line>, appending new ones and keeping the
+// rest as they are — so the stack is re-derived from the DOM after every change: each arrow
+// shifted one level per arrow below it on the same move, and the <g>s put in stack order so
+// the top of the stack is drawn last. Nothing is touched that is already right, which also
+// keeps the observer that calls this from feeding on its own changes.
+function stackAnalysisArrows(shapesGroup: Element): void {
+  const arrows = [...shapesGroup.children]
+    .flatMap((group) => {
+      // A highlighted arrow's glow is a blurred copy drawn first; the arrow itself is last
+      const line = [...group.querySelectorAll('line')].at(-1)
+      const rank = analysisArrowStackRank(line?.getAttribute('marker-end') ?? '')
+      return line && rank !== undefined ? [{ group, line, rank }] : []
+    })
+    .sort((a, b) => a.rank - b.rank)
+
+  const arrowsAlongMove = new Map<string, number>()
+  for (const { group, line } of arrows) {
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((name) =>
+      Number(line.getAttribute(name)),
+    ) as [number, number, number, number]
+    const move = [x1, y1, x2, y2].map((coordinate) => coordinate.toFixed(2)).join(',')
+    const level = arrowsAlongMove.get(move) ?? 0
+    arrowsAlongMove.set(move, level + 1)
+    const [offsetX, offsetY] = stackDirection(x2 - x1, y2 - y1).map(
+      (component) => component * ANALYSIS_ARROW_STACK_OFFSET * level,
+    ) as [number, number]
+    const transform = level === 0 ? null : `translate(${offsetX},${offsetY})`
+    if (group.getAttribute('transform') !== transform) {
+      if (transform === null) group.removeAttribute('transform')
+      else group.setAttribute('transform', transform)
+    }
+  }
+
+  const children = [...shapesGroup.children]
+  const isInStackOrder = arrows.every(
+    ({ group }, i) => i === 0 || children.indexOf(arrows[i - 1]!.group) < children.indexOf(group),
+  )
+  if (!isInStackOrder) for (const { group } of arrows) shapesGroup.appendChild(group)
+}
+
 function observeUserArrows(): void {
   arrowInsetObserver?.disconnect()
   const shapesGroup = boardEl.value?.querySelector('.cg-shapes g')
@@ -390,6 +506,8 @@ function observeUserArrows(): void {
         if (line instanceof SVGLineElement) insetUserArrow(line)
       }
     }
+    stackAnalysisArrows(shapesGroup)
+    if (shapesGroup.parentElement) stripeMergedArrowHeads(shapesGroup.parentElement)
   })
   arrowInsetObserver.observe(shapesGroup, { childList: true })
 }
@@ -424,6 +542,99 @@ function shouldQueryTablebase(fen: string): boolean {
 const bestEngineMoveUci = ref<string | null>(null)
 const bestTablebaseMoveUci = ref<string | null>(null)
 const hoveredMoveUci = ref<string | null>(null)
+const ablationMoves = ref<SelectorAblationMoves>({})
+
+const shownSelectorAblations = computed<SelectorAblation[]>(() =>
+  showSelectorAblations.value ? props.analysisSettings.selectorAblations : [],
+)
+
+interface AblationArrow {
+  uci: string
+  ablations: SelectorAblation[]
+}
+
+// One arrow per move, carrying every selection that would play it
+const ablationArrows = computed<AblationArrow[]>(() => {
+  const ablationsByMove = new Map<string, SelectorAblation[]>()
+  for (const ablation of shownSelectorAblations.value) {
+    const uci = ablationMoves.value[ablation]
+    if (uci) ablationsByMove.set(uci, [...(ablationsByMove.get(uci) ?? []), ablation])
+  }
+  return [...ablationsByMove].map(([uci, ablations]) => ({ uci, ablations }))
+})
+
+function ablationIndexes(ablations: SelectorAblation[]): string {
+  return ablations.map((ablation) => SELECTOR_ABLATION_NAMES.indexOf(ablation)).join('-')
+}
+
+function mergedArrowPatternId({ uci, ablations }: AblationArrow): string {
+  return `ablation-stripes-${ablationIndexes(ablations)}-${uci}`
+}
+
+function mergedArrowHeadPatternId(indexes: string): string {
+  return `ablation-head-stripes-${indexes}`
+}
+
+// The move's direction on screen, in degrees. Stripes look the same turned half a circle,
+// so the board's orientation doesn't matter.
+function screenAngleOf(uci: string): number {
+  const fileDelta = uci.charCodeAt(2) - uci.charCodeAt(0)
+  const rankDelta = uci.charCodeAt(3) - uci.charCodeAt(1)
+  return (Math.atan2(-rankDelta, fileDelta) * 180) / Math.PI
+}
+
+interface StripePattern {
+  id: string
+  colors: string[]
+  stripeWidth: number
+  rotation: number
+}
+
+// Shaft patterns are laid in board space, so each is turned to its own arrow's direction;
+// a head pattern is drawn in its marker's space, which already follows the arrow
+const mergedArrowStripePatterns = computed<StripePattern[]>(() => {
+  const merged = ablationArrows.value.filter((arrow) => arrow.ablations.length > 1)
+  const colorsOf = (arrow: AblationArrow): string[] =>
+    arrow.ablations.map((ablation) => SELECTOR_ABLATION_ARROW_COLORS[ablation])
+  const shafts = merged.map((arrow) => ({
+    id: mergedArrowPatternId(arrow),
+    colors: colorsOf(arrow),
+    stripeWidth: MERGED_ARROW_STRIPE_WIDTH,
+    rotation: screenAngleOf(arrow.uci) + MERGED_ARROW_STRIPE_ANGLE,
+  }))
+  const heads = new Map(
+    merged.map((arrow) => {
+      const id = mergedArrowHeadPatternId(ablationIndexes(arrow.ablations))
+      return [
+        id,
+        {
+          id,
+          colors: colorsOf(arrow),
+          stripeWidth: MERGED_ARROW_STRIPE_WIDTH / MERGED_ARROW_STROKE_WIDTH,
+          rotation: MERGED_ARROW_STRIPE_ANGLE,
+        },
+      ]
+    }),
+  )
+  return [...shafts, ...heads.values()]
+})
+
+// A selection alone keeps its own brush; a merged arrow gets one made up on the spot, since
+// which selections end up agreeing is only known once they have answered
+function ablationArrowBrush(arrow: AblationArrow): string {
+  const [onlyAblation] = arrow.ablations
+  if (arrow.ablations.length === 1 && onlyAblation) return selectorAblationBrush(onlyAblation)
+  const name = mergedArrowPatternId(arrow)
+  if (cg && !cg.state.drawable.brushes[name]) {
+    cg.state.drawable.brushes[name] = {
+      key: `sa${ablationIndexes(arrow.ablations)}_${arrow.uci}`,
+      color: `url(#${name})`,
+      opacity: 1,
+      lineWidth: MERGED_ARROW_LINE_WIDTH,
+    }
+  }
+  return name
+}
 
 // The tablebase only speaks authoritatively when it classifies every legal move. An
 // 'unknown' overall category means at least one move is off-tablebase (e.g. 8-piece
@@ -434,37 +645,66 @@ function authoritativeTablebaseBestUci(result: TablebaseResult | null): string |
   return result.moves[0]?.uci ?? null
 }
 
-function uciToShape(uci: string, brush: string): DrawShape | null {
+function uciToShape(uci: string, brush: string, highlighted = false): DrawShape | null {
   if (uci.length < 4) return null
-  return { orig: uci.slice(0, 2) as Key, dest: uci.slice(2, 4) as Key, brush }
+  const shape: DrawShape = { orig: uci.slice(0, 2) as Key, dest: uci.slice(2, 4) as Key, brush }
+  return highlighted ? { ...shape, modifiers: { hilite: HIGHLIGHTED_ARROW_GLOW } } : shape
 }
 
-// Best-engine and best-tablebase arrows are hidden while their move is the
-// hovered move so the green hover arrow isn't drawn on top of them.
+// The brush's fully opaque twin, registered on first use
+function highlightedBrush(name: string): string {
+  const base = cg?.state.drawable.brushes[name]
+  const highlightedName = `${name}-highlighted`
+  if (cg && base && !cg.state.drawable.brushes[highlightedName]) {
+    cg.state.drawable.brushes[highlightedName] = { ...base, key: `${base.key}h`, opacity: 1 }
+  }
+  return highlightedName
+}
+
+// While the move selections are shown, they replace the engine and tablebase arrows
+// altogether. Hovering a move that already has arrows highlights them; only a move without
+// one gets the hover arrow. Arrows that still share a move (the engine's and the
+// tablebase's) are fanned out by stackAnalysisArrows rather than drawn over each other.
 function updateAutoShapes(): void {
   if (!cg) return
   const { showBestArrow, showTablebaseArrow } = props.analysisSettings
+  const showingSelections = shownSelectorAblations.value.length > 0
   const hovered = hoveredMoveUci.value
-  const shapes: DrawShape[] = []
-  if (showBestArrow && bestEngineMoveUci.value && bestEngineMoveUci.value !== hovered) {
-    const shape = uciToShape(bestEngineMoveUci.value, 'engineBest')
-    if (shape) shapes.push(shape)
-  }
-  if (showTablebaseArrow && bestTablebaseMoveUci.value && bestTablebaseMoveUci.value !== hovered) {
-    const shape = uciToShape(bestTablebaseMoveUci.value, 'tablebaseBest')
-    if (shape) shapes.push(shape)
-  }
-  if (hovered) {
-    const shape = uciToShape(hovered, 'moveHover')
-    if (shape) shapes.push(shape)
-  }
-  cg.setAutoShapes(shapes)
+  const candidateArrows: { uci: string | null; brush: string }[] = [
+    {
+      uci: showBestArrow && !showingSelections ? bestEngineMoveUci.value : null,
+      brush: 'engineBest',
+    },
+    {
+      uci: showTablebaseArrow && !showingSelections ? bestTablebaseMoveUci.value : null,
+      brush: 'tablebaseBest',
+    },
+    ...ablationArrows.value.map((arrow) => ({ uci: arrow.uci, brush: ablationArrowBrush(arrow) })),
+  ]
+  const arrows = candidateArrows.flatMap(({ uci, brush }) => (uci ? [{ uci, brush }] : []))
+  const hoveredHasArrow = arrows.some((arrow) => arrow.uci === hovered)
+
+  cg.setAutoShapes(
+    [...arrows, ...(hovered && !hoveredHasArrow ? [{ uci: hovered, brush: 'moveHover' }] : [])]
+      .map(({ uci, brush }) =>
+        uci === hovered && hoveredHasArrow
+          ? uciToShape(uci, highlightedBrush(brush), true)
+          : uciToShape(uci, brush),
+      )
+      .filter((shape): shape is DrawShape => shape !== null),
+  )
+}
+
+function clearAblationMoves(fen: string): void {
+  ablationMoves.value = {}
+  emit('ablation-update', {}, fen)
 }
 
 function resetAnalysisArrows(): void {
   bestEngineMoveUci.value = null
   bestTablebaseMoveUci.value = null
   hoveredMoveUci.value = null
+  ablationMoves.value = {}
   updateAutoShapes()
 }
 
@@ -800,9 +1040,12 @@ function setupBoard(fen: string): void {
         orange: { ...USER_SHAPE_BRUSHES.orange, opacity: 1, lineWidth: 10 },
         cyan: { ...USER_SHAPE_BRUSHES.cyan, opacity: 1, lineWidth: 10 },
         pink: { ...USER_SHAPE_BRUSHES.pink, opacity: 1, lineWidth: 10 },
-        engineBest: { key: 'eb', color: '#6b7280', opacity: 0.8, lineWidth: 10 },
-        tablebaseBest: { key: 'tb', color: '#e6c200', opacity: 0.8, lineWidth: 10 },
-        moveHover: { key: 'mh', color: '#22c55e', opacity: 0.8, lineWidth: 10 },
+        ...Object.fromEntries(
+          Object.entries(ANALYSIS_ARROW_BRUSHES).map(([name, brush]) => [
+            name,
+            { ...brush, opacity: 0.8, lineWidth: 10 },
+          ]),
+        ),
       },
     },
   })
@@ -881,6 +1124,7 @@ function onPositionChanged(): void {
     bestEngineMoveUci.value = null
     bestTablebaseMoveUci.value = null
     hoveredMoveUci.value = null
+    clearAblationMoves(pausedFen)
     updateAutoShapes()
     emit('analysis-update', [], null, pausedFen)
     if (shouldQueryTablebase(pausedFen)) {
@@ -897,8 +1141,36 @@ function onPositionChanged(): void {
   moveGeneration++
   resetAnalysisArrows()
   emit('analysis-update', [], null, entry.fen)
+  clearAblationMoves(entry.fen)
   const { fen, moves } = getPositionArgs()
-  runAnalysis(entry.fen, fen, moves)
+  void runSelectorAblationsThenAnalysis(entry.fen, fen, moves)
+}
+
+// The selections go first: they finish within a few seconds, whereas the analysis may be
+// set to think forever, and both need the one engine
+async function runSelectorAblationsThenAnalysis(
+  currentFen: string,
+  startFen: string,
+  moves: string[],
+): Promise<void> {
+  const gen = moveGeneration
+  if (shownSelectorAblations.value.length > 0 && !new Chess(currentFen).isGameOver()) {
+    await selectorAblations.selectWithAblations({
+      startFen,
+      moves,
+      currentFen,
+      queryTablebase: shouldQueryTablebase(currentFen),
+      ablations: shownSelectorAblations.value,
+      isAbandoned: () => moveGeneration !== gen,
+      onSelection: (ablation, uci) => {
+        ablationMoves.value = { ...ablationMoves.value, [ablation]: uci }
+        updateAutoShapes()
+        emit('ablation-update', ablationMoves.value, currentFen)
+      },
+    })
+  }
+  if (moveGeneration !== gen) return
+  await runAnalysis(currentFen, startFen, moves)
 }
 
 function setAnalysisPaused(paused: boolean): void {
@@ -1061,11 +1333,7 @@ async function triggerEngineTurn(gen: number, isPremove = false): Promise<void> 
   const currentFen = chess.fen()
   const { fen: startFen, moves } = getPositionArgs()
   const selection = await moveSelector.getBestMove(startFen, moves, currentFen, {
-    temperature: hasPawnsOnBoard(currentFen)
-      ? TEMPERATURE
-      : props.isRatedAttempt
-        ? TEMPERATURE_PAWNLESS_FIRST_TRY
-        : TEMPERATURE_PAWNLESS_RETRY,
+    temperature: selectionTemperature(currentFen, props.isRatedAttempt),
     isPremove,
     playerColor,
     queryTablebase: shouldQueryTablebase(currentFen),
@@ -1447,7 +1715,7 @@ onMounted(() => {
 })
 watch(() => props.fen, setupBoard)
 watch(
-  () => props.analysisSettings,
+  [() => props.analysisSettings, showSelectorAblations],
   () => {
     if (!isAnalysisMode.value) return
     updateAutoShapes()
@@ -1501,6 +1769,30 @@ defineExpose({
 <template>
   <div class="board-container">
     <div ref="boardEl" class="cg-wrap board" />
+    <!-- Paint servers for the merged selection arrows; referenced from Chessground's SVG -->
+    <svg class="arrow-stripe-patterns" aria-hidden="true" width="0" height="0">
+      <defs>
+        <pattern
+          v-for="pattern in mergedArrowStripePatterns"
+          :id="pattern.id"
+          :key="pattern.id"
+          patternUnits="userSpaceOnUse"
+          :width="pattern.stripeWidth * pattern.colors.length"
+          height="1"
+          :patternTransform="`rotate(${pattern.rotation})`"
+        >
+          <rect
+            v-for="(color, i) in pattern.colors"
+            :key="i"
+            :x="pattern.stripeWidth * i"
+            y="0"
+            :width="pattern.stripeWidth"
+            height="1"
+            :fill="color"
+          />
+        </pattern>
+      </defs>
+    </svg>
     <template v-if="gameEndInfo">
       <div class="king-badge-square" :style="whiteKingBadgeStyle">
         <svg class="king-badge" :class="gameEndInfo.whiteBadge" viewBox="0 0 100 100">
@@ -1556,6 +1848,14 @@ defineExpose({
 </template>
 
 <style scoped>
+.arrow-stripe-patterns {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .board-container {
   position: relative;
   width: 100%;

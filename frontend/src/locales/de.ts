@@ -127,6 +127,11 @@ export const de: typeof en = {
     leaveAnalysis: 'Analysemodus verlassen',
     fen: 'FEN',
     copyFen: 'FEN kopieren',
+    selectorAblations: {
+      title: 'Zugauswahl-Varianten',
+      noMove: 'kein Zug',
+      playMove: 'Diesen Zug spielen',
+    },
   },
   setup: {
     welcomeBack: 'Willkommen zurück!',
@@ -323,6 +328,12 @@ export const de: typeof en = {
       title: 'Engine',
       threadsLabel: 'CPU-Threads',
       threadsHint: 'Mehr Threads verbessern die Zugauswahl, beanspruchen aber das Gerät stärker.',
+    },
+    debugging: {
+      title: 'Debugging',
+      showSelectorAblations: 'Zugauswahl-Varianten in der Analyse anzeigen',
+      showSelectorAblationsHint:
+        'Zeigt für jede Variante der Zugauswahl des Computers einen Pfeil mit dem Zug, den sie spielen würde. Kostet vor jeder Analyse zusätzliche Engine-Zeit.',
     },
     accountTitle: 'Konto',
     endgameNirvanaAccountLabel: 'Endgame Nirvana Konto',

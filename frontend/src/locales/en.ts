@@ -124,6 +124,11 @@ export const en = {
     leaveAnalysis: 'Leave Analysis Mode',
     fen: 'FEN',
     copyFen: 'Copy FEN',
+    selectorAblations: {
+      title: 'Move selection ablations',
+      noMove: 'no move',
+      playMove: 'Play this move',
+    },
   },
   setup: {
     welcomeBack: 'Welcome back!',
@@ -315,6 +320,12 @@ export const en = {
       title: 'Engine',
       threadsLabel: 'CPU threads',
       threadsHint: 'More threads improve move selection quality, but use more of your device.',
+    },
+    debugging: {
+      title: 'Debugging',
+      showSelectorAblations: 'Show move selection ablations in analysis',
+      showSelectorAblationsHint:
+        "Adds an arrow for the move each variant of the computer's move selection would play. Uses extra engine time before each analysis.",
     },
     accountTitle: 'Account',
     endgameNirvanaAccountLabel: 'Endgame Nirvana Account',

@@ -3,7 +3,7 @@ import { createInterface } from 'node:readline'
 import { ref } from 'vue'
 import type { EngineLine } from '@/types'
 import type { StockfishEngine } from '@/composables/useStockfishEngine'
-import { createUciSearchCollector } from '@/utils/uciSearchCollector'
+import { createUciSearchCollector, searchMovesClause } from '@/utils/uciSearchCollector'
 
 // Node has no Web Worker, so the measurements drive a UCI engine as a child process
 // speaking on stdio instead — behind the same `StockfishEngine` interface the app's move
@@ -39,6 +39,7 @@ interface QueuedSearch {
   moves: string[]
   lines: number
   thinkingTimeMs: number
+  searchMoves: string[]
   resolve: (lines: EngineLine[]) => void
   onProgress?: (lines: EngineLine[]) => void
 }
@@ -79,7 +80,7 @@ export function createUciProcessEngine(options: UciProcessEngineOptions): UciPro
         ? `position fen ${next.fen} moves ${next.moves.join(' ')}`
         : `position fen ${next.fen}`,
     )
-    send(`go movetime ${next.thinkingTimeMs}`)
+    send(`go movetime ${next.thinkingTimeMs}${searchMovesClause(next.searchMoves)}`)
   }
 
   createInterface({ input: process.stdout }).on('line', (line: string) => {
@@ -116,26 +117,30 @@ export function createUciProcessEngine(options: UciProcessEngineOptions): UciPro
     return new Promise<void>((resolve) => readyResolvers.push(resolve))
   }
 
-  async function getAnalysis(
+  async function startSearch(search: Omit<QueuedSearch, 'resolve'>): Promise<EngineLine[]> {
+    await waitForReady()
+    return new Promise<EngineLine[]>((resolve) => {
+      queue.push({ ...search, resolve })
+      if (!resolveCurrentSearch) startNextSearch()
+    })
+  }
+
+  function getAnalysis(
     fen: string,
     lines: number,
     thinkingTimeMs: number,
     moves: string[] = [],
     onProgress?: (lines: EngineLine[]) => void,
   ): Promise<EngineLine[]> {
-    await waitForReady()
-    return new Promise<EngineLine[]>((resolve) => {
-      queue.push({ fen, moves, lines, thinkingTimeMs, resolve, onProgress })
-      if (!resolveCurrentSearch) startNextSearch()
-    })
+    return startSearch({ fen, moves, lines, thinkingTimeMs, searchMoves: [], onProgress })
   }
 
   return {
     isReady,
     isThinking,
     downloadProgress,
-    getBestMoves: (fen, moves = [], thinkingTimeMs = 400, multipv = 1) =>
-      getAnalysis(fen, multipv, thinkingTimeMs, moves),
+    getBestMoves: (fen, moves = [], thinkingTimeMs = 400, multipv = 1, searchMoves = []) =>
+      startSearch({ fen, moves, lines: multipv, thinkingTimeMs, searchMoves }),
     getAnalysis,
     waitForReady,
     loadedSyzygyFileCount: () => syzygyFileCount,

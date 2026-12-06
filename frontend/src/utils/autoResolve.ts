@@ -22,11 +22,28 @@ export interface AutoResolveContext {
   userElo: number
 }
 
+// Whether the opponent, on move, can't capture their way out of the bare-king-vs-major-piece
+// material: every capture available to them (a bare king's, so at most a hanging piece next
+// to it) still leaves the player a queen or rook. A capture that takes the last one turns
+// the position into a real endgame again, even when it stays won (e.g. K+P vs K).
+function isMajorPieceEdgeSafeFromCapture(fen: string, playerColor: PlayerColor): boolean {
+  const position = new Chess(fen)
+  return position
+    .moves({ verbose: true })
+    .filter((move) => move.isCapture())
+    .every((capture) => {
+      position.move(capture)
+      const isStillBareKingVsMajorPiece = isBareKingVsMajorPiece(position.fen(), playerColor)
+      position.undo()
+      return isStillBareKingVsMajorPiece
+    })
+}
+
 // Auto-solves as a win once the position has been reduced to a trivial mating
-// material advantage (bare king vs. at least one queen or rook), but only if the
-// player is genuinely winning right now and this material edge wasn't already
-// present when the puzzle started (otherwise every move of an already-KQK/KRK
-// puzzle would instantly auto-solve).
+// material advantage (bare king vs. at least one queen or rook) that the opponent
+// can't immediately capture away, but only if the player is genuinely winning right
+// now and this material edge wasn't already present when the puzzle started
+// (otherwise every move of an already-KQK/KRK puzzle would instantly auto-solve).
 export function isAutoWin(
   fen: string,
   goal: string | undefined,
@@ -41,7 +58,10 @@ export function isAutoWin(
   if (context.initialFen && isBareKingVsMajorPiece(context.initialFen, context.playerColor)) {
     return false
   }
-  return isBareKingVsMajorPiece(fen, context.playerColor)
+  return (
+    isBareKingVsMajorPiece(fen, context.playerColor) &&
+    isMajorPieceEdgeSafeFromCapture(fen, context.playerColor)
+  )
 }
 
 // How far into the computer's intended line the draw auto-solve looks for a reason to

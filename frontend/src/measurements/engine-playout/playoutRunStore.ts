@@ -81,16 +81,15 @@ function mergeRows(rows: PuzzleMeasurement[]): PuzzleMeasurement[] {
   return [...byFen.values()]
 }
 
-function readCompleted(filePath: string, header: RunHeader): PuzzleMeasurement[] {
+/**
+ * A finished (or interrupted) run's header and every puzzle it measured, with a puzzle's
+ * top-up rows merged into one. Null for an empty file.
+ */
+export function readRunDetail(
+  filePath: string,
+): { header: RunHeader; measurements: PuzzleMeasurement[] } | null {
   const [headerLine, ...rows] = readFileSync(filePath, 'utf8').split('\n')
-  if (headerLine === undefined || headerLine.trim() === '') return []
-  const mismatch = describeMismatch(JSON.parse(headerLine) as RunHeader, header)
-  if (mismatch !== null) {
-    throw new Error(
-      `Cannot continue ${filePath}: it was recorded with a different configuration ` +
-        `(${mismatch}). Re-run without --continue to start it over.`,
-    )
-  }
+  if (headerLine === undefined || headerLine.trim() === '') return null
   const parsed = rows.flatMap((row, index) => {
     if (row.trim() === '') return []
     try {
@@ -102,7 +101,20 @@ function readCompleted(filePath: string, header: RunHeader): PuzzleMeasurement[]
       return []
     }
   })
-  return mergeRows(parsed)
+  return { header: JSON.parse(headerLine) as RunHeader, measurements: mergeRows(parsed) }
+}
+
+function readCompleted(filePath: string, header: RunHeader): PuzzleMeasurement[] {
+  const detail = readRunDetail(filePath)
+  if (detail === null) return []
+  const mismatch = describeMismatch(detail.header, header)
+  if (mismatch !== null) {
+    throw new Error(
+      `Cannot continue ${filePath}: it was recorded with a different configuration ` +
+        `(${mismatch}). Re-run without --continue to start it over.`,
+    )
+  }
+  return detail.measurements
 }
 
 /**

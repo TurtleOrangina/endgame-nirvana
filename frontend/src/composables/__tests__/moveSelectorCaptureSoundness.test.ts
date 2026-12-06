@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { Chess } from 'chess.js'
 import { ref } from 'vue'
-import { PRODUCTION_TUNING, useMoveSelector } from '@/composables/useMoveSelector'
+import { ENGINE_LED_TUNING, useMoveSelector } from '@/composables/useMoveSelector'
 import type { StockfishEngine } from '@/composables/useStockfishEngine'
 import type { EngineLine } from '@/types'
 
@@ -136,7 +136,7 @@ describe('move selector capture soundness', () => {
     // The Trickster is off so the logged weights are the delayer's alone — its inability to
     // separate these three moves is what the fix is about.
     const { getBestMove } = useMoveSelector(createStubEngine(), {
-      ...PRODUCTION_TUNING,
+      ...ENGINE_LED_TUNING,
       trickster: false,
     })
     await getBestMove(FEN, [], FEN, {
@@ -171,7 +171,7 @@ describe('move selector capture soundness', () => {
       createStubEngine(() => {
         fakeNow += chargePerSearch
       }),
-      { ...PRODUCTION_TUNING, trickster: false },
+      { ...ENGINE_LED_TUNING, trickster: false },
     )
     await getBestMove(FEN, [], FEN, {
       temperature: 0.2,

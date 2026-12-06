@@ -1,6 +1,18 @@
 import type { BoardThemeId, PieceSetId } from '@/utils/boardAppearance'
 
 export type GameResult = 'win' | 'draw' | 'loss'
+
+// The move selections measured against each other in the Maia-3 ablation; useMoveSelector's
+// SELECTOR_ABLATIONS holds the tuning of each, and must cover exactly these
+export type SelectorAblation =
+  | 'stockfish'
+  | 'maia-hybrid'
+  | 'maia-hybrid-alt'
+  | 'maia-full'
+  | 'maia-no-trickster'
+  | 'maia-no-delayer'
+  | 'maia-pure'
+
 export enum PuzzleStatus {
   SOLVING = 'SOLVING',
   SUCCEEDED = 'SUCCEEDED',
@@ -109,4 +121,7 @@ export interface AnalysisSettings {
   numLines: number
   showBestArrow: boolean
   showTablebaseArrow: boolean
+  // Which move selections get an arrow of their own — only while the debug setting for
+  // them is on (see useDebugSettings)
+  selectorAblations: SelectorAblation[]
 }

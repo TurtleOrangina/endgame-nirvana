@@ -116,7 +116,10 @@ build (production parity); only the _user_ engine gets the native binary and Syz
 
 `DefenderKind` in `enginePlayout.ts`:
 
-- `move-selector` — what ships, and what `engine-playout-baseline.yaml` records.
+- `move-selector` — the engine-led selection (`ENGINE_LED_TUNING`), what shipped until
+  the Maia-3 selection replaced it, and what `engine-playout-baseline.yaml` records. It stays the
+  common reference, so every committed baseline keeps meaning what it meant. To measure what
+  ships now, run `maia-hybrid-alt`.
 - `engine-best-move` — the floor: one 800 ms multipv-1 search on the same multithreaded WASM
   build, top line played, no tablebase and no selector at all. Like the user engine it is
   searched from the puzzle's start position with the game replayed onto it (`position fen …
@@ -134,6 +137,29 @@ moves …`), because a plain search of the current FEN is blind to the history a
   Writes `engine-playout-baseline-offline.yaml`. Note `scripts/find-move-divergence.mjs`
   cannot narrow this one down: it tells two kinds apart by their `SelectorTuning`, and this
   arm's tuning is identical — what differs is the tablebase it is given.
+
+- `maia-full`, `maia-no-trickster`, `maia-no-delayer`, `maia-pure`: the Maia-3 ablation. Maia
+  proposes the candidates instead of the engine's MultiPV (`candidateSource: 'human-policy'`),
+  and the engine and tablebase still gate them on the outcome. See the README's _Maia-3 arms and
+  human plausibility_. They need `.maia-models/` (`node scripts/fetch-maia-model.mjs`), and
+  `createPlayoutRunner` checks for it at startup. The `HumanMovePolicy` is injected into
+  `useMoveSelector` exactly like the engine. Keep the encoding in `src/utils/maia3Encoding.ts`
+  pure and shared, so the browser and the measurement run the same code.
+- `maia-hybrid`: what the app shipped first, until the human benchmark moved
+  `PRODUCTION_TUNING` to `maia-full` on 2026-12-06 (and from there to `maia-hybrid-alt`).
+  `maia-full` with
+  `exactDistanceLosses: 'engine-candidates'`. When the
+  defender is lost and the tablebase answer arrived in time with a DTM for every holding move
+  (≤5 men on Lichess), it defends from the engine's lines, because there the DTM delayer beats
+  Maia's candidates. It never decides by men count: without that answer (offline, late, DTZ
+  only) Maia still proposes.
+- `maia-hybrid-alt`: `maia-full` with
+  `exactDistanceLosses: 'human-candidates-with-longest-defense'`. In those same positions
+  Maia keeps proposing, and the tablebase's longest defense joins its candidates when all of them resolve sooner, with
+  the prior of Maia's favourite so the delayer weighs it on distance. What the app ships
+  (`PRODUCTION_TUNING`) since 2026-12-06. An alternative to
+  `maia-hybrid` motivated by the human benchmark (`../human-benchmark/`), where the engine
+  lines cost `maia-hybrid` most of its human-likeness in exactly these positions.
 
 Adding another is: the new kind, its entry in `SELECTOR_TUNINGS` (if it is only a
 `SelectorTuning` difference) or a branch in `chooseDefenderMove`, its file suffix in
@@ -173,5 +199,5 @@ nothing.
 
 Two standard errors cancels between-position variance, not a difference in conditions between
 the two runs. Compare the candidate against a control measured in the _same session_ (add it
-as a second `DefenderKind` identical to what ships); a committed baseline can rule a change
+as a second `DefenderKind` identical to the selection it is meant to replace); a committed baseline can rule a change
 out or drive the in-flight view, but cannot rule one in.

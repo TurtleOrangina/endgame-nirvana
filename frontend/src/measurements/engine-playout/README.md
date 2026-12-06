@@ -23,8 +23,10 @@ node scripts/measure-engine-playout.mjs --defender offline   # the same selector
 node scripts/measure-engine-playout.mjs --help
 ```
 
-Three opponents can be measured. `move-selector` is what ships and what
-`engine-playout-baseline.yaml` holds; `engine-best-move` is the floor it is judged against —
+Three opponents can be measured. `move-selector` is the engine-led selector
+(`ENGINE_LED_TUNING`), which shipped until the Maia-3 ablation below, and what
+`engine-playout-baseline.yaml` holds — still the reference every arm is compared against,
+though the app now plays `maia-hybrid-alt`; `engine-best-move` is the floor it is judged against —
 one 800 ms multipv-1 search on the same multithreaded WASM build, top line played, no
 tablebase and no selection logic whatsoever. Both are searched with the game replayed from the
 puzzle's starting position rather than from a bare FEN, so neither can shuffle into a
@@ -106,6 +108,74 @@ its trickiness spans every puzzle; each figure carries its own `n`.
 
 The size split is at six men, which is not the same question as `MAX_TABLEBASE_MEN`: a 7-man
 position is settled by the tablebase but is still a big position for the engine to defend.
+
+## Maia-3 arms and human plausibility
+
+Four defenders replace the engine's MultiPV as the source of candidates with **Maia-3**, a
+human move model (the 23M checkpoint at Elo 2600 for both sides; AGPL-3.0,
+github.com/CSSLab/maia3). The engine and the tablebase still gate every candidate on whether it
+holds the outcome. Only the source of the candidates changes, via `SelectorTuning`:
+
+| kind                | candidates | delayer | Trickster | Maia prior |
+| ------------------- | ---------- | ------- | --------- | ---------- |
+| `move-selector`     | engine     | ✓       | ✓         | –          |
+| `maia-full`         | Maia       | ✓       | ✓         | ✓          |
+| `maia-no-trickster` | Maia       | ✓       | ✗         | ✓          |
+| `maia-no-delayer`   | Maia       | ✗       | ✓         | ✓          |
+| `maia-pure`         | Maia       | ✗       | ✗         | ✓          |
+| `maia-hybrid`       | Maia¹      | ✓       | ✓         | ✓          |
+| `maia-hybrid-alt`   | Maia²      | ✓       | ✓         | ✓          |
+
+¹ Engine lines instead when the defender is lost and the tablebase answer arrived in time with
+a DTM for every holding move (`exactDistanceLosses: 'engine-candidates'`). That is ≤5 men on
+Lichess, but the switch is the answer, not the men count: offline, or with a late answer, Maia
+still proposes.
+
+² In those same positions Maia still proposes, and when every candidate resolves sooner than
+the tablebase's longest defense, that defense is added with the prior of Maia's favourite
+(`exactDistanceLosses: 'human-candidates-with-longest-defense'`), so the delayer weighs it on
+distance instead of the prior ruling it out.
+
+How a move is chosen (`useMoveSelector`'s `gatherHumanCandidates`):
+
+1. Maia proposes the smallest set of moves covering 95% of its probability, at most five, with
+   moves under 1% dropped (`proposeHumanCandidates`).
+2. The engine's ordinary MultiPV search still runs and still decides what the position is
+   worth. Human moves it already covers reuse its lines, and only the rest get a search
+   restricted to them (`searchmoves`). A search limited to the human moves would misreport
+   the evaluation: a drawn position whose natural moves all lose would read as lost, and
+   then nothing would be left to gate against.
+3. When the tablebase answered, moves that drop the outcome are discarded before any search.
+4. If no human move holds, the selector falls back to the engine's lines. When the computer is
+   winning, it still converts with the engine's strongest line.
+
+At minimum temperature, `maia-pure` plays Maia's most likely move among those that hold the
+outcome. Draws have no delayer, so `maia-no-delayer`'s draw rows repeat `maia-full`'s, which
+gives a free noise floor.
+
+The model is not committed: `node scripts/fetch-maia-model.mjs` downloads it into
+`.maia-models/` (gitignored, ~46 MB). Inference runs through onnxruntime-node on one thread
+(`src/measurements/shared/onnxHumanPolicy.ts`). The app runs the same model through
+onnxruntime-web, and since this ablation ships `maia-hybrid-alt` as `PRODUCTION_TUNING`. The arms'
+tunings live in the app (`SELECTOR_ABLATIONS` in `useMoveSelector.ts`), which can also show the
+move each would play in analysis mode (Settings → Debugging).
+
+**Human plausibility.** Delay and trickiness are exactly what the delayer and the Trickster
+optimize, so on those two numbers alone a more human defender can only lose.
+`scripts/measure-human-plausibility.mjs` scores any recorded run, older ones included, by
+Maia's probability of each defender move along the scored line. It reports three numbers:
+
+- mean log p of the moves played;
+- `top1`, the share of moves that were Maia's first choice;
+- `proposed`, the share of moves inside Maia's candidate set. For a `maia-*` arm, the moves
+  outside it are the gate's fallbacks.
+
+The measure is circular for the Maia arms, so it does not rank them against each other. It
+shows how far the engine-led selector is from human play, and how much human-likeness each of
+the delayer and the Trickster costs.
+
+For reference, the older `engine-best-move` and `offline` runs played Maia's top move about
+46% of the time, with about 21% of their moves outside Maia's candidates.
 
 ## When a playout is done
 
@@ -208,9 +278,9 @@ rank z is the distribution-free cross-check: it uses only the order of the per-p
 differences, so no single runaway playout can carry it. Adopt on both agreeing.
 
 While a run is in progress it prints exactly that paired comparison after each puzzle,
-always against `engine-playout-baseline.yaml` — the shipping `move-selector` — whichever
+always against `engine-playout-baseline.yaml` — the engine-led `move-selector` — whichever
 defender is being measured, so an alternative defender's deltas answer "better or worse
-than what ships?". The line names the file it compared against. A `--defender
+than the engine-led selection?". The line names the file it compared against. A `--defender
 move-selector` run therefore compares against its own previous run, which is the noise
 floor of the measurement. Like the report, it shows no delay for draw goals.
 
@@ -285,6 +355,60 @@ Read carefully, because the headline is smaller than it looks:
   interesting open question the measurement currently poses — and note the floor's tablebase
   coverage is 0% against the selector's 89%, so on the ≤7-men draws the two are not even
   playing with the same information.
+
+**The Maia-3 ablation, 2026-12-05.** All four arms and the `move-selector` control were run the
+same day, back to back. Each line below compares an arm against the control (relative delay on
+win goals; draw trickiness as a difference):
+
+| arm                 | win delay (relative) | win combined (relative) | draw trickiness |
+| ------------------- | -------------------- | ----------------------- | --------------- |
+| `maia-full`         | +0.8%±3.2%           | +2.8%±3.3%              | **+0.08±0.02**  |
+| `maia-no-trickster` | -3.0%±3.0%           | -1.9%±3.3%              | +0.06±0.03      |
+| `maia-no-delayer`   | **-14.0%±4.9%**      | **-10.9%±5.0%**         | **+0.07±0.03**  |
+| `maia-pure`         | **-12.9%±5.8%**      | -10.2%±5.9%             | +0.07±0.04      |
+
+- **The delayer is essential.** `maia-full` against `maia-no-delayer` is +14.8%±4.0% delay
+  (rank z 3.84). Without it Maia defends lost positions about as short as `maia-pure`.
+- **The Trickster helps only alongside the delayer.** `maia-full` against `maia-no-trickster`
+  is +4.7%±2.4% combined (z 1.68), mostly above 7 men, where there is no tablebase. Between
+  `maia-no-delayer` and `maia-pure` it makes no difference. It costs thinking time: 881 ms
+  mean per move with it, 569 ms without, and 770 ms for the control.
+- **Maia sets harder problems in drawn positions.** Every Maia arm gains +0.06 to +0.08 draw
+  trickiness. The noise floor is tight: `maia-full` and `maia-no-delayer` share their draw
+  logic and differ by -0.01±0.01.
+- **The fallback is rare.** "No human candidate holds the outcome" fired 7 to 21 times per run
+  out of roughly 4,500 to 6,000 defender moves, almost all in two locked pawn endings of 9 and 10
+  men.
+- **The one weakness is lost positions with exact DTM.** Split by what the tablebase
+  supplies, `maia-full`'s win delay against the control was -8.8%±5.3% at ≤5 men (DTM),
+  +2.2%±4.8% at 6–7 men (DTZ only), and +19.0%±8.2% above 7 men (no tablebase). The delayer
+  only weights Maia's own candidates, and Maia rarely proposes the DTM-longest defense:
+  Q vs R+P (`8/4k3/4p3/3r4/4K3/7Q/8/8 w`) went from 48.2 to 27.8 moves. This split was picked
+  after seeing the data; `maia-hybrid` exists to test it.
+- **Shipped provisionally, 2026-12-06: `maia-full`.** `maia-hybrid` shipped first, but on the
+  human benchmark (`../human-benchmark/`) it scored 61% against 81–89% for every Maia arm:
+  the engine lines it switches to in lost positions with exact distances are exactly where
+  it stops playing human moves, and 12 of the benchmark's 16 positions are of that kind. The
+  benchmark cannot separate the Maia arms from each other; `maia-full` is the one that also
+  keeps the engine-led selection's defense length above. `maia-hybrid-alt` targets its
+  remaining DTM weakness.
+- **Shipped, 2026-12-06: `maia-hybrid-alt`.** Played out the same day, paired against
+  `maia-full` it lengthens the win-goal defense at ≤6 men by +15.4%±7.7% (rank z 3.14, up on
+  18 of 22 puzzles), the only significant difference between the two. Above six men it is
+  -3.6%±5.5% combined (z -0.70), noise, since the added defense needs DTM and those
+  puzzles rarely reach five men in time. Its draw rows match `maia-full`'s within the noise
+  floor (-0.01±0.01), as they must: the change only applies to lost positions. Against the
+  control it is +8.1%±3.7% win combined (z 2.05) and +0.07±0.03 draw trickiness, both
+  significant. Its human plausibility at ≤6 men (win goals) is 76.5% top-1 with 93.5% of its
+  moves inside Maia's candidates, against 82.5%/100% for `maia-full` and 45.8%/79.2% for
+  `maia-hybrid`. On the human benchmark it scored 83.4% against `maia-full`'s 81.1%, within
+  the noise but not worse.
+- **Human plausibility** (`measure-human-plausibility.mjs`): the control played Maia's top move
+  45.8% of the time, with 21.5% of its moves outside Maia's candidates. The Maia arms played
+  it 98.6% (`maia-pure`), 91.4% (`maia-no-trickster`), 84.3% (`maia-no-delayer`) and 78.7%
+  (`maia-full`) of the time. So the delayer costs about 7 points of top-1 rate and the
+  Trickster about 14, mostly on draws, and even `maia-full` stays far more human than the
+  control.
 
 ### On the old set
 

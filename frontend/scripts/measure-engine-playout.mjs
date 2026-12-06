@@ -68,6 +68,18 @@ if (values.help) {
                                                WASM build, no tablebase — the floor
                              offline           the shipped selector with every tablebase
                                                request failing, as when the user is offline
+                             maia-full         Maia-3 (23M, Elo 2600) proposes the candidates,
+                                               engine/tablebase gate them on the outcome,
+                                               then delayer + Trickster + Maia's probabilities
+                             maia-no-trickster maia-full without the Trickster
+                             maia-no-delayer   maia-full without the delayer
+                             maia-pure         Maia's most likely outcome-holding move
+                             maia-hybrid       maia-full, but lost positions with tablebase
+                                               DTM are defended from the engine's lines
+                             maia-hybrid-alt   maia-full, plus the tablebase's longest defense
+                                               in lost positions with DTM when Maia's
+                                               candidates all resolve sooner
+                           The maia-* kinds need the model: node scripts/fetch-maia-model.mjs
                            Each writes its own engine-playout-baseline*.yaml; see the
                            measurement's CLAUDE.md for how to add another.
 `)

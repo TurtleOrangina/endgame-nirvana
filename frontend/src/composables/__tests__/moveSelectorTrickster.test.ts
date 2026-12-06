@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { ref } from 'vue'
 import {
-  PRODUCTION_TUNING,
+  ENGINE_LED_TUNING,
   useMoveSelector,
   type SelectorTuning,
 } from '@/composables/useMoveSelector'
@@ -73,7 +73,7 @@ async function tricksterWeightsWith(
     logged.push(args.map(String).join(' '))
   })
   const { getBestMove } = useMoveSelector(createStubEngine(), {
-    ...PRODUCTION_TUNING,
+    ...ENGINE_LED_TUNING,
     tricksterAggregation,
   })
   await getBestMove(FEN, [], FEN, {
@@ -141,7 +141,7 @@ describe('focused trickster probing', () => {
       }
       vi.spyOn(console, 'log').mockImplementation(() => {})
       const { getBestMove } = useMoveSelector(engine, {
-        ...PRODUCTION_TUNING,
+        ...ENGINE_LED_TUNING,
         tricksterProbedCandidates,
       })
       await getBestMove(FEN, [], FEN, {

@@ -1,6 +1,6 @@
 import { ref, type Ref } from 'vue'
 import type { EngineLine } from '@/types'
-import { createUciSearchCollector } from '@/utils/uciSearchCollector'
+import { createUciSearchCollector, searchMovesClause } from '@/utils/uciSearchCollector'
 
 // Thinking-time budgets for every kind of engine search, kept together so their
 // relative sizes stay easy to compare.
@@ -100,6 +100,8 @@ export interface StockfishEngine {
     moves?: string[],
     thinkingTimeMs?: number,
     multipv?: number,
+    // Restricts the search to these root moves (UCI `go … searchmoves`); empty searches all
+    searchMoves?: string[],
   ): Promise<EngineLine[]>
   getAnalysis(
     fen: string,
@@ -117,6 +119,7 @@ interface PendingSearch {
   moves: string[]
   lines: number
   thinkingTimeMs: number
+  searchMoves: string[]
   resolve: (lines: EngineLine[]) => void
   onProgress?: (lines: EngineLine[]) => void
 }
@@ -244,11 +247,8 @@ function createEngine(): StockfishEngine {
     onProgressCallback = ps.onProgress ?? null
     worker.postMessage(`setoption name MultiPV value ${ps.lines}`)
     worker.postMessage(positionCommand(ps.fen, ps.moves))
-    if (ps.thinkingTimeMs === Infinity) {
-      worker.postMessage('go infinite')
-    } else {
-      worker.postMessage(`go movetime ${ps.thinkingTimeMs}`)
-    }
+    const limit = ps.thinkingTimeMs === Infinity ? 'infinite' : `movetime ${ps.thinkingTimeMs}`
+    worker.postMessage(`go ${limit}${searchMovesClause(ps.searchMoves)}`)
   }
 
   function startEngine(): void {
@@ -363,17 +363,22 @@ function createEngine(): StockfishEngine {
     moves: string[] = [],
     thinkingTimeMs: number = DEFAULT_BEST_MOVE_THINKING_TIME_MS,
     multipv = 1,
+    searchMoves: string[] = [],
   ): Promise<EngineLine[]> {
-    return getAnalysis(fen, multipv, thinkingTimeMs, moves)
+    return startSearch({ fen, moves, lines: multipv, thinkingTimeMs, searchMoves })
   }
 
-  async function getAnalysis(
+  function getAnalysis(
     fen: string,
     lines: number,
     thinkingTimeMs: number,
     moves: string[] = [],
     onProgress?: (lines: EngineLine[]) => void,
   ): Promise<EngineLine[]> {
+    return startSearch({ fen, moves, lines, thinkingTimeMs, searchMoves: [], onProgress })
+  }
+
+  async function startSearch(search: Omit<PendingSearch, 'resolve'>): Promise<EngineLine[]> {
     await waitForReady()
 
     if (resolveAnalysis || awaitingStopAck) {
@@ -390,13 +395,13 @@ function createEngine(): StockfishEngine {
       pendingSearch?.resolve([])
       // Queue this search to start once the stop ack arrives.
       return new Promise<EngineLine[]>((resolve) => {
-        pendingSearch = { fen, moves, lines, thinkingTimeMs, resolve, onProgress }
+        pendingSearch = { ...search, resolve }
       })
     }
 
     // No ongoing search — start immediately.
     return new Promise<EngineLine[]>((resolve) => {
-      launchSearch({ fen, moves, lines, thinkingTimeMs, resolve, onProgress })
+      launchSearch({ ...search, resolve })
     })
   }
 

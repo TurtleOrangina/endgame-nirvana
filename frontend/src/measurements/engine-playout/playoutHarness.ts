@@ -11,12 +11,23 @@ import {
 } from '@/measurements/shared/tablebaseClient'
 import { NATIVE_STOCKFISH_PATH } from '@/measurements/shared/enginePaths'
 import {
+  assertMaia3ModelExists,
+  createOnnxMaia3Policy,
+  maia3ModelPath,
+} from '@/measurements/shared/onnxHumanPolicy'
+import type { HumanMovePolicy } from '@/utils/humanMovePolicy'
+import {
   assertStrongEngineLoadedSyzygy,
   createStrongEngine,
   DEFAULT_STRONG_ENGINE_THREADS,
 } from './strongEngine'
 import { loadOrCreatePuzzleSet, type PlayoutPuzzle } from './playoutPuzzleSelection'
-import { playOutPuzzle, strongEngineGoalFailure, type DefenderKind } from './enginePlayout'
+import {
+  needsHumanPolicy,
+  playOutPuzzle,
+  strongEngineGoalFailure,
+  type DefenderKind,
+} from './enginePlayout'
 import { trimPlayout } from './playoutTrimming'
 import type { PuzzleMeasurement } from './report'
 
@@ -28,6 +39,12 @@ const FILE_SUFFIX: Record<DefenderKind, string> = {
   'move-selector': '',
   'engine-best-move': '-engine-best-move',
   offline: '-offline',
+  'maia-full': '-maia-full',
+  'maia-no-trickster': '-maia-no-trickster',
+  'maia-no-delayer': '-maia-no-delayer',
+  'maia-pure': '-maia-pure',
+  'maia-hybrid': '-maia-hybrid',
+  'maia-hybrid-alt': '-maia-hybrid-alt',
 }
 
 export function baselineFileFor(defenderKind: DefenderKind): string {
@@ -114,6 +131,13 @@ export function createPlayoutRunner(config: PlayoutMeasurementConfig): PlayoutMe
 
   const defenderEngine = createWasmStockfishEngine(config.frontendRoot, config.defenderThreads)
   const strongEngine = createStrongEngine(config.binaryPath, config.strongEngineThreads)
+  // Checked here rather than when the first puzzle needs it, so a missing model fails the
+  // run at startup instead of after the user engine has been verified
+  const modelPath = maia3ModelPath(config.frontendRoot)
+  if (needsHumanPolicy(config.defenderKind)) assertMaia3ModelExists(modelPath)
+  const humanPolicyPromise: Promise<HumanMovePolicy | null> = needsHumanPolicy(config.defenderKind)
+    ? createOnnxMaia3Policy(modelPath)
+    : Promise.resolve(null)
 
   const strongEngineFailures: StrongEngineFailure[] = []
 
@@ -145,6 +169,7 @@ export function createPlayoutRunner(config: PlayoutMeasurementConfig): PlayoutMe
           strongEngine,
           tablebase,
           defenderKind: config.defenderKind,
+          humanPolicy: await humanPolicyPromise,
         })
         const goalFailure = strongEngineGoalFailure(puzzle, playout)
         if (goalFailure) {

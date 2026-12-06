@@ -14,6 +14,7 @@
     "lint:eslint": "vp lint . --fix",
     "format": "vp fmt src/",
     "measure-engine-playout": "node scripts/measure-engine-playout.mjs",
+    "measure-human-benchmark": "node scripts/measure-human-benchmark.mjs",
     "build-og-sprites": "node scripts/build-og-sprites.mjs"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "canvas-confetti": "^1.9.4",
     "chess.js": "^1.4.0",
     "es-toolkit": "^1.49.0",
+    "onnxruntime-web": "^1.31.1",
     "pinia": "^4.0.2",
     "stockfish": "^18.0.8",
     "vue": "^3.5.39"
@@ -36,6 +38,7 @@
     "jiti": "^2.7.0",
     "jsdom": "^30.0.1",
     "npm-run-all2": "^9.0.2",
+    "onnxruntime-node": "^1.31.1",
     "sharp": "^0.35.3",
     "typescript": "~6.0.3",
     "vite": "catalog:",

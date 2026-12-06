@@ -34,7 +34,12 @@ self.addEventListener('fetch', (event) => {
   // The engine files are immutable and cached by the plain HTTP cache; serving the
   // multi-threaded engine's worker scripts through the service worker hung its thread
   // bootstrap in the field, so they are deliberately not intercepted at all.
-  if (new URL(request.url).pathname.startsWith('/engines/')) return
+  const { pathname } = new URL(request.url)
+  if (pathname.startsWith('/engines/')) return
+  // The Maia-3 model parts (~44 MB) and onnxruntime's .wasm (~15 MB) are left to the HTTP
+  // cache too: stale-while-revalidate below re-downloads every response it serves, which
+  // for these would mean tens of megabytes on every visit.
+  if (pathname.startsWith('/models/') || pathname.endsWith('.wasm')) return
 
   if (request.mode === 'navigate') {
     event.respondWith(

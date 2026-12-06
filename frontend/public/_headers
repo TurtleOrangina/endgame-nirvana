@@ -21,3 +21,13 @@
 # without the user clearing their site data (see ENGINE_ASSET_GENERATION in vite.config.ts).
 /engines/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The Maia-3 model parts, under a directory named after the model's checksum (see
+# scripts/maiaModelAssets.ts) — the same immutable rule as the engine, for the same reason
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Vite's build output is content-hashed. Mostly the service worker's to serve, but
+# onnxruntime's .wasm bypasses it (see public/sw.js) and must still load offline.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

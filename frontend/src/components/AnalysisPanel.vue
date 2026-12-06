@@ -14,6 +14,10 @@ import { useLocale } from '@/composables/useLocale'
 import { defaultEngineThreads, maxEngineThreads } from '@/composables/useStockfishEngine'
 import { useUserProfileStore } from '@/stores/userProfile'
 import { storeToRefs } from 'pinia'
+import { SELECTOR_ABLATION_NAMES, type SelectorAblation } from '@/composables/useMoveSelector'
+import type { SelectorAblationMoves } from '@/composables/useSelectorAblations'
+import { useDebugSettings } from '@/composables/useDebugSettings'
+import { SELECTOR_ABLATION_ARROW_COLORS } from '@/utils/selectorAblationArrows'
 
 const props = defineProps<{
   lines: EngineLine[]
@@ -23,6 +27,7 @@ const props = defineProps<{
   tablebaseExpanded: boolean
   fen: string
   settings: AnalysisSettings
+  ablationMoves: SelectorAblationMoves
 }>()
 
 const emit = defineEmits<{
@@ -176,6 +181,48 @@ function dtzChip(dtz: number): string {
 
 function updateSettings(patch: Partial<AnalysisSettings>): void {
   emit('settings-change', { ...props.settings, ...patch })
+}
+
+const { showSelectorAblations } = useDebugSettings()
+
+function uciToFigurineSan(uci: string): string {
+  try {
+    return toFigurineSan(
+      new Chess(props.fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+        .san,
+    )
+  } catch {
+    return uci
+  }
+}
+
+const selectorAblationRows = computed(() =>
+  SELECTOR_ABLATION_NAMES.map((ablation) => {
+    const uci = props.ablationMoves[ablation]
+    const enabled = props.settings.selectorAblations.includes(ablation)
+    return {
+      ablation,
+      enabled,
+      color: SELECTOR_ABLATION_ARROW_COLORS[ablation],
+      uci: uci ?? null,
+      moveLabel:
+        !enabled || props.enginePaused
+          ? ''
+          : uci === undefined
+            ? '…'
+            : uci === null
+              ? t((s) => s.analysis.selectorAblations.noMove)
+              : uciToFigurineSan(uci),
+    }
+  }),
+)
+
+function toggleSelectorAblation(ablation: SelectorAblation, enabled: boolean): void {
+  const selected = new Set(props.settings.selectorAblations)
+  if (enabled) selected.add(ablation)
+  else selected.delete(ablation)
+  // Kept in the canonical order, so the setting compares equal however it was toggled
+  updateSettings({ selectorAblations: SELECTOR_ABLATION_NAMES.filter((a) => selected.has(a)) })
 }
 
 function isExpanded(i: number): boolean {
@@ -341,6 +388,38 @@ function submitFen(event: KeyboardEvent): void {
         />
         {{ t((s) => s.analysis.showTablebaseArrow) }}
       </label>
+    </div>
+
+    <div v-if="showSelectorAblations" class="selector-ablations">
+      <div class="selector-ablations-title">{{ t((s) => s.analysis.selectorAblations.title) }}</div>
+      <div
+        v-for="row in selectorAblationRows"
+        :key="row.ablation"
+        class="selector-ablation-row"
+        @mouseenter="row.uci && emit('hover-move', row.uci)"
+        @mouseleave="emit('hover-move', null)"
+      >
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            :checked="row.enabled"
+            @change="
+              toggleSelectorAblation(row.ablation, ($event.target as HTMLInputElement).checked)
+            "
+          />
+          <span class="selector-ablation-swatch" :style="{ background: row.color }" />
+          <span class="selector-ablation-name">{{ row.ablation }}</span>
+        </label>
+        <button
+          v-if="row.uci"
+          class="selector-ablation-move"
+          :title="t((s) => s.analysis.selectorAblations.playMove)"
+          @click="emit('execute-move', row.uci)"
+        >
+          {{ row.moveLabel }}
+        </button>
+        <span v-else class="selector-ablation-move pending">{{ row.moveLabel }}</span>
+      </div>
     </div>
 
     <div class="engine-lines">
@@ -603,6 +682,56 @@ function submitFen(event: KeyboardEvent): void {
 
 .checkbox-label input {
   accent-color: var(--accent);
+}
+
+.selector-ablations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+.selector-ablations-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.selector-ablation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.selector-ablation-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.selector-ablation-name {
+  font-family: monospace;
+}
+
+.selector-ablation-move {
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 0 0.25rem;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.selector-ablation-move.pending {
+  color: var(--muted);
+  cursor: default;
 }
 
 .engine-lines {

@@ -14,6 +14,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { stageMaiaModelAssets } from './scripts/maiaModelAssets'
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 const stockfishBinDir = path.join(projectRoot, 'node_modules', 'stockfish', 'bin')
@@ -86,6 +87,21 @@ function stockfishPlugin(): Plugin {
           __APP_BUILD_ID__: JSON.stringify(appBuildId),
         },
       }
+    },
+  }
+}
+
+// Publishes the Maia-3 model the move selector proposes its candidates from (see
+// src/composables/useMaia3Policy.ts), split into parts under a content-hashed directory, and
+// hands the client their paths. Downloads the pinned model first on a fresh checkout, and
+// fails the build if it can't: shipping without it would quietly swap the measured opponent
+// for the engine-led fallback. Unit tests never load the model, so they skip all of this.
+function maiaModelPlugin(): Plugin {
+  return {
+    name: 'maia-model',
+    async config() {
+      const assets = process.env.VITEST ? null : await stageMaiaModelAssets(projectRoot)
+      return { define: { __MAIA_MODEL_ASSETS__: JSON.stringify(assets) } }
     },
   }
 }
@@ -210,6 +226,7 @@ export default defineConfig({
   },
   plugins: [
     stockfishPlugin(),
+    maiaModelPlugin(),
     exercisesCatalogPlugin(),
     vue({
       template: {
@@ -218,6 +235,15 @@ export default defineConfig({
     }),
     vueDevTools(),
   ],
+  // onnxruntime-web finds its .wasm through `new URL(…, import.meta.url)`, which the build
+  // emits as an asset. The dev server's dependency pre-bundling moves the module away from
+  // that file, so it is served as-is instead. Its worker is an ES module for the same reason.
+  optimizeDeps: {
+    exclude: ['onnxruntime-web'],
+  },
+  worker: {
+    format: 'es',
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -234,6 +260,16 @@ export default defineConfig({
   },
   server: {
     headers: crossOriginIsolationHeaders,
+    watch: {
+      // Measurement and model caches, none of which the app imports. The tablebase cache
+      // alone holds tens of thousands of files, enough to exhaust the OS's file watchers.
+      ignored: [
+        '**/.tablebase-cache/**',
+        '**/.playout-runs/**',
+        '**/.maia-models/**',
+        '**/public/models/**',
+      ],
+    },
   },
   preview: {
     headers: crossOriginIsolationHeaders,

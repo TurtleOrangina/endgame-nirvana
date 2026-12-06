@@ -33,7 +33,8 @@ Puzzle data (`exercises.json`) is produced by a separate scraping project, not p
   and password-reset emails. Main caveat: **100 emails/day** — fine at current usage,
   but reachable with many signups or someone intentionally spamming reset requests.
 - **Frontend**: Cloudflare Pages (Free tier — no caveats in sight that would force an
-  upgrade; see `frontend/wrangler.jsonc`), deployed under
+  upgrade; see `frontend/wrangler.jsonc`; static assets are capped at 25 MiB per file, which
+  is why the Maia-3 model ships split into parts — see `frontend/CLAUDE.md`), deployed under
   the custom domain `endgame-nirvana.space`. The app uses hand-rolled client-side
   routing with real paths (e.g. `/profile`, `/training/<fen>`) rather than hash routing,
   so the Cloudflare `assets` config must keep

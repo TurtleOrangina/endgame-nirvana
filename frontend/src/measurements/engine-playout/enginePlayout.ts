@@ -2,7 +2,9 @@ import { Chess } from 'chess.js'
 import type { EngineLine, PlayerColor } from '@/types'
 import type { StockfishEngine } from '@/composables/useStockfishEngine'
 import {
-  PRODUCTION_TUNING,
+  certainMove,
+  ENGINE_LED_TUNING,
+  SELECTOR_ABLATIONS,
   useMoveSelector,
   type MoveSelectionResult,
   type SelectorTuning,
@@ -13,7 +15,9 @@ import { materialByColor, uciToMoveArgs } from '@/utils/chess'
 import { scoreToOutcome } from '@/utils/puzzleEvaluation'
 import { MIN_TEMPERATURE } from '@/utils/weightedSample'
 import { countPieces } from '@/measurements/shared/puzzleCatalog'
+import { withoutCandidateLogging } from '@/measurements/shared/quietConsole'
 import type { TablebaseClient } from '@/measurements/shared/tablebaseClient'
+import type { HumanMovePolicy } from '@/utils/humanMovePolicy'
 import {
   TRICKINESS_MULTIPV,
   TRICKINESS_THINKING_TIME_MS,
@@ -28,7 +32,7 @@ const MAX_PLIES = 400
 // The app queries the tablebase up to this size (ChessBoard.vue's shouldQueryTablebase),
 // so the playout does too — a defender that silently loses its tablebase access would be
 // a different opponent from the one users face.
-const TABLEBASE_MAX_PIECES = 8
+export const TABLEBASE_MAX_PIECES = 8
 
 // A high rating, so the win auto-solve isn't gated off (see isAutoWin): the playout's user
 // is a strong engine, and K+Q vs K is not training for anyone at this level.
@@ -89,16 +93,49 @@ export interface PlayoutResult {
  *   tablebase request fails, as it does for a user with no connection. The selector still asks
  *   (that is what the app does offline) and still has to defend on the engine search alone,
  *   so this measures what a user loses by playing offline.
+ * - `maia-*` — the Maia-3 ablation: candidates proposed by the human move model (Maia-3 23M
+ *   at Elo 2600) instead of the engine's MultiPV, still gated by the engine and tablebase on
+ *   whether they hold the outcome. `maia-full` keeps the delayer and the Trickster and
+ *   multiplies in Maia's probabilities; `maia-no-trickster` and `maia-no-delayer` each drop
+ *   one of them; `maia-pure` drops both, which at minimum temperature plays Maia's most
+ *   likely outcome-holding move. Draws have no delayer, so `maia-no-delayer`'s draw rows
+ *   repeat `maia-full`'s — a free noise floor. `maia-hybrid` is `maia-full`, except that a
+ *   lost position whose tablebase answer has a DTM for every holding move is defended from
+ *   the engine's lines, as `move-selector` does; only those positions can differ from
+ *   `maia-full`. `maia-hybrid-alt` keeps Maia's candidates there instead, adding the
+ *   tablebase's longest defense (with the prior of Maia's favourite) when every candidate
+ *   resolves sooner than it.
  */
-export type DefenderKind = 'move-selector' | 'engine-best-move' | 'offline'
+export type DefenderKind =
+  | 'move-selector'
+  | 'engine-best-move'
+  | 'offline'
+  | 'maia-full'
+  | 'maia-no-trickster'
+  | 'maia-no-delayer'
+  | 'maia-pure'
+  | 'maia-hybrid'
+  | 'maia-hybrid-alt'
 
 export const SELECTOR_TUNINGS: Record<DefenderKind, SelectorTuning> = {
-  'move-selector': PRODUCTION_TUNING,
+  // The engine-led selection, which shipped when every committed baseline was measured and
+  // stays their common reference; the app itself now plays `maia-hybrid-alt`
+  'move-selector': ENGINE_LED_TUNING,
   // `engine-best-move` never builds a selector; the entry exists so every kind can be looked
   // up here (the divergence study does), not because this tuning is used
-  'engine-best-move': PRODUCTION_TUNING,
-  // Deliberately the shipped tuning: what differs offline is the information, not the logic
-  offline: PRODUCTION_TUNING,
+  'engine-best-move': ENGINE_LED_TUNING,
+  // The same logic as `move-selector`: what differs offline is the information, not the logic
+  offline: ENGINE_LED_TUNING,
+  'maia-full': SELECTOR_ABLATIONS['maia-full'],
+  'maia-no-trickster': SELECTOR_ABLATIONS['maia-no-trickster'],
+  'maia-no-delayer': SELECTOR_ABLATIONS['maia-no-delayer'],
+  'maia-pure': SELECTOR_ABLATIONS['maia-pure'],
+  'maia-hybrid': SELECTOR_ABLATIONS['maia-hybrid'],
+  'maia-hybrid-alt': SELECTOR_ABLATIONS['maia-hybrid-alt'],
+}
+
+export function needsHumanPolicy(kind: DefenderKind): boolean {
+  return SELECTOR_TUNINGS[kind].candidateSource === 'human-policy'
 }
 
 /**
@@ -127,6 +164,8 @@ export interface PlayoutOptions {
   strongEngine: StockfishEngine
   tablebase: TablebaseClient
   defenderKind?: DefenderKind
+  // Required by the `maia-*` defenders (see needsHumanPolicy)
+  humanPolicy?: HumanMovePolicy | null
 }
 
 function toColor(turn: string): PlayerColor {
@@ -191,12 +230,14 @@ function terminalEndReason(chess: Chess): PlayoutEndReason | null {
 // since the app only ever evaluates them with the computer to move and the computer's own
 // scores. The rest of the line is what the defender would intend from there.
 function asDefenderSelection(line: EngineLine): MoveSelectionResult {
+  const bestmove = line.moves[1] ?? null
   return {
-    bestmove: line.moves[1] ?? null,
+    bestmove,
     scoreCP: line.scoreCP === null ? null : -line.scoreCP,
     scoreMate: line.scoreMate === null ? null : -line.scoreMate,
     tbData: null,
     selectedLine: { ...line, moves: line.moves.slice(1) },
+    moveProbabilities: certainMove(bestmove),
   }
 }
 
@@ -214,6 +255,7 @@ export async function playOutPuzzle(options: PlayoutOptions): Promise<PlayoutRes
   const moveSelector = useMoveSelector(
     defenderEngine,
     SELECTOR_TUNINGS[options.defenderKind ?? 'move-selector'],
+    options.humanPolicy ?? null,
   )
   const autoResolveContext: AutoResolveContext = {
     playerColor,
@@ -246,28 +288,8 @@ export async function playOutPuzzle(options: PlayoutOptions): Promise<PlayoutRes
     }
   }
 
-  /**
-   * useMoveSelector prints its candidate table on every move. That is the point of it in
-   * the browser devtools, but a full run makes thousands of moves and the tables bury
-   * the run's own output. Only `console.log` is swapped, and only for the selector's call,
-   * so its warnings and the tablebase's rate-limit notices still come through. The harness
-   * already swaps Math.random around a playout the same way.
-   *
-   * It also keeps terminal I/O out of the move timings, which are meant to measure the work
-   * the defender does, not how fast the console can scroll.
-   */
-  const withoutCandidateLogging = async (
-    chooseMove: () => Promise<MoveSelectionResult>,
-  ): Promise<MoveSelectionResult> => {
-    const originalLog = console.log
-    console.log = () => {}
-    try {
-      return await chooseMove()
-    } finally {
-      console.log = originalLog
-    }
-  }
-
+  // Silenced inside the timing too, so terminal I/O stays out of the move timings: they are
+  // meant to measure the work the defender does, not how fast the console can scroll
   const timedSelection = async (
     chooseMove: () => Promise<MoveSelectionResult>,
   ): Promise<MoveSelectionResult> => {
@@ -299,12 +321,14 @@ export async function playOutPuzzle(options: PlayoutOptions): Promise<PlayoutRes
       ENGINE_BEST_MOVE_THINKING_TIME_MS,
       1,
     )
+    const bestmove = line?.moves[0] ?? null
     return {
-      bestmove: line?.moves[0] ?? null,
+      bestmove,
       scoreCP: line?.scoreCP ?? null,
       scoreMate: line?.scoreMate ?? null,
       tbData: null,
       selectedLine: line ?? null,
+      moveProbabilities: certainMove(bestmove),
     }
   }
 

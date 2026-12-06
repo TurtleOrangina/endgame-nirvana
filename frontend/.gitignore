@@ -49,3 +49,8 @@ public/engines/
 # detail — far too large and churn-prone to commit, unlike its puzzle set and baseline YAML
 .tablebase-cache/
 .playout-runs/
+
+# Maia-3 ONNX weights, fetched by scripts/fetch-maia-model.mjs or the build (AGPL-3.0,
+# ~44 MB — downloaded rather than committed), and the parts the build splits them into
+.maia-models/
+public/models/

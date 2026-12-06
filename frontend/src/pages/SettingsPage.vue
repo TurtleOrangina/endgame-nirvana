@@ -8,6 +8,7 @@ import { useSyncStore } from '@/stores/sync'
 import { useLichessAuth } from '@/composables/useLichessAuth'
 import { maxEngineThreads } from '@/composables/useStockfishEngine'
 import { useLocale } from '@/composables/useLocale'
+import { useDebugSettings } from '@/composables/useDebugSettings'
 import { isValidEmail } from '@/utils/email'
 import DeleteAccountModal from '@/components/DeleteAccountModal.vue'
 import GoogleSignInButton from '@/components/GoogleSignInButton.vue'
@@ -23,6 +24,7 @@ const authStore = useAuthStore()
 const syncStore = useSyncStore()
 const lichessAuth = useLichessAuth()
 const { t } = useLocale()
+const { showSelectorAblations } = useDebugSettings()
 
 // Signing in has to be reachable here, not just in SetupModal's wizard: that modal
 // only opens when there is no local profile at all, so a device that has a profile
@@ -511,6 +513,15 @@ const deleteAccountLabel = computed(() =>
       <p v-else-if="unsyncedLabel" class="ident-hint">{{ unsyncedLabel }}</p>
     </section>
 
+    <section class="section">
+      <h2 class="section-title">{{ t((s) => s.profile.debugging.title) }}</h2>
+      <label class="debug-checkbox">
+        <input v-model="showSelectorAblations" type="checkbox" />
+        {{ t((s) => s.profile.debugging.showSelectorAblations) }}
+      </label>
+      <p class="ident-hint">{{ t((s) => s.profile.debugging.showSelectorAblationsHint) }}</p>
+    </section>
+
     <footer class="legal-footer">
       <a href="/impressum">Impressum</a>
       <span aria-hidden="true">·</span>
@@ -526,6 +537,18 @@ const deleteAccountLabel = computed(() =>
 </template>
 
 <style scoped>
+.debug-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.debug-checkbox input {
+  accent-color: var(--accent);
+}
+
 .settings-page {
   width: 100%;
   max-width: var(--page-content-width, 720px);

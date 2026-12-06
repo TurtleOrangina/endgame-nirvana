@@ -1,0 +1,1198 @@
+# Baseline for the engine-playout measurement — commit it, and compare a later run
+# against it to see whether a useMoveSelector change defends better or worse.
+generatedAt: "2026-12-05T16:18:03.194Z"
+config: { defender: "maia-no-trickster", temperature: "minimum", puzzleSet: "engine-playout-puzzles.yaml", seed: 20260809, playoutsPerPuzzle: 6, defenderThreads: 8, strongEngineThreads: 24, userMoveThinkingTimeMs: 400, trickinessThinkingTimeMs: 200 }
+defenderMoveTimeMs: { moves: 5265, min: 22, mean: 569, max: 1210, sd: 255 }
+tablebase: { movesWithLookupPct: 90, lookupsPerPlayout: 12.3, lookups: 4739 }
+summary:
+  all:
+    puzzles: 64
+    delayMoves: { n: 43, mean: 10.457, sd: 7.256, sem: 1.107 }
+    combined: { n: 43, mean: 14.06, sd: 9.134, sem: 1.393 }
+    trickiness: { n: 64, mean: 0.425, sd: 0.168, sem: 0.021 }
+    earlyTrickiness: { n: 64, mean: 0.506, sd: 0.163, sem: 0.02 }
+  winGoal:
+    all:
+      puzzles: 43
+      delayMoves: { n: 43, mean: 10.457, sd: 7.256, sem: 1.107 }
+      combined: { n: 43, mean: 14.06, sd: 9.134, sem: 1.393 }
+      trickiness: { n: 43, mean: 0.404, sd: 0.166, sem: 0.025 }
+      earlyTrickiness: { n: 43, mean: 0.475, sd: 0.178, sem: 0.027 }
+    moreThanSixMen:
+      puzzles: 21
+      delayMoves: { n: 21, mean: 10.762, sd: 6.636, sem: 1.448 }
+      combined: { n: 21, mean: 14.851, sd: 8.545, sem: 1.865 }
+      trickiness: { n: 21, mean: 0.438, sd: 0.149, sem: 0.033 }
+      earlyTrickiness: { n: 21, mean: 0.536, sd: 0.099, sem: 0.022 }
+    sixOrLessMen:
+      puzzles: 22
+      delayMoves: { n: 22, mean: 10.167, sd: 7.791, sem: 1.661 }
+      combined: { n: 22, mean: 13.306, sd: 9.603, sem: 2.047 }
+      trickiness: { n: 22, mean: 0.372, sd: 0.175, sem: 0.037 }
+      earlyTrickiness: { n: 22, mean: 0.417, sd: 0.213, sem: 0.045 }
+  drawGoal:
+    all:
+      puzzles: 21
+      trickiness: { n: 21, mean: 0.467, sd: 0.163, sem: 0.036 }
+      earlyTrickiness: { n: 21, mean: 0.57, sd: 0.101, sem: 0.022 }
+    moreThanSixMen:
+      puzzles: 9
+      trickiness: { n: 9, mean: 0.371, sd: 0.162, sem: 0.054 }
+      earlyTrickiness: { n: 9, mean: 0.556, sd: 0.075, sem: 0.025 }
+    sixOrLessMen:
+      puzzles: 12
+      trickiness: { n: 12, mean: 0.539, sd: 0.122, sem: 0.035 }
+      earlyTrickiness: { n: 12, mean: 0.581, sd: 0.115, sem: 0.033 }
+puzzles:
+  - fen: "8/8/8/1p2rK2/1P6/2P3P1/2k5/8 w - - 0 65"
+    category: "/♖ vs Pawns"
+    goal: "win"
+    men: 7
+    delayMoves: 6
+    trickiness: 0.646
+    earlyTrickiness: 0.645
+    combined: 9.9
+    avgMoveTimeMs: 281
+    tablebaseMovesPct: 100
+    tablebaseLookups: 15
+    playouts:
+      - { delayMoves: 6, trickiness: 0.629, combined: 9.8, endReason: "material-truncated", avgMoveTimeMs: 292, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 279, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 284, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 280, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 274, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 275, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kxe5 Kxc3 2. g4 Kxb4 3. g5 Ka3 4. g6 b4 5. g7 b3 6. g8=Q b2" }
+  - fen: "8/8/8/8/2PK4/8/3k3r/8 w - - 0 1"
+    category: "/♖ vs Pawns"
+    goal: "draw"
+    men: 4
+    delayMoves: 12.8
+    trickiness: 0.294
+    earlyTrickiness: 0.333
+    combined: 16.6
+    avgMoveTimeMs: 657
+    tablebaseMovesPct: 100
+    tablebaseLookups: 12.8
+    playouts:
+      - { delayMoves: 15, trickiness: 0.283, combined: 19.2, endReason: "insufficient-material", avgMoveTimeMs: 682, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. c5 Rh4+ 2. Kd5 Kd3 3. c6 Rh5+ 4. Ke6 Rh6+ 5. Kd5 Rh5+ 6. Ke6 Rh6+ 7. Kd7 Rh7+ 8. Kd6 Rh6+ 9. Kd7 Rh7+ 10. Kd6 Rh6+ 11. Kc5 Rh5+ 12. Kb6 Kc4 13. c7 Rh6+ 14. Kb7 Rh7 15. Kb8 Rxc7 16. Kxc7" }
+      - { delayMoves: 11, trickiness: 0.235, combined: 13.6, endReason: "insufficient-material", avgMoveTimeMs: 631, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. c5 Rh4+ 2. Kd5 Kd3 3. c6 Rh5+ 4. Ke6 Rh6+ 5. Kd5 Rh5+ 6. Ke6 Rh6+ 7. Kd7 Rh7+ 8. Kc8 Kc4 9. c7 Kc5 10. Kb8 Rh8+ 11. c8=Q+ Rxc8+ 12. Kxc8" }
+      - { delayMoves: 15, trickiness: 0.228, combined: 18.4, endReason: "insufficient-material", avgMoveTimeMs: 599, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. c5 Rh4+ 2. Kd5 Kd3 3. c6 Rh5+ 4. Ke6 Rh6+ 5. Kd5 Rh5+ 6. Kd6 Rh6+ 7. Kc5 Rh5+ 8. Kb6 Kc4 9. c7 Rh6+ 10. Kb7 Rh7 11. Kc6 Rh6+ 12. Kd7 Rh7+ 13. Kc6 Rh6+ 14. Kb7 Rh7 15. Kb8 Rxc7 16. Kxc7" }
+      - { delayMoves: 14, trickiness: 0.253, combined: 17.5, endReason: "insufficient-material", avgMoveTimeMs: 641, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1. c5 Rh4+ 2. Kd5 Kd3 3. c6 Rh5+ 4. Ke6 Rh6+ 5. Kd7 Rh7+ 6. Kd6 Rh6+ 7. Kd7 Rh7+ 8. Kd6 Rh6+ 9. Kc5 Rh5+ 10. Kb6 Kc4 11. c7 Rh6+ 12. Kb7 Rh7 13. Kb8 Rh8+ 14. c8=R+ Rxc8+ 15. Kxc8" }
+      - { delayMoves: 13, trickiness: 0.353, combined: 17.6, endReason: "insufficient-material", avgMoveTimeMs: 688, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. c5 Rh4+ 2. Ke5 Kc3 3. c6 Rh5+ 4. Kd6 Rh6+ 5. Kd7 Rh7+ 6. Kd6 Rh6+ 7. Kd7 Rh7+ 8. Kc8 Kc4 9. c7 Kc5 10. Kb8 Rh8+ 11. Kb7 Rh7 12. Kb8 Rh8+ 13. c8=Q+ Rxc8+ 14. Kxc8" }
+      - { delayMoves: 9, trickiness: 0.41, combined: 12.7, endReason: "insufficient-material", avgMoveTimeMs: 724, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. c5 Rh4+ 2. Ke5 Kc3 3. c6 Rh5+ 4. Ke6 Rh6+ 5. Kd5 Kb4 6. c7 Rh8 7. Kc6 Kc4 8. Kb7 Rh7 9. Kb8 Rxc7 10. Kxc7" }
+  - fen: "5k2/5p2/4qQ2/3K4/8/5P2/8/8 w - - 0 61"
+    category: "/♕ vs ♛"
+    goal: "win"
+    men: 6
+    delayMoves: 7
+    trickiness: 0.445
+    earlyTrickiness: 0.348
+    combined: 10.1
+    avgMoveTimeMs: 354
+    tablebaseMovesPct: 100
+    tablebaseLookups: 7
+    playouts:
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 377, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 329, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 331, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 355, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+      - { delayMoves: 7, trickiness: 0.445, combined: 10.1, endReason: "auto-win", avgMoveTimeMs: 329, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qxe6 fxe6+ 2. Kxe6 Ke8 3. f4 Kf8 4. f5 Ke8 5. f6 Kf8 6. f7 Kg7 7. Ke7 Kg6" }
+  - fen: "1N6/8/8/P6p/8/6k1/6p1/6K1 b - - 0 50"
+    category: "/♘ vs Pawns"
+    goal: "win"
+    men: 6
+    delayMoves: 2
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 3.3
+    avgMoveTimeMs: 27
+    tablebaseMovesPct: 100
+    tablebaseLookups: 2
+    playouts:
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 29, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 28, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 26, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 26, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 27, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "checkmate", avgMoveTimeMs: 28, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1... h4 2. a6 h3 3. a7 h2#" }
+  - fen: "3r2k1/p4ppp/8/4Q3/8/8/PP3PPP/6K1 b - - 0 23"
+    category: "/♕ vs ♜"
+    goal: "win"
+    men: 13
+    delayMoves: 1
+    trickiness: 0.621
+    earlyTrickiness: 0.621
+    combined: 1.6
+    avgMoveTimeMs: 23
+    tablebaseMovesPct: 0
+    tablebaseLookups: 0
+    playouts:
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 24, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 24, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 24, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+      - { delayMoves: 1, trickiness: 0.621, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rd1+ 2. Qe1 Rxe1#" }
+  - fen: "8/4k3/p5p1/1p2Pr1p/1P1K4/P4R1P/8/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 12
+    delayMoves: 17.8
+    trickiness: 0.459
+    earlyTrickiness: 0.616
+    combined: 26
+    avgMoveTimeMs: 447
+    tablebaseMovesPct: 80
+    tablebaseLookups: 15.8
+    playouts:
+      - { delayMoves: 19, trickiness: 0.502, combined: 28.5, endReason: "checkmate", avgMoveTimeMs: 496, tablebaseMovesPct: 79, tablebaseLookups: 15, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kd5 6. Kg4 Kc4 7. Kxh4 Kb3 8. Kg5 Kxa3 9. h4 Kxb4 10. h5 a5 11. h6 a4 12. h7 a3 13. Kf4 a2 14. h8=Q Ka3 15. Qa1 b4 16. Ke5 b3 17. Qc3 Ka4 18. Kd5 Ka3 19. Kc4 a1=Q 20. Qxa1#" }
+      - { delayMoves: 14, trickiness: 0.485, combined: 20.8, endReason: "material-truncated", avgMoveTimeMs: 537, tablebaseMovesPct: 80, tablebaseLookups: 16, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kd5 6. Kg4 Kc4 7. Kxh4 Kb3 8. Kg4 Kxa3 9. h4 Kxb4 10. h5 a5 11. h6 a4 12. h7 a3 13. Kf5 a2 14. h8=Q Ka3" }
+      - { delayMoves: 21, trickiness: 0.477, combined: 31, endReason: "checkmate", avgMoveTimeMs: 431, tablebaseMovesPct: 81, tablebaseLookups: 17, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kd5 6. Kg5 Kc4 7. Kxh4 Kb3 8. Kg5 Kxa3 9. h4 Kxb4 10. h5 a5 11. h6 a4 12. Kf4 a3 13. h7 a2 14. h8=Q Ka3 15. Qc3+ Ka4 16. Ke4 b4 17. Qa1 Ka3 18. Kd3 b3 19. Kc4 b2 20. Qe1 b1=Q 21. Qa5+ Kb2 22. Qc3#" }
+      - { delayMoves: 20, trickiness: 0.461, combined: 29.2, endReason: "checkmate", avgMoveTimeMs: 437, tablebaseMovesPct: 80, tablebaseLookups: 16, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kd5 6. Kg4 Kc4 7. Kxh4 Kb3 8. Kg3 Kxa3 9. h4 Kxb4 10. h5 a5 11. h6 a4 12. h7 a3 13. Kf3 a2 14. h8=Q Kb3 15. Ke4 b4 16. Qa1 Ka3 17. Kd3 b3 18. Kc4 b2 19. Qe1 b1=Q 20. Qa5+ Kb2 21. Qc3#" }
+      - { delayMoves: 19, trickiness: 0.343, combined: 25.5, endReason: "checkmate", avgMoveTimeMs: 346, tablebaseMovesPct: 79, tablebaseLookups: 15, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kf6 6. Kg4 Kg6 7. Kxh4 Kf5 8. Kh5 Kf6 9. h4 Kg7 10. Kg5 Kh7 11. h5 Kg7 12. h6+ Kh7 13. Kh5 Kh8 14. Kg6 Kg8 15. h7+ Kh8 16. Kh6 a5 17. bxa5 b4 18. a6 bxa3 19. a7 a2 20. a8=Q#" }
+      - { delayMoves: 14, trickiness: 0.485, combined: 20.8, endReason: "material-truncated", avgMoveTimeMs: 433, tablebaseMovesPct: 80, tablebaseLookups: 16, moves: "1. Rxf5 gxf5 2. Kd5 h4 3. e6 f4 4. Ke4 Kxe6 5. Kxf4 Kd5 6. Kg4 Kc4 7. Kxh4 Kb3 8. Kg3 Kxa3 9. h4 Kxb4 10. h5 a5 11. h6 a4 12. h7 a3 13. Kf4 a2 14. h8=Q Ka3" }
+  - fen: "6q1/6P1/8/8/3Q4/6K1/8/1k6 w - - 0 1"
+    category: "/♕ vs ♛"
+    goal: "win"
+    men: 5
+    delayMoves: 7.7
+    trickiness: 0.33
+    earlyTrickiness: 0.254
+    combined: 10.2
+    avgMoveTimeMs: 684
+    tablebaseMovesPct: 100
+    tablebaseLookups: 9.2
+    playouts:
+      - { delayMoves: 7, trickiness: 0.362, combined: 9.5, endReason: "material-truncated", avgMoveTimeMs: 693, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Kg2 Qa8+ 2. Kg1 Qe8 3. Qd3+ Kb2 4. Qg3 Qg8 5. Qf2+ Kc3 6. Qf8 Qd5 7. g8=Q Qd1+" }
+      - { delayMoves: 9, trickiness: 0.319, combined: 11.9, endReason: "material-truncated", avgMoveTimeMs: 671, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Qg4 Qb8+ 2. Kg2 Qb7+ 3. Kh2 Qc7+ 4. Qg3 Qc2+ 5. Qg2 Qh7+ 6. Kg1 Qg8 7. Qf1+ Kb2 8. Qf8 Qh7 9. g8=Q Qb1+" }
+      - { delayMoves: 9, trickiness: 0.316, combined: 11.8, endReason: "material-truncated", avgMoveTimeMs: 759, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Qg4 Qb8+ 2. Kg2 Qb7+ 3. Kh2 Qc7+ 4. Qg3 Qc2+ 5. Qg2 Qh7+ 6. Kg1 Qg8 7. Qf1+ Kb2 8. Qf8 Qh7 9. g8=Q Qb1+" }
+      - { delayMoves: 5, trickiness: 0.273, combined: 6.4, endReason: "material-truncated", avgMoveTimeMs: 606, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Qd3+ Kb2 2. Qg6 Kc3 3. Qf6+ Kd3 4. Qf8 Qh7 5. g8=Q Qc7+" }
+      - { delayMoves: 7, trickiness: 0.401, combined: 9.8, endReason: "auto-win", avgMoveTimeMs: 601, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Qd3+ Kb2 2. Qe2+ Kc3 3. Qg4 Kd3 4. Qf3+ Kd4 5. Qf4+ Kd5 6. Qf8 Qh7 7. g8=Q+ Qxg8+" }
+      - { delayMoves: 9, trickiness: 0.312, combined: 11.8, endReason: "material-truncated", avgMoveTimeMs: 717, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Qg4 Qb8+ 2. Kg2 Qb7+ 3. Kh2 Qc7+ 4. Qg3 Qc2+ 5. Qg2 Qh7+ 6. Kg1 Qg8 7. Qf1+ Kb2 8. Qf8 Qh7 9. g8=Q Qb1+" }
+  - fen: "4K3/8/p2B2P1/8/4kP2/8/r7/8 w - - 0 1"
+    category: "/♖ vs ♝"
+    goal: "win"
+    men: 7
+    delayMoves: 10.3
+    trickiness: 0.371
+    earlyTrickiness: 0.482
+    combined: 14.2
+    avgMoveTimeMs: 672
+    tablebaseMovesPct: 100
+    tablebaseLookups: 23.3
+    playouts:
+      - { delayMoves: 15, trickiness: 0.316, combined: 19.7, endReason: "material-truncated", avgMoveTimeMs: 691, tablebaseMovesPct: 100, tablebaseLookups: 26, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd7 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka7 Kf6 8. g8=Q Rb5 9. Qe8 Re5 10. Qa4 Re6 11. Qf4+ Ke7 12. Kb7 a5 13. Kc7 a4 14. Qd4 Kf7 15. Qxa4 Re7+" }
+      - { delayMoves: 9, trickiness: 0.415, combined: 12.7, endReason: "material-truncated", avgMoveTimeMs: 668, tablebaseMovesPct: 100, tablebaseLookups: 21, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd7 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka7 Kf6 8. g8=Q Rb5 9. Kxa6 Re5" }
+      - { delayMoves: 9, trickiness: 0.378, combined: 12.4, endReason: "material-truncated", avgMoveTimeMs: 670, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd8 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka7 Kf6 8. g8=Q Rb5 9. Kxa6 Re5" }
+      - { delayMoves: 9, trickiness: 0.373, combined: 12.4, endReason: "material-truncated", avgMoveTimeMs: 707, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd8 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka7 Kf6 8. g8=Q Rb5 9. Kxa6 Re5" }
+      - { delayMoves: 9, trickiness: 0.41, combined: 12.7, endReason: "material-truncated", avgMoveTimeMs: 676, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd7 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka7 Kf6 8. g8=Q Rb5 9. Kxa6 Re5" }
+      - { delayMoves: 11, trickiness: 0.331, combined: 14.6, endReason: "material-truncated", avgMoveTimeMs: 629, tablebaseMovesPct: 100, tablebaseLookups: 27, moves: "1. Be7 Kxf4 2. Bg5+ Kxg5 3. g7 Re2+ 4. Kd8 Rd2+ 5. Kc7 Rc2+ 6. Kb7 Rb2+ 7. Ka8 Kf6 8. g8=Q Rb5 9. Qc4 Ke5 10. Ka7 Kd6 11. Kxa6 Rc5" }
+  - fen: "8/5k2/R5p1/5p1p/5P1P/p5P1/6K1/r7 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "draw"
+    men: 11
+    delayMoves: 14.7
+    trickiness: 0.59
+    earlyTrickiness: 0.592
+    combined: 23.3
+    avgMoveTimeMs: 587
+    tablebaseMovesPct: 11
+    tablebaseLookups: 1.7
+    playouts:
+      - { delayMoves: 11, trickiness: 0.611, combined: 17.7, endReason: "threefold-repetition", avgMoveTimeMs: 523, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Kf3 a2 2. Kg2 Ke7 3. Ra4 Kd6 4. Ra5 Kc6 5. Ra3 Kb5 6. Ra7 Kb4 7. Ra8 Kb3 8. Rb8+ Kc4 9. Ra8 Kb3 10. Rb8+ Kc4 11. Ra8 Kb3" }
+      - { delayMoves: 15, trickiness: 0.618, combined: 24.3, endReason: "threefold-repetition", avgMoveTimeMs: 600, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Kf2 a2 2. Kg2 Ke7 3. Kh2 Kd7 4. Kg2 Kc7 5. Ra7+ Kb6 6. Ra8 Kc5 7. Rc8+ Kd4 8. Rd8+ Ke3 9. Ra8 Kd3 10. Rd8+ Kc4 11. Ra8 Kb3 12. Rb8+ Kc4 13. Rc8+ Kd3 14. Rd8+ Kc4 15. Rc8+ Kd3 16. Rd8+" }
+      - { delayMoves: 13, trickiness: 0.606, combined: 20.9, endReason: "threefold-repetition", avgMoveTimeMs: 506, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Kf3 a2 2. Kg2 Ke7 3. Kh2 Kd7 4. Ra5 Kc6 5. Kg2 Kb6 6. Ra3 Kb5 7. Ra8 Kb4 8. Rb8+ Kc3 9. Rc8+ Kd4 10. Rd8+ Ke3 11. Re8+ Kd4 12. Rd8+ Ke3 13. Re8+ Kd4 14. Rd8+" }
+      - { delayMoves: 13, trickiness: 0.625, combined: 21.1, endReason: "threefold-repetition", avgMoveTimeMs: 663, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Kf2 a2 2. Kg2 Ke7 3. Ra7+ Kd6 4. Ra4 Kc5 5. Ra8 Kd4 6. Ra7 Kc3 7. Rc7+ Kd4 8. Rd7+ Kc5 9. Ra7 Kd4 10. Ra8 Kc3 11. Rc8+ Kd4 12. Ra8 Kc3 13. Rc8+ Kd4 14. Ra8" }
+      - { delayMoves: 23, trickiness: 0.483, combined: 34.1, endReason: "threefold-repetition", avgMoveTimeMs: 603, tablebaseMovesPct: 43, tablebaseLookups: 10, moves: "1. Kf3 Ke8 2. Kg2 Kd7 3. Rxg6 Rb1 4. Ra6 Rb2+ 5. Kf3 a2 6. Ke3 Kc7 7. Kd3 Rg2 8. Kd4 Kb7 9. Ra4 Kb6 10. Ke5 Kb5 11. Ra8 Kb4 12. Kxf5 Kb3 13. Kg6 Rxg3+ 14. Kxh5 Kb2 15. Rxa2+ Kxa2 16. f5 Kb3 17. f6 Kc4 18. f7 Rf3 19. Kg6 Kd5 20. Kg7 Rg3+ 21. Kf6 Rf3+ 22. Kg7 Rg3+ 23. Kh8 Rf3 24. Kg7" }
+      - { delayMoves: 13, trickiness: 0.598, combined: 20.8, endReason: "threefold-repetition", avgMoveTimeMs: 601, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Kf2 a2 2. Kg2 Ke7 3. Kh2 Kd7 4. Ra8 Kc6 5. Kg2 Kd5 6. Ra4 Kc5 7. Ra5+ Kb4 8. Ra7 Kb3 9. Rb7+ Kc4 10. Rc7+ Kd3 11. Rd7+ Kc4 12. Rc7+ Kd3 13. Rd7+ Kc4 14. Rc7+" }
+  - fen: "2k5/p1p5/4P3/1p6/4P1p1/1P6/2PK4/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 10
+    delayMoves: 29.8
+    trickiness: 0.242
+    earlyTrickiness: 0.621
+    combined: 37
+    avgMoveTimeMs: 489
+    tablebaseMovesPct: 88
+    tablebaseLookups: 26.2
+    playouts:
+      - { delayMoves: 55, trickiness: 0.16, combined: 63.8, endReason: "auto-draw", avgMoveTimeMs: 461, tablebaseMovesPct: 93, tablebaseLookups: 51, moves: "1. b4 Kd8 2. Ke3 Ke7 3. Kf4 Kxe6 4. c3 c5 5. Kxg4 cxb4 6. cxb4 a5 7. bxa5 b4 8. a6 b3 9. a7 b2 10. a8=Q b1=Q 11. Qe8+ Kd6 12. Qd8+ Ke6 13. Qe8+ Kd6 14. Qf8+ Kd7 15. Qf7+ Kd6 16. Qf6+ Kd7 17. Qe5 Qg1+ 18. Kf5 Qf2+ 19. Kg6 Qb6+ 20. Kf7 Qb3+ 21. Kf6 Qb6+ 22. Kf7 Qb3+ 23. Kf6 Qb6+ 24. Kg7 Qe6 25. Qb5+ Ke7 26. Qg5+ Ke8 27. Qf5 Qe7+ 28. Kg8 Kd8 29. e5 Qe8+ 30. Kg7 Qe7+ 31. Kh8 Qe8+ 32. Kg7 Qe7+ 33. Kg6 Qe8+ 34. Kh7 Qe7+ 35. Kh6 Qh4+ 36. Kg6 Qe7 37. Qd3+ Ke8 38. Qb5+ Kd8 39. Qd5+ Ke8 40. Qg8+ Kd7 41. Qf7 Kd8 42. Qg8+ Kd7 43. Kf5 Qc5 44. Qh7+ Ke8 45. Qg6+ Kd8 46. Qg8+ Kd7 47. Qf7+ Kd8 48. Qf6+ Ke8 49. Qe6+ Kd8 50. Kg6 Qg1+ 51. Kf7 Qa7+ 52. Kg6 Qg1+ 53. Kf7 Qa7+ 54. Kf6 Qf2+ 55. Qf5 Qxf5+" }
+      - { delayMoves: 30, trickiness: 0.248, combined: 37.4, endReason: "auto-draw", avgMoveTimeMs: 493, tablebaseMovesPct: 87, tablebaseLookups: 26, moves: "1. b4 Kd8 2. Ke3 Ke7 3. Kf4 Kxe6 4. c3 c5 5. Kxg4 cxb4 6. cxb4 a5 7. bxa5 b4 8. a6 b3 9. a7 b2 10. a8=Q b1=Q 11. Qe8+ Kd6 12. Qg6+ Ke7 13. Qg5+ Ke6 14. Qf5+ Ke7 15. Qe5+ Kf7 16. Qd5+ Ke7 17. Qe5+ Kf7 18. Qf5+ Ke7 19. Qg5+ Ke6 20. Qd5+ Ke7 21. Qc5+ Ke6 22. Qd4 Qf1 23. Qd5+ Ke7 24. Qe5+ Kd8 25. Qd5+ Ke7 26. Qe5+ Kd8 27. Qd6+ Ke8 28. Qe6+ Kd8 29. Kg5 Qg2+ 30. Qg4 Qxg4+" }
+      - { delayMoves: 24, trickiness: 0.278, combined: 30.7, endReason: "auto-draw", avgMoveTimeMs: 451, tablebaseMovesPct: 88, tablebaseLookups: 21, moves: "1. b4 Kd8 2. Ke3 Ke7 3. Kf4 Kxe6 4. Kxg4 c5 5. c3 cxb4 6. cxb4 a5 7. bxa5 b4 8. a6 b3 9. a7 b2 10. a8=Q b1=Q 11. Qe8+ Kd6 12. Qd8+ Ke6 13. Qe8+ Kd6 14. Qd8+ Ke6 15. Qc8+ Ke7 16. Qc7+ Ke6 17. Qc8+ Ke7 18. Qc5+ Ke6 19. Qd4 Qf1 20. Qd5+ Ke7 21. Qg5+ Ke6 22. Qd5+ Ke7 23. Qg5+ Ke6 24. Qf5+ Qxf5+" }
+      - { delayMoves: 26, trickiness: 0.229, combined: 31.9, endReason: "auto-draw", avgMoveTimeMs: 599, tablebaseMovesPct: 85, tablebaseLookups: 22, moves: "1. b4 Kd8 2. Ke2 Ke7 3. Ke3 Kxe6 4. Kf4 g3 5. Kxg3 c5 6. c3 cxb4 7. cxb4 a5 8. bxa5 b4 9. a6 b3 10. a7 b2 11. a8=Q b1=Q 12. Qd5+ Ke7 13. Qe5+ Kf7 14. Qh5+ Ke7 15. Qf3 Qg1+ 16. Kf4 Qh2+ 17. Kf5 Qh7+ 18. Kg4 Qg6+ 19. Kh3 Qh6+ 20. Kg3 Qg5+ 21. Qg4 Qe3+ 22. Kg2 Qd2+ 23. Kh3 Qe3+ 24. Kg2 Qd2+ 25. Kg3 Qe3+ 26. Qf3 Qxf3+" }
+      - { delayMoves: 24, trickiness: 0.249, combined: 30, endReason: "auto-draw", avgMoveTimeMs: 488, tablebaseMovesPct: 88, tablebaseLookups: 21, moves: "1. b4 Kd8 2. Ke3 Ke7 3. Kf4 Kxe6 4. Kxg4 c5 5. c3 cxb4 6. cxb4 a5 7. bxa5 b4 8. a6 b3 9. a7 b2 10. a8=Q b1=Q 11. Qe8+ Kd6 12. Qd8+ Ke6 13. Qd5+ Ke7 14. Qe5+ Kf7 15. Qf5+ Ke7 16. Qe5+ Kf7 17. Qf4+ Ke6 18. Qf5+ Ke7 19. Qc5+ Ke6 20. Qd5+ Ke7 21. Qg5+ Ke6 22. Qf4 Qg1+ 23. Kf3 Qf1+ 24. Kg3 Qxf4+" }
+      - { delayMoves: 20, trickiness: 0.287, combined: 25.7, endReason: "auto-draw", avgMoveTimeMs: 465, tablebaseMovesPct: 80, tablebaseLookups: 16, moves: "1. b4 Kd8 2. c3 Ke7 3. Ke3 Kxe6 4. Kf4 c5 5. Kxg4 cxb4 6. cxb4 a5 7. bxa5 b4 8. a6 b3 9. a7 b2 10. a8=Q b1=Q 11. Qe8+ Kd6 12. Qd8+ Ke6 13. Qd5+ Ke7 14. Qe5+ Kf7 15. Qf5+ Ke7 16. Qc5+ Ke6 17. Qf5+ Ke7 18. Kh5 Qh1+ 19. Kg6 Qg2+ 20. Qg5+ Qxg5+" }
+  - fen: "5k2/8/5PK1/8/8/8/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 3
+    delayMoves: 2
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 3.3
+    avgMoveTimeMs: 403
+    tablebaseMovesPct: 100
+    tablebaseLookups: 2
+    playouts:
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 404, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "auto-win", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. f7 Ke7 2. Kg7 Ke6" }
+  - fen: "6k1/4P3/3KP3/8/8/8/3r4/8 w - - 0 1"
+    category: "/♖ vs Pawns"
+    goal: "win"
+    men: 5
+    delayMoves: 5.7
+    trickiness: 0.091
+    earlyTrickiness: 0.069
+    combined: 6.2
+    avgMoveTimeMs: 536
+    tablebaseMovesPct: 100
+    tablebaseLookups: 8.7
+    playouts:
+      - { delayMoves: 7, trickiness: 0.067, combined: 7.5, endReason: "material-truncated", avgMoveTimeMs: 493, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Ke5 Re2+ 2. Kf6 Rf2+ 3. Kg6 Rg2+ 4. Kh5 Rh2+ 5. Kg4 Rg2+ 6. Kf3 Rg1 7. e8=Q+ Kh7" }
+      - { delayMoves: 3, trickiness: 0.016, combined: 3, endReason: "auto-win", avgMoveTimeMs: 675, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ke5 Re2+ 2. Kf6 Rf2+ 3. Kg5 Rf8" }
+      - { delayMoves: 7, trickiness: 0.067, combined: 7.5, endReason: "material-truncated", avgMoveTimeMs: 499, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Ke5 Re2+ 2. Kf6 Rf2+ 3. Kg6 Rg2+ 4. Kh5 Rh2+ 5. Kg4 Rg2+ 6. Kf3 Rg1 7. e8=Q+ Kg7" }
+      - { delayMoves: 7, trickiness: 0.124, combined: 7.9, endReason: "material-truncated", avgMoveTimeMs: 560, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Ke5 Re2+ 2. Kf5 Rf2+ 3. Kg5 Rg2+ 4. Kh5 Rh2+ 5. Kg4 Rg2+ 6. Kf3 Rg1 7. e8=Q+ Kg7" }
+      - { delayMoves: 7, trickiness: 0.124, combined: 7.9, endReason: "material-truncated", avgMoveTimeMs: 518, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Ke5 Re2+ 2. Kf5 Rf2+ 3. Kg6 Rg2+ 4. Kh5 Rh2+ 5. Kg4 Rg2+ 6. Kf3 Rg1 7. e8=Q+ Kh7" }
+      - { delayMoves: 3, trickiness: 0.149, combined: 3.4, endReason: "auto-win", avgMoveTimeMs: 671, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ke5 Re2+ 2. Kf5 Rf2+ 3. Kg5 Rf8" }
+  - fen: "8/8/1p4pp/1p3p2/5PPP/3K4/k7/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 10
+    delayMoves: 5.7
+    trickiness: 0.643
+    earlyTrickiness: 0.64
+    combined: 9.3
+    avgMoveTimeMs: 313
+    tablebaseMovesPct: 72
+    tablebaseLookups: 6.8
+    playouts:
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 338, tablebaseMovesPct: 80, tablebaseLookups: 8, moves: "1. h5 gxh5 2. g5 hxg5 3. fxg5 b4 4. g6 b3 5. g7 b2 6. g8=Q+ Ka1" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 338, tablebaseMovesPct: 80, tablebaseLookups: 8, moves: "1. h5 gxh5 2. g5 hxg5 3. fxg5 b4 4. g6 b3 5. g7 b2 6. g8=Q+ Ka1" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 297, tablebaseMovesPct: 80, tablebaseLookups: 8, moves: "1. h5 gxh5 2. g5 hxg5 3. fxg5 b4 4. g6 b3 5. g7 b2 6. g8=Q+ Ka1" }
+      - { delayMoves: 4, trickiness: 0.65, combined: 6.6, endReason: "material-truncated", avgMoveTimeMs: 364, tablebaseMovesPct: 14, tablebaseLookups: 1, moves: "1. h5 b4 2. hxg6 b3 3. g7 b2 4. g8=Q+ Ka1" }
+      - { delayMoves: 6, trickiness: 0.645, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 257, tablebaseMovesPct: 80, tablebaseLookups: 8, moves: "1. h5 gxh5 2. g5 hxg5 3. fxg5 b4 4. g6 b3 5. g7 b2 6. g8=Q+ Ka1" }
+      - { delayMoves: 6, trickiness: 0.613, combined: 9.7, endReason: "material-truncated", avgMoveTimeMs: 300, tablebaseMovesPct: 80, tablebaseLookups: 8, moves: "1. h5 gxh5 2. g5 hxg5 3. fxg5 b4 4. g6 b3 5. g7 b2 6. g8=Q+ Ka1" }
+  - fen: "8/8/8/7K/1B3k2/5n2/4p3/8 w - - 0 1"
+    category: "/♗ vs ♞"
+    goal: "draw"
+    men: 5
+    delayMoves: 4.5
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 7.4
+    avgMoveTimeMs: 816
+    tablebaseMovesPct: 100
+    tablebaseLookups: 4.5
+    playouts:
+      - { delayMoves: 4, trickiness: 0.65, combined: 6.6, endReason: "threefold-repetition", avgMoveTimeMs: 815, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Ba5 Kf5 4. Bb4 Kf4 5. Ba5" }
+      - { delayMoves: 5, trickiness: 0.65, combined: 8.3, endReason: "threefold-repetition", avgMoveTimeMs: 816, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Bb4 Kf5 4. Bc3 Kf4 5. Bb4 Kf5 6. Bc3" }
+      - { delayMoves: 4, trickiness: 0.65, combined: 6.6, endReason: "threefold-repetition", avgMoveTimeMs: 818, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Ba5 Kf5 4. Bc3 Kf4 5. Ba5" }
+      - { delayMoves: 4, trickiness: 0.65, combined: 6.6, endReason: "threefold-repetition", avgMoveTimeMs: 814, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Ba5 Kf5 4. Bb4 Kf4 5. Ba5" }
+      - { delayMoves: 5, trickiness: 0.65, combined: 8.3, endReason: "threefold-repetition", avgMoveTimeMs: 819, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Bb4 Kf5 4. Bc3 Kf4 5. Bb4 Kf5 6. Bc3" }
+      - { delayMoves: 5, trickiness: 0.65, combined: 8.3, endReason: "threefold-repetition", avgMoveTimeMs: 815, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Ba5 Kf5 2. Bc3 Kf4 3. Bb4 Kf5 4. Bc3 Kf4 5. Bb4 Kf5 6. Bc3" }
+  - fen: "8/8/6p1/pk2K1Pp/7P/5P2/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 8
+    delayMoves: 12
+    trickiness: 0.544
+    earlyTrickiness: 0.65
+    combined: 18.5
+    avgMoveTimeMs: 433
+    tablebaseMovesPct: 100
+    tablebaseLookups: 18
+    playouts:
+      - { delayMoves: 8, trickiness: 0.65, combined: 13.2, endReason: "material-truncated", avgMoveTimeMs: 471, tablebaseMovesPct: 100, tablebaseLookups: 18, moves: "1. f4 a4 2. Kd4 Kc6 3. f5 gxf5 4. g6 a3 5. Kc3 a2 6. Kb2 f4 7. g7 f3 8. g8=Q f2" }
+      - { delayMoves: 9, trickiness: 0.648, combined: 14.8, endReason: "material-truncated", avgMoveTimeMs: 333, tablebaseMovesPct: 100, tablebaseLookups: 17, moves: "1. f4 a4 2. Kd4 a3 3. Kc3 Kc5 4. f5 gxf5 5. g6 f4 6. g7 a2 7. Kb2 Kd4 8. Kxa2 f3 9. g8=Q Ke3" }
+      - { delayMoves: 14, trickiness: 0.492, combined: 20.9, endReason: "material-truncated", avgMoveTimeMs: 515, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. f4 a4 2. Kd4 Kb4 3. Kd3 a3 4. Kc2 Kc4 5. f5 gxf5 6. g6 a2 7. Kb2 a1=Q+ 8. Kxa1 f4 9. g7 f3 10. g8=Q+ Kd3 11. Kb2 f2 12. Kb3 f1=Q 13. Qc4+ Ke3 14. Qxf1 Ke4" }
+      - { delayMoves: 10, trickiness: 0.563, combined: 15.6, endReason: "material-truncated", avgMoveTimeMs: 470, tablebaseMovesPct: 100, tablebaseLookups: 18, moves: "1. f4 a4 2. Kd4 Kb4 3. Kd3 a3 4. Kc2 Kc4 5. f5 gxf5 6. g6 a2 7. Kb2 f4 8. g7 a1=Q+ 9. Kxa1 f3 10. g8=Q+ Kd3" }
+      - { delayMoves: 23, trickiness: 0.272, combined: 29.2, endReason: "auto-win", avgMoveTimeMs: 374, tablebaseMovesPct: 100, tablebaseLookups: 23, moves: "1. f4 a4 2. Kd4 Kb4 3. Kd3 a3 4. Kc2 Kc4 5. f5 Kd5 6. fxg6 Ke6 7. Kb3 Ke7 8. Kxa3 Kf8 9. Kb4 Kg7 10. Kc5 Kxg6 11. Kd6 Kf5 12. Ke7 Kg6 13. Kf8 Kh7 14. Kf7 Kh8 15. Kg6 Kg8 16. Kxh5 Kg7 17. g6 Kg8 18. Kg5 Kg7 19. h5 Kg8 20. Kf6 Kf8 21. g7+ Kg8 22. h6 Kh7 23. Kf7 Kxh6" }
+      - { delayMoves: 8, trickiness: 0.642, combined: 13.1, endReason: "material-truncated", avgMoveTimeMs: 458, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. f4 a4 2. Kd4 Kc6 3. f5 gxf5 4. g6 a3 5. Kc3 a2 6. Kb2 Kd6 7. g7 f4 8. g8=Q Ke5" }
+  - fen: "8/6p1/8/7k/4PK2/8/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 4
+    delayMoves: 6
+    trickiness: 0.642
+    earlyTrickiness: 0.65
+    combined: 9.9
+    avgMoveTimeMs: 233
+    tablebaseMovesPct: 100
+    tablebaseLookups: 6
+    playouts:
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 248, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 220, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 186, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 220, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 246, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+      - { delayMoves: 6, trickiness: 0.642, combined: 9.9, endReason: "checkmate", avgMoveTimeMs: 278, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Kf5 g5 2. e5 g4 3. e6 g3 4. e7 g2 5. e8=Q+ Kh4 6. Kf4 g1=Q 7. Qh8#" }
+  - fen: "1k6/8/8/p7/8/r4RK1/5P2/8 b - - 0 56"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 6
+    delayMoves: 5
+    trickiness: 0.434
+    earlyTrickiness: 0.487
+    combined: 7.2
+    avgMoveTimeMs: 417
+    tablebaseMovesPct: 100
+    tablebaseLookups: 11.8
+    playouts:
+      - { delayMoves: 5, trickiness: 0.434, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 528, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. f5 a1=Q 6. Kd5" }
+      - { delayMoves: 5, trickiness: 0.434, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 409, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. f5 a1=Q 6. Kd5" }
+      - { delayMoves: 5, trickiness: 0.432, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 375, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. Ke5 a1=Q+ 6. Ke6" }
+      - { delayMoves: 5, trickiness: 0.434, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 378, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. f5 a1=Q 6. Kd5" }
+      - { delayMoves: 5, trickiness: 0.434, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 411, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. f5 a1=Q 6. Kd5" }
+      - { delayMoves: 5, trickiness: 0.434, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 410, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1... Rxf3+ 2. Kxf3 a4 3. Ke4 a3 4. f4 a2 5. f5 a1=Q 6. Kd5" }
+  - fen: "8/8/8/1KP3p1/7p/8/5k2/4q2R w - - 0 58"
+    category: "/♕ vs ♜"
+    goal: "win"
+    men: 7
+    delayMoves: 6
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 9.9
+    avgMoveTimeMs: 352
+    tablebaseMovesPct: 100
+    tablebaseLookups: 13.2
+    playouts:
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 361, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 360, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 357, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 360, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 356, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+      - { delayMoves: 6, trickiness: 0.65, combined: 9.9, endReason: "material-truncated", avgMoveTimeMs: 322, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1. Rxe1 Kxe1 2. c6 h3 3. c7 h2 4. c8=Q h1=Q 5. Qc1+ Kf2 6. Qxh1 g4" }
+  - fen: "8/4k3/4p3/3r4/4K3/7Q/8/8 w - - 0 1"
+    category: "/♕ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 28.7
+    trickiness: 0.131
+    earlyTrickiness: 0.166
+    combined: 32.4
+    avgMoveTimeMs: 609
+    tablebaseMovesPct: 100
+    tablebaseLookups: 29.7
+    playouts:
+      - { delayMoves: 26, trickiness: 0.141, combined: 29.7, endReason: "checkmate", avgMoveTimeMs: 587, tablebaseMovesPct: 100, tablebaseLookups: 26, moves: "1. Qh4+ Kd7 2. Qf6 Rf5 3. Qg7+ Kd6 4. Kd3 Rd5+ 5. Kc4 Rc5+ 6. Kb4 Rd5 7. Qf6 Rf5 8. Qd8+ Ke5 9. Kc4 Rf4+ 10. Kc5 Kf5 11. Qc8 Re4 12. Qf8+ Ke5 13. Qf3 Rf4 14. Qe3+ Kf5 15. Kd6 Re4 16. Qf3+ Rf4 17. Qh5+ Ke4 18. Qe2+ Kf5 19. Qxe6+ Kg5 20. Ke5 Rf1 21. Qg8+ Kh6 22. Qc4 Rg1 23. Qe4 Rg5+ 24. Kf6 Kh5 25. Qf3+ Rg4 26. Qe2 Kh4 27. Qh2#" }
+      - { delayMoves: 28, trickiness: 0.145, combined: 32.1, endReason: "checkmate", avgMoveTimeMs: 629, tablebaseMovesPct: 100, tablebaseLookups: 32, moves: "1. Qh7+ Kd6 2. Qf7 Re5+ 3. Kd3 Rd5+ 4. Kc4 Rc5+ 5. Kb4 Rd5 6. Qe8 Ke5 7. Qe7 Rd4+ 8. Kc5 Rd5+ 9. Kc6 Kf5 10. Qg7 Ke4 11. Qf6 Re5 12. Kd6 Rd5+ 13. Kxe6 Rd4 14. Qf5+ Ke3 15. Ke5 Rd3 16. Qf4+ Ke2 17. Qf5 Re3+ 18. Kd4 Rf3 19. Qh5 Kf2 20. Qg5 Ke2 21. Qg2+ Rf2 22. Qe4+ Kf1 23. Kd3 Kg1 24. Ke3 Rg2 25. Kf3 Rf2+ 26. Kg3 Kf1 27. Qd3+ Re2 28. Qc4 Ke1 29. Qc1#" }
+      - { delayMoves: 29, trickiness: 0.09, combined: 31.6, endReason: "auto-win", avgMoveTimeMs: 628, tablebaseMovesPct: 100, tablebaseLookups: 29, moves: "1. Qh8 Rf5 2. Kd4 Rd5+ 3. Kc4 Rf5 4. Qg7+ Kd6 5. Kb4 Rd5 6. Qf8+ Ke5 7. Qb8+ Ke4 8. Qh8 Rd4+ 9. Kc5 Rd5+ 10. Kc6 Rf5 11. Kd6 Rd5+ 12. Kxe6 Rd4 13. Qh7+ Ke3 14. Qh3+ Kd2 15. Ke5 Rd3 16. Qh2+ Kc3 17. Qf4 Kc2 18. Ke4 Rc3 19. Qf1 Kb2 20. Kd4 Rc2 21. Qb5+ Kc1 22. Qa5 Rd2+ 23. Kc3 Rc2+ 24. Kd3 Kb1 25. Qe1+ Rc1 26. Qe5 Rd1+ 27. Kc3 Rc1+ 28. Kb3 Rc2 29. Qe4 Ka1" }
+      - { delayMoves: 36, trickiness: 0.126, combined: 40.5, endReason: "auto-win", avgMoveTimeMs: 643, tablebaseMovesPct: 100, tablebaseLookups: 38, moves: "1. Qh7+ Kd6 2. Qf7 Re5+ 3. Kd3 Rd5+ 4. Kc3 Rc5+ 5. Kb4 Rd5 6. Qe8 Ke5 7. Qb8+ Ke4 8. Qb7 Ke5 9. Qe7 Rd4+ 10. Kc5 Rd5+ 11. Kc6 Kf5 12. Qg7 Ke4 13. Qg6+ Ke5 14. Qg5+ Ke4 15. Qf6 Re5 16. Kd6 Rd5+ 17. Kxe6 Rd4 18. Qf5+ Ke3 19. Ke5 Rd3 20. Qf4+ Ke2 21. Qh2+ Kd1 22. Qg2 Rd2 23. Qg4+ Re2+ 24. Kd4 Kd2 25. Qg5+ Kc2 26. Qf5+ Kd1 27. Kd3 Rd2+ 28. Kc3 Ke1 29. Qb1+ Rd1 30. Qa2 Kf1 31. Qh2 Re1 32. Kd2 Re8 33. Qf4+ Kg2 34. Qg5+ Kf2 35. Qf5+ Kg3 36. Qg6+ Kf4" }
+      - { delayMoves: 23, trickiness: 0.148, combined: 26.4, endReason: "auto-win", avgMoveTimeMs: 610, tablebaseMovesPct: 100, tablebaseLookups: 23, moves: "1. Qh7+ Kd6 2. Qf7 Re5+ 3. Kd3 Rd5+ 4. Kc3 Rc5+ 5. Kb4 Rd5 6. Qe8 Ke5 7. Qf8 Rd4+ 8. Kc5 Rd5+ 9. Kc6 Ke4 10. Qf6 Re5 11. Kd6 Rd5+ 12. Kxe6 Rd4 13. Qf1 Ke3 14. Qe1+ Kd3 15. Ke5 Rc4 16. Qd1+ Kc3 17. Kd5 Rb4 18. Qc1+ Kb3 19. Kc5 Ra4 20. Qd1+ Ka3 21. Qb1 Ra5+ 22. Kc4 Ra4+ 23. Kc3 Rc4+" }
+      - { delayMoves: 30, trickiness: 0.138, combined: 34.1, endReason: "auto-win", avgMoveTimeMs: 543, tablebaseMovesPct: 100, tablebaseLookups: 30, moves: "1. Qh7+ Kd6 2. Qf7 Re5+ 3. Kd3 Rd5+ 4. Kc4 Rc5+ 5. Kb4 Rd5 6. Qe8 Ke5 7. Qf8 Rd4+ 8. Kc5 Rd5+ 9. Kc6 Ke4 10. Qf6 Re5 11. Kd6 Rd5+ 12. Kxe6 Rd4 13. Qg6+ Ke3 14. Ke5 Rd3 15. Qg1+ Kd2 16. Ke4 Rc3 17. Qf2+ Kc1 18. Kd4 Rc2 19. Qe1+ Kb2 20. Kd3 Rc1 21. Qb4+ Ka2 22. Qb5 Rb1 23. Qd5+ Ka1 24. Qd4+ Rb2 25. Qa4+ Kb1 26. Kc3 Rb8 27. Qd1+ Ka2 28. Qd5+ Kb1 29. Qh1+ Ka2 30. Qh2+ Ka3" }
+  - fen: "8/1B6/Pb3k1K/8/4P3/8/8/8 w - - 0 1"
+    category: "/♗ vs ♝/Opposite Colour"
+    goal: "win"
+    men: 6
+    delayMoves: 21.5
+    trickiness: 0.123
+    earlyTrickiness: 0.097
+    combined: 24.1
+    avgMoveTimeMs: 601
+    tablebaseMovesPct: 100
+    tablebaseLookups: 21.8
+    playouts:
+      - { delayMoves: 24, trickiness: 0.125, combined: 27, endReason: "auto-win", avgMoveTimeMs: 589, tablebaseMovesPct: 100, tablebaseLookups: 24, moves: "1. Kh7 Ke5 2. Kg8 Kd6 3. Kg7 Ke5 4. Kf8 Ba7 5. Ke8 Ke6 6. Kd8 Kd6 7. Kc8 Ke5 8. Kc7 Ke6 9. Bd5+ Ke7 10. Bc4 Bd4 11. Kb7 Kd6 12. a7 Bxa7 13. Kxa7 Ke5 14. Bd5 Kd6 15. Kb6 Ke5 16. Ka5 Kd6 17. Kb5 Ke5 18. Kc5 Kf6 19. Kd6 Kg7 20. e5 Kf8 21. e6 Ke8 22. Bf3 Kf8 23. e7+ Kf7 24. Be2 Kf6" }
+      - { delayMoves: 19, trickiness: 0.103, combined: 21, endReason: "auto-win", avgMoveTimeMs: 523, tablebaseMovesPct: 100, tablebaseLookups: 19, moves: "1. Kh7 Ke5 2. Kg6 Ba7 3. Kf7 Bd4 4. Ke8 Bc5 5. Bd5 Kd6 6. Kd8 Bb6+ 7. Kc8 Ba7 8. Kb7 Bd4 9. a7 Bxa7 10. Kxa7 Ke5 11. Ka6 Kd6 12. Kb7 Ke5 13. Kc6 Kf6 14. Kd6 Kg7 15. e5 Kf8 16. e6 Ke8 17. Bf3 Kf8 18. e7+ Kf7 19. Be2 Kf6" }
+      - { delayMoves: 26, trickiness: 0.107, combined: 28.8, endReason: "auto-win", avgMoveTimeMs: 625, tablebaseMovesPct: 100, tablebaseLookups: 26, moves: "1. Bc6 Ba7 2. Bd5 Bb6 3. Kh7 Ba7 4. Kg8 Ke5 5. Bb7 Bb6 6. Kf7 Ba7 7. Ke7 Bb6 8. Bd5 Bd4 9. Ba8 Ba7 10. Bc6 Bc5+ 11. Kd8 Bb6+ 12. Kc8 Kd6 13. Bb7 Ba7 14. Bd5 Bd4 15. Kb8 Be3 16. a7 Bxa7+ 17. Kxa7 Ke5 18. Ka6 Kd6 19. Kb7 Ke5 20. Kc6 Kf6 21. Kd6 Kg7 22. e5 Kf8 23. e6 Ke8 24. Bf3 Kf8 25. e7+ Kf7 26. Be2 Kf6" }
+      - { delayMoves: 19, trickiness: 0.12, combined: 21.3, endReason: "auto-win", avgMoveTimeMs: 556, tablebaseMovesPct: 100, tablebaseLookups: 21, moves: "1. Kh7 Ba7 2. Kg8 Ke5 3. Kf7 Bb6 4. Ke7 Ba7 5. Kd7 Bd4 6. Bd5 Ba7 7. Kc8 Kd6 8. Kb7 Bd4 9. a7 Bxa7 10. Kxa7 Ke5 11. Kb6 Kd6 12. Kb7 Ke5 13. Kc7 Kf6 14. Kd6 Kg7 15. e5 Kf8 16. e6 Ke8 17. Bf3 Kf8 18. e7+ Kf7 19. Be2 Kf6" }
+      - { delayMoves: 20, trickiness: 0.121, combined: 22.4, endReason: "auto-win", avgMoveTimeMs: 662, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. Kh7 Ba7 2. Kg8 Ke5 3. Kf8 Ke6 4. Ke8 Bb6 5. Bc6 Kd6 6. Bd5 Ba7 7. Kd8 Bb6+ 8. Kc8 Ba7 9. Ba2 Kc6 10. e5 Bc5 11. Kb8 Bd4 12. e6 Kd6 13. Bb3 Ke7 14. a7 Bxa7+ 15. Kxa7 Kd6 16. Kb6 Ke7 17. Kc5 Ke8 18. Kd6 Kd8 19. Ba4 Kc8 20. e7 Kb7" }
+      - { delayMoves: 21, trickiness: 0.163, combined: 24.4, endReason: "auto-win", avgMoveTimeMs: 642, tablebaseMovesPct: 100, tablebaseLookups: 21, moves: "1. Kh7 Ke5 2. Kg8 Ba7 3. Kf8 Ke6 4. Ke8 Bb6 5. Ba8 Kd6 6. Bd5 Ba7 7. Kd8 Bb6+ 8. Kc8 Ba7 9. Bc4 Kc6 10. e5 Bc5 11. Kb8 Kd7 12. Bf7 Ke7 13. Bb3 Bd4 14. a7 Bxa7+ 15. Kxa7 Kd7 16. Kb6 Ke7 17. Kc7 Ke8 18. Kd6 Kd8 19. Bf7 Kc8 20. e6 Kb7 21. e7 Kb6" }
+  - fen: "8/8/8/3p2p1/k2Pp3/P3P3/2P2K2/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 9
+    delayMoves: 49.8
+    trickiness: 0.166
+    earlyTrickiness: 0.615
+    combined: 58.1
+    avgMoveTimeMs: 481
+    tablebaseMovesPct: 98
+    tablebaseLookups: 48.8
+    playouts:
+      - { delayMoves: 64, trickiness: 0.148, combined: 73.5, endReason: "fifty-move-rule", avgMoveTimeMs: 452, tablebaseMovesPct: 98, tablebaseLookups: 63, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qg2+ Kc3 13. Qxe4 Qf1+ 14. Qf3 Qc4+ 15. e4+ Kb4 16. Qg4 Qc1+ 17. Kf5 Qc8+ 18. Kf4 Qc1+ 19. Ke5 Qc5+ 20. Kf6 Qf8+ 21. Kg5 Qd8+ 22. Kf4 Qd2+ 23. Ke5 Qc3+ 24. Kd6 Qc5+ 25. Kd7 Qb5+ 26. Ke7 Qc5+ 27. Kf6 Qf8+ 28. Kg5 Qd8+ 29. Kf4 Qd2+ 30. Ke5 Qc3+ 31. Kd6 Qc5+ 32. Kd7 Qb5+ 33. Ke7 Qc5+ 34. Kf7 Qc7+ 35. Kg6 Qd6+ 36. Kf7 Qc7+ 37. Kg6 Qd6+ 38. Kh5 Qh2+ 39. Kg5 Qd2+ 40. Qf4 Qd8+ 41. Kg4 Qd1+ 42. Kg5 Qd8+ 43. Kg4 Qd1+ 44. Qf3 Qd7+ 45. Qf5 Qg7+ 46. Kh5 Qh8+ 47. Kg6 Qg8+ 48. Kf6 Qf8+ 49. Ke6 Qe8+ 50. Kd6 Qd8+ 51. Qd7 Qf6+ 52. Qe6 Qd8+ 53. Kc6 Qa8+ 54. Kd7 Qb7+ 55. Ke8 Qb8+ 56. Kf7 Qf4+ 57. Qf5 Qc7+ 58. Kg6 Qg3+ 59. Qg5 Qd3 60. Qe5 Ka4 61. Qd5 Qg3+ 62. Kf7 Qf4+ 63. Ke8 Qb8+ 64. Ke7 Qc7+ 65. Qd7+" }
+      - { delayMoves: 66, trickiness: 0.136, combined: 75, endReason: "fifty-move-rule", avgMoveTimeMs: 484, tablebaseMovesPct: 98, tablebaseLookups: 65, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qg2+ Kc3 13. Qxe4 Qf1+ 14. Qf3 Qc4+ 15. Qe4 Qf1+ 16. Qf3 Qc4+ 17. e4+ Kb4 18. Qg4 Qc1+ 19. Kf5 Qc8+ 20. Kf4 Qc1+ 21. Kf5 Qc8+ 22. Kg5 Qd8+ 23. Kf4 Qd2+ 24. Kf5 Qd7+ 25. Kf4 Qd2+ 26. Ke5 Qc3+ 27. Kd6 Qc5+ 28. Kd7 Qb5+ 29. Ke7 Qc5+ 30. Kf7 Qc7+ 31. Kg6 Qd6+ 32. Kf7 Qc7+ 33. Kg6 Qd6+ 34. Kh5 Qh2+ 35. Kg5 Qd2+ 36. Kh5 Qh2+ 37. Kg5 Qd2+ 38. Qf4 Qd8+ 39. Qf6 Qd2+ 40. Qf4 Qd8+ 41. Kg4 Qd1+ 42. Qf3 Qg1+ 43. Kf5 Qg8 44. Kf4 Qf7+ 45. Ke3 Qb3+ 46. Kf2 Qc2+ 47. Kg3 Qc7+ 48. Qf4 Qg7+ 49. Qg4 Qc3+ 50. Kh4 Qh8+ 51. Qh5 Qd8+ 52. Qg5 Qh8+ 53. Kg4 Qd4 54. Qf5 Qg1+ 55. Kf4 Qc1+ 56. Ke5 Qc6 57. Qf8+ Kb5 58. Qb8+ Ka4 59. Qd6 Qc8 60. Qe6 Qf8 61. Kd5 Qf3 62. Kd6 Qf8+ 63. Kd7 Qg7+ 64. Kd8 Qg5+ 65. Ke8 Qh5+ 66. Kd7 Qh7+ 67. Qe7" }
+      - { delayMoves: 26, trickiness: 0.212, combined: 31.5, endReason: "auto-draw", avgMoveTimeMs: 559, tablebaseMovesPct: 96, tablebaseLookups: 25, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qg2+ Kc3 13. Qxe4 Qf1+ 14. Qf3 Qc4+ 15. Qe4 Qf1+ 16. Qf3 Qc4+ 17. Kg3 Qg8+ 18. Qg4 Qb8+ 19. Qf4 Qg8+ 20. Kf3 Qd5+ 21. e4 Qd1+ 22. Kg3 Qg1+ 23. Kf3 Qd1+ 24. Kf2 Qd4+ 25. Qe3+ Kc4 26. Qxd4+ Kxd4" }
+      - { delayMoves: 41, trickiness: 0.167, combined: 47.8, endReason: "threefold-repetition", avgMoveTimeMs: 488, tablebaseMovesPct: 98, tablebaseLookups: 40, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qf5 Kd2 13. Qxe4 Qf1+ 14. Qf3 Qc4+ 15. e4 Qf7+ 16. Kg3 Qg7+ 17. Qg4 Qc3+ 18. Kg2 Qb2 19. Kg3 Qc3+ 20. Kg2 Qb2 21. Qf3 Qg7+ 22. Qg3 Qd4 23. e5 Qe4+ 24. Kf1 Qb1+ 25. Kg2 Qe4+ 26. Kh3 Qf5+ 27. Kh4 Qh7+ 28. Kg5 Qg7+ 29. Kf4 Qf7+ 30. Kg4 Qg6+ 31. Kf3 Qd3+ 32. Kg4 Qg6+ 33. Kf3 Qd3+ 34. Kf2 Qf5+ 35. Kg1 Ke2 36. Kh1 Qf1+ 37. Kh2 Qf5 38. Kg1 Qf1+ 39. Kh2 Qf5 40. Kh1 Qf1+ 41. Qg1 Qf5 42. Qg3" }
+      - { delayMoves: 55, trickiness: 0.191, combined: 65.5, endReason: "auto-draw", avgMoveTimeMs: 458, tablebaseMovesPct: 98, tablebaseLookups: 54, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qg2+ Kc3 13. Qg7+ Kd2 14. Qg2+ Kc3 15. Qxe4 Qf1+ 16. Qf3 Qc4+ 17. e4+ Kb4 18. Qg4 Qc1+ 19. Kf5 Qc8+ 20. Kg5 Qd8+ 21. Kf4 Qd2+ 22. Ke5 Qc3+ 23. Kd6 Qc5+ 24. Kd7 Qb5+ 25. Ke7 Qc5+ 26. Kf6 Qf8+ 27. Kg5 Qd8+ 28. Kf4 Qd2+ 29. Ke5 Qc3+ 30. Kd6 Qc5+ 31. Kd7 Qb5+ 32. Ke7 Qc5+ 33. Kf7 Qc7+ 34. Kg6 Qd6+ 35. Kf7 Qc7+ 36. Kg6 Qd6+ 37. Kh5 Qh2+ 38. Kg5 Qd2+ 39. Qf4 Qd8+ 40. Kg4 Qd1+ 41. Kg5 Qd8+ 42. Kg4 Qd1+ 43. Qf3 Qg1+ 44. Qg3 Qd1+ 45. Qf3 Qg1+ 46. Kf5 Qg8 47. e5 Qf7+ 48. Ke4 Qc4+ 49. Kf5 Qf7+ 50. Kg4 Qg6+ 51. Kf4 Kc5 52. Qc3+ Kd5 53. Qf3+ Ke6 54. Qc6+ Kf7 55. Qxg6+ Kxg6" }
+      - { delayMoves: 47, trickiness: 0.145, combined: 53.8, endReason: "auto-draw", avgMoveTimeMs: 491, tablebaseMovesPct: 98, tablebaseLookups: 46, moves: "1. Ke2 Kxa3 2. c4 dxc4 3. d5 c3 4. d6 c2 5. d7 c1=Q 6. d8=Q Qc2+ 7. Ke1 Qc3+ 8. Kf2 Qc2+ 9. Kg3 Qd3 10. Qxg5 Kb3 11. Kf4 Kc2 12. Qf5 Kd2 13. Qxe4 Qf1+ 14. Qf3 Qc4+ 15. e4 Qf7+ 16. Kg3 Qg7+ 17. Qg4 Qc3+ 18. Qf3 Qg7+ 19. Qg4 Qc3+ 20. Kh4 Qh8+ 21. Qh5 Qd4 22. Qf3 Qh8+ 23. Qh5 Qd4 24. Qf3 Qh8+ 25. Kg4 Qg7+ 26. Kh3 Qh6+ 27. Kg4 Qg6+ 28. Kh3 Qh6+ 29. Kg2 Qg7+ 30. Qg3 Qd4 31. Qf3 Qg7+ 32. Qg3 Qd4 33. Qf4+ Kc3 34. Qf5 Kc4 35. Kg3 Qe3+ 36. Kg4 Qg1+ 37. Kh5 Qh2+ 38. Kg5 Qd2+ 39. Kg6 Qd6+ 40. Qf6 Qg3+ 41. Kf7 Qc7+ 42. Kg6 Qg3+ 43. Qg5 Qd6+ 44. Kh5 Kd4 45. Qd2+ Ke5 46. Qh2+ Ke6 47. Qxd6+ Kxd6" }
+  - fen: "8/8/1kpN2p1/n7/1K4PP/8/8/8 w - - 0 1"
+    category: "/♘ vs ♞"
+    goal: "win"
+    men: 8
+    delayMoves: 7
+    trickiness: 0.547
+    earlyTrickiness: 0.558
+    combined: 10.8
+    avgMoveTimeMs: 438
+    tablebaseMovesPct: 100
+    tablebaseLookups: 11
+    playouts:
+      - { delayMoves: 7, trickiness: 0.534, combined: 10.7, endReason: "material-truncated", avgMoveTimeMs: 420, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd7 5. h6 Ke7 6. h7 Kd6 7. h8=Q Ke6" }
+      - { delayMoves: 7, trickiness: 0.539, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 381, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd7 5. h6 Ke6 6. h7 Kd6 7. h8=Q Ke6" }
+      - { delayMoves: 7, trickiness: 0.539, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 468, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd6 5. h6 Ke6 6. h7 Kd6 7. h8=Q Ke6" }
+      - { delayMoves: 7, trickiness: 0.534, combined: 10.7, endReason: "material-truncated", avgMoveTimeMs: 457, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd6 5. h6 Ke6 6. h7 Kd6 7. h8=Q Ke6" }
+      - { delayMoves: 7, trickiness: 0.539, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 451, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd7 5. h6 Ke7 6. h7 Kd6 7. h8=Q Ke6" }
+      - { delayMoves: 7, trickiness: 0.595, combined: 11.2, endReason: "material-truncated", avgMoveTimeMs: 449, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Nc4+ Nxc4 2. Kxc4 Kc7 3. h5 gxh5 4. gxh5 Kd6 5. h6 Ke6 6. h7 Kf7 7. h8=Q Ke6" }
+  - fen: "8/8/2p3k1/8/3PPK2/8/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 5
+    delayMoves: 6.7
+    trickiness: 0.142
+    earlyTrickiness: 0.067
+    combined: 7.6
+    avgMoveTimeMs: 517
+    tablebaseMovesPct: 100
+    tablebaseLookups: 6.7
+    playouts:
+      - { delayMoves: 8, trickiness: 0.361, combined: 10.9, endReason: "auto-win", avgMoveTimeMs: 506, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. d5 cxd5 4. exd5 Kd8 5. Ke6 Ke8 6. d6 Kd8 7. d7 Kc7 8. Ke7 Kc6" }
+      - { delayMoves: 8, trickiness: 0.361, combined: 10.9, endReason: "auto-win", avgMoveTimeMs: 506, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. d5 cxd5 4. exd5 Kd8 5. Ke6 Ke8 6. d6 Kd8 7. d7 Kc7 8. Ke7 Kc6" }
+      - { delayMoves: 6, trickiness: 0.027, combined: 6.2, endReason: "auto-win", avgMoveTimeMs: 542, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. e5 Kd8 4. e6 Ke8 5. e7 c5 6. dxc5 Kf7" }
+      - { delayMoves: 6, trickiness: 0.027, combined: 6.2, endReason: "auto-win", avgMoveTimeMs: 529, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. e5 Kd8 4. e6 Ke8 5. e7 c5 6. dxc5 Kf7" }
+      - { delayMoves: 6, trickiness: 0.048, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 508, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. e5 Kd8 4. e6 Ke8 5. e7 c5 6. dxc5 Kf7" }
+      - { delayMoves: 6, trickiness: 0.027, combined: 6.2, endReason: "auto-win", avgMoveTimeMs: 517, tablebaseMovesPct: 100, tablebaseLookups: 6, moves: "1. Ke5 Kf7 2. Kd6 Ke8 3. e5 Kd8 4. e6 Ke8 5. e7 c5 6. dxc5 Kf7" }
+  - fen: "6r1/4R3/8/3k4/6P1/6K1/8/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 21.2
+    trickiness: 0.285
+    earlyTrickiness: 0.498
+    combined: 27.2
+    avgMoveTimeMs: 704
+    tablebaseMovesPct: 100
+    tablebaseLookups: 25.2
+    playouts:
+      - { delayMoves: 23, trickiness: 0.195, combined: 27.5, endReason: "auto-win", avgMoveTimeMs: 713, tablebaseMovesPct: 100, tablebaseLookups: 23, moves: "1. Kf4 Rf8+ 2. Kg5 Rg8+ 3. Kf5 Rf8+ 4. Kg6 Kd6 5. Rg7 Ke6 6. g5 Rf1 7. Ra7 Rg1 8. Ra5 Rg2 9. Kg7 Ke7 10. g6 Rg1 11. Ra6 Rh1 12. Kg8 Rh2 13. g7 Rh1 14. Rb6 Rh2 15. Rb7+ Ke8 16. Rb4 Ke7 17. Re4+ Kd7 18. Kf7 Rf2+ 19. Kg6 Rg2+ 20. Kf6 Rf2+ 21. Kg5 Rg2+ 22. Rg4 Rxg4+ 23. Kxg4 Kd6" }
+      - { delayMoves: 20, trickiness: 0.274, combined: 25.5, endReason: "auto-win", avgMoveTimeMs: 757, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1. Kf4 Kd6 2. Re4 Rf8+ 3. Kg5 Rg8+ 4. Kf6 Rf8+ 5. Kg7 Rf1 6. g5 Kd5 7. Re8 Kd6 8. Re2 Kd7 9. Re3 Rg1 10. g6 Rg2 11. Re4 Kd6 12. Kf7 Rf2+ 13. Kg8 Kd5 14. Rg4 Ke6 15. Rh4 Kf6 16. Rh6 Rg2 17. g7+ Ke7 18. Kh8 Kf7 19. Rh7 Kf6 20. g8=Q Rxg8+" }
+      - { delayMoves: 20, trickiness: 0.285, combined: 25.7, endReason: "material-truncated", avgMoveTimeMs: 667, tablebaseMovesPct: 100, tablebaseLookups: 29, moves: "1. Kf4 Kd6 2. Re4 Rf8+ 3. Kg5 Rg8+ 4. Kf5 Rf8+ 5. Kg6 Kd5 6. Ra4 Ke6 7. g5 Rg8+ 8. Kh6 Rh8+ 9. Kg7 Rh1 10. g6 Ke7 11. Re4+ Kd6 12. Re8 Kd7 13. Re5 Kd6 14. Re2 Kd7 15. Kf7 Rf1+ 16. Kg8 Rg1 17. g7 Rg3 18. Rh2 Ke7 19. Kh7 Kf7 20. g8=R Rf3" }
+      - { delayMoves: 23, trickiness: 0.324, combined: 30.4, endReason: "auto-win", avgMoveTimeMs: 749, tablebaseMovesPct: 100, tablebaseLookups: 25, moves: "1. Kf4 Kd6 2. Rh7 Ke6 3. g5 Rf8+ 4. Kg4 Rf1 5. g6 Rg1+ 6. Kh5 Kf6 7. Rf7+ Ke6 8. Rf2 Rh1+ 9. Kg5 Rg1+ 10. Kh6 Rh1+ 11. Kg7 Ke7 12. Kg8 Rg1 13. g7 Rh1 14. Rf3 Rh2 15. Rf4 Rh1 16. Ra4 Rh2 17. Re4+ Kd7 18. Kf7 Rf2+ 19. Kg6 Rg2+ 20. Kf6 Rf2+ 21. Kg5 Rg2+ 22. Rg4 Rxg4+ 23. Kxg4 Kd6" }
+      - { delayMoves: 18, trickiness: 0.331, combined: 24, endReason: "auto-win", avgMoveTimeMs: 728, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. Kf4 Kd6 2. Re4 Rf8+ 3. Kg5 Rg8+ 4. Kf6 Rf8+ 5. Kg7 Rf1 6. g5 Kd5 7. Re2 Kd6 8. g6 Rg1 9. Rd2+ Ke7 10. Rb2 Ke6 11. Kh7 Rh1+ 12. Kg8 Kf6 13. g7 Ra1 14. Rd2 Ra8+ 15. Kh7 Ra7 16. Kh8 Rxg7 17. Rf2+ Kg6 18. Rg2+ Kh6" }
+      - { delayMoves: 23, trickiness: 0.3, combined: 29.9, endReason: "material-truncated", avgMoveTimeMs: 644, tablebaseMovesPct: 100, tablebaseLookups: 32, moves: "1. Kf4 Kd6 2. Rh7 Ke6 3. g5 Rf8+ 4. Kg4 Rf1 5. Kh5 Rh1+ 6. Kg6 Rg1 7. Kh6 Kf5 8. Rf7+ Ke6 9. g6 Rh1+ 10. Kg7 Rh2 11. Rf6+ Ke7 12. Rf3 Rh1 13. Re3+ Kd7 14. Kg8 Rg1 15. g7 Rg2 16. Rh3 Ke7 17. Rh8 Kf6 18. Rh7 Ra2 19. Rh1 Ra8+ 20. Kh7 Ra7 21. Rg1 Ra2 22. Rg6+ Kf5 23. g8=Q Rh2+" }
+  - fen: "8/r7/5pp1/p5kp/R7/6P1/5P1P/6K1 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "draw"
+    men: 11
+    delayMoves: 22.5
+    trickiness: 0.406
+    earlyTrickiness: 0.63
+    combined: 31.6
+    avgMoveTimeMs: 655
+    tablebaseMovesPct: 73
+    tablebaseLookups: 16.5
+    playouts:
+      - { delayMoves: 11, trickiness: 0.595, combined: 17.5, endReason: "threefold-repetition", avgMoveTimeMs: 683, tablebaseMovesPct: 55, tablebaseLookups: 6, moves: "1. f3 f5 2. h4+ Kf6 3. Kf2 Ke5 4. g4 fxg4 5. fxg4 hxg4 6. Rxg4 Kf5 7. Ra4 Ke5 8. Ke3 Kf5 9. Rf4+ Ke5 10. Ra4 Kf5 11. Kf3 Ke5 12. Ke3" }
+      - { delayMoves: 19, trickiness: 0.398, combined: 26.6, endReason: "insufficient-material", avgMoveTimeMs: 623, tablebaseMovesPct: 68, tablebaseLookups: 13, moves: "1. f3 Kf5 2. g4+ hxg4 3. fxg4+ Kg5 4. h3 Kh4 5. Kg2 Kg5 6. Kg3 f5 7. gxf5 gxf5 8. h4+ Kh5 9. Kg2 Kg6 10. Kf2 Kh5 11. Kg2 Kg6 12. Kg3 Kh5 13. Kf4 Kxh4 14. Kxf5+ Kg3 15. Ke6 Kf3 16. Kd6 Ke3 17. Kc6 Kd3 18. Kb6 Ra8 19. Rxa5 Rxa5 20. Kxa5" }
+      - { delayMoves: 30, trickiness: 0.349, combined: 40.5, endReason: "threefold-repetition", avgMoveTimeMs: 653, tablebaseMovesPct: 77, tablebaseLookups: 23, moves: "1. f3 Kf5 2. g4+ hxg4 3. fxg4+ Kg5 4. Kg2 Kh4 5. h3 Kg5 6. Kg3 f5 7. h4+ Kf6 8. gxf5 Kxf5 9. Kf2 Ke5 10. Rg4 Kf5 11. Ra4 Ke5 12. Ke2 Kd5 13. Kd1 Kc5 14. Kc1 Kb5 15. Rg4 Ra6 16. Kb1 Rc6 17. Rg5+ Kb4 18. Rg3 a4 19. Rg1 a3 20. Rg4+ Kb3 21. Rg2 Rf6 22. Rg3+ Kb4 23. Rg1 Rf4 24. Rxg6 Rxh4 25. Rb6+ Kc3 26. Re6 Rh1+ 27. Ka2 Kb4 28. Re4+ Kc3 29. Re6 Kb4 30. Re4+ Kc3 31. Re6" }
+      - { delayMoves: 19, trickiness: 0.323, combined: 25.1, endReason: "auto-draw", avgMoveTimeMs: 647, tablebaseMovesPct: 68, tablebaseLookups: 13, moves: "1. f3 Kf5 2. g4+ hxg4 3. fxg4+ Kg5 4. h3 Kh4 5. Kg2 Kg5 6. Kg3 f5 7. gxf5 gxf5 8. Kf3 Ra6 9. Ke2 f4 10. Kf3 Kh4 11. Rxf4+ Kxh3 12. Ra4 Rf6+ 13. Ke4 Ra6 14. Kd5 Kg3 15. Kc4 Kf3 16. Kb5 Ra8 17. Kc5 Ke3 18. Kc6 Kd3 19. Kb7 Rh8" }
+      - { delayMoves: 34, trickiness: 0.474, combined: 50.1, endReason: "stalemate", avgMoveTimeMs: 659, tablebaseMovesPct: 82, tablebaseLookups: 28, moves: "1. f3 Kf5 2. g4+ hxg4 3. fxg4+ Kg5 4. h3 Kh4 5. Kg2 Kg5 6. Kg3 f5 7. gxf5 gxf5 8. Kf3 Ra6 9. Kf2 f4 10. h4+ Kg4 11. h5 Kxh5 12. Rxf4 a4 13. Ke3 a3 14. Rf1 a2 15. Ra1 Kg4 16. Kd3 Kf3 17. Rf1+ Kg2 18. Ra1 Kf2 19. Kc2 Ke2 20. Kc3 Ke3 21. Re1+ Kf2 22. Ra1 Ke2 23. Kc2 Ke3 24. Kc3 Ke4 25. Re1+ Kf3 26. Ra1 Ke2 27. Kc2 Ke3 28. Kb2 Kd3 29. Rd1+ Kc4 30. Ka1 Kc3 31. Rc1+ Kb3 32. Rd1 Rc6 33. Rd3+ Kc2 34. Rb3 Kxb3" }
+      - { delayMoves: 22, trickiness: 0.297, combined: 28.5, endReason: "auto-draw", avgMoveTimeMs: 674, tablebaseMovesPct: 73, tablebaseLookups: 16, moves: "1. f3 Kf5 2. g4+ hxg4 3. fxg4+ Kg5 4. h3 Kh4 5. Kg2 Kg5 6. Kg3 f5 7. gxf5 gxf5 8. Kf2 Kf6 9. Kg3 Kg5 10. Kf3 Ra6 11. Ke2 f4 12. Kf3 Kh4 13. Rxf4+ Kxh3 14. Ra4 Rf6+ 15. Ke4 Ra6 16. Ra3+ Kg4 17. Ra4 Kg5 18. Kd5 Kf5 19. Kc4 Ke5 20. Kb5 Ra8 21. Kb6 Kd5 22. Kb7 Rh8" }
+  - fen: "5r1k/6p1/1p5p/8/8/2P5/PP2p1PP/4R2K b - - 0 26"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 13
+    delayMoves: 1
+    trickiness: 0.594
+    earlyTrickiness: 0.594
+    combined: 1.6
+    avgMoveTimeMs: 24
+    tablebaseMovesPct: 0
+    tablebaseLookups: 0
+    playouts:
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 24, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 23, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 25, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+      - { delayMoves: 1, trickiness: 0.594, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 24, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1... Rf1+ 2. Rxf1 exf1=Q#" }
+  - fen: "2k5/5p2/2P5/2K3p1/5p1p/8/5PPP/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 10
+    delayMoves: 19.2
+    trickiness: 0.32
+    earlyTrickiness: 0.558
+    combined: 25.3
+    avgMoveTimeMs: 549
+    tablebaseMovesPct: 83
+    tablebaseLookups: 16
+    playouts:
+      - { delayMoves: 18, trickiness: 0.481, combined: 26.7, endReason: "auto-win", avgMoveTimeMs: 563, tablebaseMovesPct: 83, tablebaseLookups: 15, moves: "1. Kd5 Kc7 2. Ke5 Kxc6 3. Kf5 f6 4. Kxf6 g4 5. g3 fxg3 6. fxg3 hxg3 7. hxg3 Kd6 8. Kf5 Ke7 9. Kxg4 Kf6 10. Kh5 Kg7 11. Kg5 Kf7 12. Kh6 Kg8 13. g4 Kh8 14. g5 Kg8 15. Kg6 Kh8 16. Kf7 Kh7 17. g6+ Kh6 18. g7 Kg5" }
+      - { delayMoves: 18, trickiness: 0.359, combined: 24.5, endReason: "auto-win", avgMoveTimeMs: 589, tablebaseMovesPct: 83, tablebaseLookups: 15, moves: "1. Kd4 g4 2. Ke4 g3 3. fxg3 fxg3 4. h3 Kc7 5. Kf5 Kxc6 6. Kg4 Kd5 7. Kxh4 Ke4 8. Kxg3 Kf5 9. h4 Kg6 10. Kf3 Kh5 11. g3 f5 12. Kf4 Kg6 13. Ke5 f4 14. gxf4 Kh5 15. f5 Kh6 16. f6 Kg6 17. Ke6 Kh5 18. f7 Kxh4" }
+      - { delayMoves: 17, trickiness: 0.294, combined: 22, endReason: "auto-win", avgMoveTimeMs: 646, tablebaseMovesPct: 82, tablebaseLookups: 14, moves: "1. Kd4 Kc7 2. Ke5 Kxc6 3. Kf5 Kd5 4. Kxg5 Ke4 5. Kxh4 f6 6. Kh5 Kd3 7. Kg4 Ke4 8. h3 f5+ 9. Kg5 f3 10. gxf3+ Ke5 11. Kg6 Kf4 12. Kf6 Kxf3 13. Kxf5 Kxf2 14. h4 Kg3 15. h5 Kf3 16. h6 Ke3 17. h7 Kd4" }
+      - { delayMoves: 20, trickiness: 0.294, combined: 25.9, endReason: "auto-win", avgMoveTimeMs: 552, tablebaseMovesPct: 85, tablebaseLookups: 17, moves: "1. Kd5 g4 2. Ke4 g3 3. fxg3 fxg3 4. h3 Kc7 5. Kf4 Kxc6 6. Kg4 Kd5 7. Kxh4 Ke4 8. Kxg3 Kf5 9. h4 Kg6 10. Kf4 Kh5 11. g3 Kg6 12. g4 Kf6 13. h5 Kg7 14. Kg5 Kh7 15. h6 Kg8 16. Kf6 Kh7 17. g5 Kg8 18. Ke7 f5 19. gxf6 Kh7 20. f7 Kxh6" }
+      - { delayMoves: 23, trickiness: 0.283, combined: 29.5, endReason: "auto-win", avgMoveTimeMs: 442, tablebaseMovesPct: 87, tablebaseLookups: 20, moves: "1. Kd4 g4 2. Ke4 g3 3. fxg3 fxg3 4. h3 Kc7 5. Kf4 Kxc6 6. Kg4 Kd5 7. Kxh4 Ke4 8. Kxg3 Kf5 9. h4 Kg6 10. Kg4 Kh6 11. Kf5 Kh5 12. g3 Kh6 13. g4 Kg7 14. g5 Kg8 15. Kf6 Kf8 16. h5 Kg8 17. h6 Kh7 18. Kxf7 Kh8 19. Kf6 Kg8 20. g6 Kh8 21. g7+ Kg8 22. h7+ Kxh7 23. Kf7 Kh6" }
+      - { delayMoves: 19, trickiness: 0.206, combined: 22.9, endReason: "auto-win", avgMoveTimeMs: 535, tablebaseMovesPct: 79, tablebaseLookups: 15, moves: "1. f3 Kc7 2. h3 f5 3. Kd4 Kxc6 4. Ke5 g4 5. Kxf5 gxf3 6. gxf3 Kd5 7. Kxf4 Ke6 8. Kg4 Kf6 9. Kxh4 Kf5 10. Kg3 Kg5 11. h4+ Kh5 12. f4 Kg6 13. Kg4 Kf6 14. f5 Kg7 15. h5 Kf6 16. h6 Kf7 17. Kg5 Kg8 18. f6 Kf7 19. h7 Ke6" }
+  - fen: "8/1p6/8/3k4/PP6/2K5/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 5
+    delayMoves: 10.7
+    trickiness: 0.493
+    earlyTrickiness: 0.612
+    combined: 15.9
+    avgMoveTimeMs: 444
+    tablebaseMovesPct: 100
+    tablebaseLookups: 10.7
+    playouts:
+      - { delayMoves: 11, trickiness: 0.473, combined: 16.2, endReason: "auto-win", avgMoveTimeMs: 408, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. Kc5 Kb8 5. Kb6 Ka8 6. b5 Kb8 7. a6 bxa6 8. Kxa6 Ka8 9. b6 Kb8 10. b7 Kc7 11. Ka7 Kc6" }
+      - { delayMoves: 11, trickiness: 0.49, combined: 16.4, endReason: "auto-win", avgMoveTimeMs: 406, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. Kc5 Kb8 5. Kb6 Ka8 6. a6 bxa6 7. Kxa6 Kb8 8. b5 Ka8 9. b6 Kb8 10. b7 Kc7 11. Ka7 Kc6" }
+      - { delayMoves: 9, trickiness: 0.581, combined: 14.2, endReason: "auto-win", avgMoveTimeMs: 496, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. a6 bxa6+ 5. Kxa6 Kb8 6. b5 Ka8 7. b6 Kb8 8. b7 Kc7 9. Ka7 Kc6" }
+      - { delayMoves: 11, trickiness: 0.473, combined: 16.2, endReason: "auto-win", avgMoveTimeMs: 479, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. Kc5 Kb8 5. Kb6 Ka8 6. b5 Kb8 7. a6 bxa6 8. Kxa6 Ka8 9. b6 Kb8 10. b7 Kc7 11. Ka7 Kd7" }
+      - { delayMoves: 11, trickiness: 0.473, combined: 16.2, endReason: "auto-win", avgMoveTimeMs: 480, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. Kc5 Kb8 5. Kb6 Ka8 6. b5 Kb8 7. a6 bxa6 8. Kxa6 Ka8 9. b6 Kb8 10. b7 Kc7 11. Ka7 Kd6" }
+      - { delayMoves: 11, trickiness: 0.468, combined: 16.2, endReason: "auto-win", avgMoveTimeMs: 406, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. a5 Kc6 2. Kc4 Kd6 3. Kb5 Kc7 4. Kc5 Kb8 5. Kb6 Ka8 6. b5 Kb8 7. a6 bxa6 8. Kxa6 Ka8 9. b6 Kb8 10. b7 Kc7 11. Ka7 Kc6" }
+  - fen: "4R3/5r2/8/8/4p3/4k3/2K5/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "draw"
+    men: 5
+    delayMoves: 4
+    trickiness: 0.325
+    earlyTrickiness: 0.325
+    combined: 5.3
+    avgMoveTimeMs: 817
+    tablebaseMovesPct: 100
+    tablebaseLookups: 4
+    playouts:
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 836, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 841, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 834, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 823, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 730, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+      - { delayMoves: 4, trickiness: 0.325, combined: 5.3, endReason: "threefold-repetition", avgMoveTimeMs: 837, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Kd1 Rf1+ 2. Kc2 Rf7 3. Kd1 Rf1+ 4. Kc2 Rf7" }
+  - fen: "7B/8/8/8/5pp1/5k2/3K4/8 w - - 0 1"
+    category: "/♗ vs Pawns"
+    goal: "draw"
+    men: 5
+    delayMoves: 11.7
+    trickiness: 0.428
+    earlyTrickiness: 0.608
+    combined: 16.7
+    avgMoveTimeMs: 531
+    tablebaseMovesPct: 100
+    tablebaseLookups: 11.7
+    playouts:
+      - { delayMoves: 7, trickiness: 0.556, combined: 10.9, endReason: "insufficient-material", avgMoveTimeMs: 528, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Be5 g3 2. Bb8 g2 3. Ba7 Kg3 4. Ke1 Kh2 5. Ke2 g1=Q 6. Bxg1+ Kxg1 7. Kf3 Kf1 8. Kxf4" }
+      - { delayMoves: 11, trickiness: 0.43, combined: 15.7, endReason: "insufficient-material", avgMoveTimeMs: 595, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Be5 g3 2. Bc7 g2 3. Bb6 Kg3 4. Bg1 f3 5. Ke3 Kg4 6. Kf2 Kf4 7. Bh2+ Kg4 8. Bd6 Kf5 9. Bc7 Ke4 10. Bh2 Kf5 11. Kxf3 g1=Q 12. Bxg1" }
+      - { delayMoves: 12, trickiness: 0.347, combined: 16.2, endReason: "threefold-repetition", avgMoveTimeMs: 478, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Be5 g3 2. Ke1 Ke4 3. Bb8 Kf3 4. Kf1 Kg4 5. Ke2 f3+ 6. Kf1 Kh3 7. Bc7 Kh2 8. Bd6 Kh3 9. Bc7 Kh2 10. Be5 Kh3 11. Kg1 Kg4 12. Kf1 Kh3 13. Bc7" }
+      - { delayMoves: 19, trickiness: 0.361, combined: 25.9, endReason: "insufficient-material", avgMoveTimeMs: 515, tablebaseMovesPct: 100, tablebaseLookups: 19, moves: "1. Be5 g3 2. Bb8 g2 3. Ba7 Kg3 4. Bg1 f3 5. Ke3 Kg4 6. Kf2 Kf4 7. Bh2+ Kg4 8. Bd6 Kf5 9. Bh2 Kg4 10. Bc7 Kf5 11. Bb8 Kg4 12. Bh2 Kh3 13. Bg1 Kg4 14. Bh2 Kh3 15. Bc7 Kg4 16. Bb8 Kh3 17. Bc7 g1=Q+ 18. Kxg1 Kg4 19. Kf2 Kf5 20. Kxf3" }
+      - { delayMoves: 8, trickiness: 0.451, combined: 11.6, endReason: "insufficient-material", avgMoveTimeMs: 512, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Be5 g3 2. Bb8 g2 3. Ba7 Kg3 4. Bg1 f3 5. Ke1 Kf4 6. Kf2 Ke4 7. Bh2 Kf5 8. Kxf3 g1=Q 9. Bxg1" }
+      - { delayMoves: 13, trickiness: 0.423, combined: 18.5, endReason: "threefold-repetition", avgMoveTimeMs: 564, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Be5 g3 2. Bc7 g2 3. Bb6 Kg3 4. Bg1 f3 5. Ke3 Kg4 6. Kf2 Kf4 7. Bh2+ Kg4 8. Bc7 Kh3 9. Bb8 Kg4 10. Bh2 Kh3 11. Bg1 Kg4 12. Bh2 Kh3 13. Bg1 Kg4 14. Bh2" }
+  - fen: "2R5/p7/k7/n7/K7/8/8/8 w - - 0 1"
+    category: "/♖ vs ♞"
+    goal: "win"
+    men: 5
+    delayMoves: 1
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 1.6
+    avgMoveTimeMs: 404
+    tablebaseMovesPct: 100
+    tablebaseLookups: 1
+    playouts:
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 405, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 405, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 404, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 404, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 404, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+      - { delayMoves: 1, trickiness: 0.65, combined: 1.6, endReason: "checkmate", avgMoveTimeMs: 404, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. Rc5 Nb7 2. Rc6#" }
+  - fen: "8/7p/p7/1p1k2p1/P5P1/1P1K3P/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 10
+    delayMoves: 4
+    trickiness: 0.609
+    earlyTrickiness: 0.599
+    combined: 6.4
+    avgMoveTimeMs: 603
+    tablebaseMovesPct: 0
+    tablebaseLookups: 0
+    playouts:
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 604, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 603, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 603, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 603, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 602, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+      - { delayMoves: 4, trickiness: 0.609, combined: 6.4, endReason: "threefold-repetition", avgMoveTimeMs: 602, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. a5 Ke5 2. Ke3 Kd5 3. Kd3 Ke5 4. Ke3 Kd5 5. Kd3" }
+  - fen: "2K5/k7/2P5/8/8/7r/1R6/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 10.8
+    trickiness: 0.369
+    earlyTrickiness: 0.555
+    combined: 14.8
+    avgMoveTimeMs: 676
+    tablebaseMovesPct: 100
+    tablebaseLookups: 12.2
+    playouts:
+      - { delayMoves: 11, trickiness: 0.322, combined: 14.5, endReason: "auto-win", avgMoveTimeMs: 678, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd4 Kb6 6. Rc4 Rh8+ 7. Kd7 Rh7+ 8. Kd6 Rh6+ 9. Ke5 Rh5+ 10. Kf6 Rh6+ 11. Kg7 Rc6" }
+      - { delayMoves: 11, trickiness: 0.385, combined: 15.2, endReason: "material-truncated", avgMoveTimeMs: 667, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd7 Rh8+ 6. Rd8 Rh7 7. Re8 Kb6 8. Re6+ Ka7 9. Kd8 Rh8+ 10. Re8 Rh1 11. c8=Q Rd1+" }
+      - { delayMoves: 11, trickiness: 0.367, combined: 15, endReason: "material-truncated", avgMoveTimeMs: 659, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd1 Rh8+ 6. Rd8 Rh7 7. Re8 Kb6 8. Re6+ Ka7 9. Kd8 Rh8+ 10. Re8 Rh1 11. c8=Q Rd1+" }
+      - { delayMoves: 10, trickiness: 0.35, combined: 13.5, endReason: "auto-win", avgMoveTimeMs: 689, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd4 Kb6 6. Rb4+ Kc5 7. Rb1 Rh8+ 8. Kb7 Rh7 9. Kb8 Rh8+ 10. c8=R+ Rxc8+" }
+      - { delayMoves: 11, trickiness: 0.417, combined: 15.6, endReason: "material-truncated", avgMoveTimeMs: 680, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd1 Rh8+ 6. Rd8 Rh7 7. Re8 Kb6 8. Re6+ Ka7 9. Kd8 Rh8+ 10. Re8 Rh1 11. c8=Q Rd1+" }
+      - { delayMoves: 11, trickiness: 0.372, combined: 15.1, endReason: "material-truncated", avgMoveTimeMs: 684, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Rd2 Kb6 2. c7 Rh8+ 3. Rd8 Rh7 4. Rd6+ Ka7 5. Rd1 Rh8+ 6. Rd8 Rh7 7. Re8 Kb6 8. Re6+ Ka7 9. Kd8 Rh8+ 10. Re8 Rh1 11. c8=Q Rd1+" }
+  - fen: "3K4/8/p1B5/P7/1Pb5/2k5/8/8 w - - 0 1"
+    category: "/♗ vs ♝/Same Colour"
+    goal: "win"
+    men: 7
+    delayMoves: 13.3
+    trickiness: 0.31
+    earlyTrickiness: 0.412
+    combined: 17.5
+    avgMoveTimeMs: 748
+    tablebaseMovesPct: 100
+    tablebaseLookups: 17.7
+    playouts:
+      - { delayMoves: 12, trickiness: 0.269, combined: 15.2, endReason: "material-truncated", avgMoveTimeMs: 668, tablebaseMovesPct: 100, tablebaseLookups: 19, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bb7 Bb5 4. Bxa6 Bd7 5. Bf1 Bc8 6. Be2 Ka4 7. Bh5 Kb4 8. Bf3 Kc4 9. Bb7 Bd7 10. a6 Bb5 11. a7 Kb4 12. a8=Q Bc4" }
+      - { delayMoves: 20, trickiness: 0.271, combined: 25.4, endReason: "auto-win", avgMoveTimeMs: 773, tablebaseMovesPct: 100, tablebaseLookups: 24, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bd5 Bb5 4. Be4 Bc4 5. Bb7 Bb5 6. Bc8 Ka4 7. Bxa6 Bd7 8. Bf1 Bc8 9. Be2 Kb4 10. Bb5 Bb7 11. Bf1 Bc8 12. Bg2 Ka4 13. Ba8 Kb4 14. Bh1 Ka4 15. Bg2 Kb4 16. Bc6 Kc4 17. Bb7 Bxb7 18. Kxb7 Kb5 19. a6 Kc5 20. a7 Kd6" }
+      - { delayMoves: 12, trickiness: 0.388, combined: 16.7, endReason: "auto-win", avgMoveTimeMs: 775, tablebaseMovesPct: 100, tablebaseLookups: 17, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bb7 Bb5 4. Bxa6 Bd7 5. Bf1 Bc8 6. Bd3 Kc3 7. Be4 Kb4 8. Bh1 Kc4 9. Bb7 Bxb7 10. Kxb7 Kb5 11. a6 Kc5 12. a7 Kd6" }
+      - { delayMoves: 14, trickiness: 0.277, combined: 17.9, endReason: "auto-win", avgMoveTimeMs: 774, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bb7 Be2 4. Bc8 Bf1 5. Bxa6 Bg2 6. Bb5 Bb7 7. Bd7 Ba8 8. a6 Kc4 9. Bg4 Kb4 10. Be2 Be4 11. a7 Ba8 12. Bb5 Kc3 13. Bc6 Bxc6 14. Kxc6 Kd4" }
+      - { delayMoves: 10, trickiness: 0.316, combined: 13.2, endReason: "material-truncated", avgMoveTimeMs: 710, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bb7 Bb5 4. Bxa6 Bd7 5. Bf1 Bc8 6. Bg2 Kc4 7. Bb7 Bd7 8. a6 Bb5 9. a7 Kb4 10. a8=Q Bc4" }
+      - { delayMoves: 12, trickiness: 0.341, combined: 16.1, endReason: "auto-win", avgMoveTimeMs: 795, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1. Kc7 Kxb4 2. Kb6 Bd3 3. Bg2 Be2 4. Bb7 Bf1 5. Bxa6 Bg2 6. Bb5 Ba8 7. Bf1 Bd5 8. a6 Be4 9. a7 Ba8 10. Bb5 Kc3 11. Bc6 Bxc6 12. Kxc6 Kd4" }
+  - fen: "6k1/1p3p2/pP1r3p/3P2p1/8/6P1/5P1P/2R3K1 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "draw"
+    men: 14
+    delayMoves: 43
+    trickiness: 0.2
+    earlyTrickiness: 0.489
+    combined: 51.6
+    avgMoveTimeMs: 718
+    tablebaseMovesPct: 73
+    tablebaseLookups: 31.3
+    playouts:
+      - { delayMoves: 63, trickiness: 0.169, combined: 73.7, endReason: "insufficient-material", avgMoveTimeMs: 724, tablebaseMovesPct: 70, tablebaseLookups: 44, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Rb8 a5 5. Kg2 a4 6. h3 a3 7. Ra8 Rxb6 8. Rxa3 Kg6 9. Ra2 h5 10. Ra4 f6 11. h4 g4 12. Ra2 Rb5 13. Ra8 Rc5 14. Ra2 Kf5 15. Ra8 Kg6 16. f3 Rc2+ 17. Kf1 gxf3 18. Ra4 Rg2 19. Ra5 Rxg3 20. Kf2 Rh3 21. Ke3 Rxh4 22. Kxf3 Rg4 23. Ra8 Rb4 24. Kg3 Kg5 25. Rg8+ Kf5 26. Rf8 Rg4+ 27. Kh3 Kg5 28. Rg8+ Kf5 29. Rb8 Re4 30. Rb5+ Re5 31. Rb1 Kg5 32. Rg1+ Kh6 33. Rg3 Rg5 34. Ra3 Kg6 35. Ra6 Rb5 36. Ra8 Kg5 37. Rg8+ Kf4 38. Rh8 h4 39. Rxh4+ Kf3 40. Rh6 f5 41. Ra6 f4 42. Ra3+ Ke4 43. Ra4+ Ke3 44. Ra3+ Ke4 45. Kg4 Rb4 46. Ra8 Ke3 47. Ra3+ Ke4 48. Ra8 Ke3 49. Ra1 f3+ 50. Kg3 Rb3 51. Re1+ Kd2 52. Kf2 Rd3 53. Re4 Kd1 54. Rf4 Kd2 55. Rb4 Kc3 56. Rf4 Kd2 57. Rc4 Kd1 58. Rc8 Kd2 59. Rc6 Kd1 60. Re6 Kd2 61. Rb6 Kc2 62. Rf6 Kd2 63. Rxf3 Rxf3+ 64. Kxf3" }
+      - { delayMoves: 15, trickiness: 0.231, combined: 18.5, endReason: "stalemate", avgMoveTimeMs: 701, tablebaseMovesPct: 40, tablebaseLookups: 6, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Kg2 a5 5. Ra7 Rxb6 6. Rxa5 Kg6 7. Ra1 h5 8. h4 gxh4 9. Kh3 hxg3 10. Kxg3 Rb3+ 11. f3 f6 12. Kh4 Rxf3 13. Rg1+ Kh6 14. Rg6+ Kh7 15. Rh6+ Kxh6" }
+      - { delayMoves: 35, trickiness: 0.255, combined: 43.9, endReason: "threefold-repetition", avgMoveTimeMs: 700, tablebaseMovesPct: 71, tablebaseLookups: 25, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Rb8 a5 5. b7 a4 6. Kg2 a3 7. Ra8 Rxb7 8. Rxa3 Rb6 9. h4 Kg6 10. hxg5 hxg5 11. g4 Rb4 12. f3 f6 13. Kg3 Rc4 14. Rb3 Ra4 15. Kg2 Ra2+ 16. Kg3 Ra1 17. f4 Rg1+ 18. Kh3 gxf4 19. Rb5 Rg3+ 20. Kh2 Rxg4 21. Rb4 Kg5 22. Rb5+ f5 23. Rb3 Rh4+ 24. Kg2 Kg4 25. Rb8 f3+ 26. Kg1 Kg3 27. Rg8+ Rg4 28. Rc8 f2+ 29. Kf1 Re4 30. Rc3+ Kg4 31. Kxf2 Ra4 32. Rg3+ Kf4 33. Rf3+ Kg4 34. Rg3+ Kf4 35. Rf3+ Kg4 36. Rg3+" }
+      - { delayMoves: 97, trickiness: 0.121, combined: 108.7, endReason: "auto-draw", avgMoveTimeMs: 736, tablebaseMovesPct: 89, tablebaseLookups: 86, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Rb8 a5 5. b7 a4 6. g4 a3 7. Ra8 Rxb7 8. Rxa3 Rb4 9. Rg3 Kg6 10. h3 h5 11. gxh5+ Kxh5 12. Kg2 f5 13. Ra3 Kh4 14. Rf3 f4 15. Rc3 Rb2 16. Rc1 Rb3 17. Rc8 Kh5 18. Rh8+ Kg6 19. h4 g4 20. Rg8+ Kh5 21. Rh8+ Kg6 22. Rg8+ Kh5 23. Rf8 f3+ 24. Kg3 Rb1 25. Rf5+ Kg6 26. Kxg4 Rg1+ 27. Kf4 Rh1 28. Rg5+ Kh6 29. Kxf3 Rxh4 30. Rg4 Rh1 31. Ke4 Ra1 32. Rg3 Ra4+ 33. Kf5 Ra5+ 34. Kf6 Ra6+ 35. Kf5 Ra5+ 36. Ke4 Ra4+ 37. Kf3 Kh5 38. Rg1 Ra3+ 39. Ke4 Ra4+ 40. Kf5 Ra5+ 41. Kf4 Ra4+ 42. Kf5 Ra5+ 43. Ke4 Ra4+ 44. Ke5 Ra5+ 45. Kf4 Ra4+ 46. Ke5 Ra5+ 47. Kd4 Rf5 48. Rg2 Kh4 49. Ke4 Rf8 50. f4 Re8+ 51. Kf3 Kh5 52. Rg5+ Kh6 53. Rg2 Ra8 54. f5 Ra4 55. Rg1 Rb4 56. Rg8 Kh7 57. Rg6 Ra4 58. Ke3 Rb4 59. Kf3 Ra4 60. Rg2 Kh6 61. Rg1 Rb4 62. Rg6+ Kh7 63. Rg2 Kh6 64. Rg6+ Kh7 65. Rg2 Kh6 66. Rg8 Kh7 67. Rg5 Kh6 68. Rg1 Ra4 69. Ke3 Rb4 70. Rg6+ Kh7 71. Rg2 Ra4 72. Rg1 Kh6 73. Rg6+ Kh7 74. Rg2 Kh6 75. Rg8 Kh7 76. Rg5 Kh6 77. Rg6+ Kh7 78. Rg2 Kh6 79. Rg8 Kh7 80. Rg3 Kh6 81. Rg1 Kh7 82. Rg3 Kh6 83. Rg2 Rb4 84. Rg8 Kh7 85. Rg3 Kh6 86. Rg1 Ra4 87. Rg2 Rb4 88. Rg8 Kh7 89. Rg1 Ra4 90. Kf3 Rb4 91. Rg5 Kh6 92. Rg1 Ra4 93. Rg8 Kh7 94. Rg5 Kh6 95. Rg8 Kh7 96. Rg5 Kh6 97. Rg4 Rxg4" }
+      - { delayMoves: 21, trickiness: 0.193, combined: 25, endReason: "threefold-repetition", avgMoveTimeMs: 685, tablebaseMovesPct: 52, tablebaseLookups: 11, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Kg2 a5 5. g4 a4 6. Kg3 a3 7. Ra7 Rxb6 8. Rxa3 Kg6 9. h3 Rc6 10. h4 gxh4+ 11. Kxh4 Rf6 12. f4 Rxf4 13. Ra1 f5 14. Ra6+ Kg7 15. Rb6 Rxg4+ 16. Kh5 Rg5+ 17. Kh4 Rg6 18. Rb7+ Kf6 19. Rb6+ Kg7 20. Rb7+ Kf6 21. Rb6+ Kg7" }
+      - { delayMoves: 27, trickiness: 0.227, combined: 33.1, endReason: "threefold-repetition", avgMoveTimeMs: 695, tablebaseMovesPct: 59, tablebaseLookups: 16, moves: "1. Rc6 Rxd5 2. Rc7 Rb5 3. Rxb7 Kg7 4. Kg2 a5 5. h3 a4 6. Ra7 Rxb6 7. Rxa4 Kg6 8. h4 f6 9. Ra5 Rb4 10. Ra8 gxh4 11. Kh3 hxg3 12. fxg3 h5 13. Rg8+ Kf5 14. Rh8 Kg6 15. Rf8 Kg5 16. Ra8 Rb3 17. Ra5+ f5 18. Ra4 Re3 19. Rb4 Re4 20. Rb6 h4 21. gxh4+ Rxh4+ 22. Kg2 Ra4 23. Rb3 Kg4 24. Rg3+ Kf4 25. Rf3+ Kg4 26. Rg3+ Kf4 27. Rf3+ Kg4 28. Rg3+" }
+  - fen: "5K1N/8/8/7k/3p4/8/8/8 w - - 0 1"
+    category: "/♘ vs Pawns"
+    goal: "draw"
+    men: 4
+    delayMoves: 12.3
+    trickiness: 0.482
+    earlyTrickiness: 0.65
+    combined: 18.3
+    avgMoveTimeMs: 552
+    tablebaseMovesPct: 100
+    tablebaseLookups: 12.3
+    playouts:
+      - { delayMoves: 12, trickiness: 0.487, combined: 17.8, endReason: "insufficient-material", avgMoveTimeMs: 545, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd5 Kf3 5. Nc3 Ke3 6. Kf6 Kd3 7. Nd1 Ke2 8. Nc3+ Kd3 9. Nd1 Ke2 10. Nb2 Ke3 11. Ke5 Ke2 12. Kd4 d1=Q+ 13. Nxd1" }
+      - { delayMoves: 11, trickiness: 0.468, combined: 16.1, endReason: "insufficient-material", avgMoveTimeMs: 520, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd3 Kf3 5. Nb2 Ke2 6. Kg6 Ke3 7. Kf5 Kd4 8. Kf4 Kc3 9. Nd1+ Kc2 10. Ne3+ Kd3 11. Kf3 d1=Q+ 12. Nxd1" }
+      - { delayMoves: 15, trickiness: 0.494, combined: 22.4, endReason: "insufficient-material", avgMoveTimeMs: 573, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd5 Kf3 5. Nc3 Ke3 6. Nd1+ Ke2 7. Nc3+ Kd3 8. Nd1 Ke2 9. Nb2 Ke3 10. Kg6 Kd4 11. Kg5 Kc3 12. Nd1+ Kc2 13. Ne3+ Kd3 14. Kf4 Ke2 15. Ke4 d1=Q 16. Nxd1" }
+      - { delayMoves: 8, trickiness: 0.477, combined: 11.8, endReason: "insufficient-material", avgMoveTimeMs: 562, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd3 Kf3 5. Nb2 Ke2 6. Kf6 Ke3 7. Ke5 Ke2 8. Ke4 d1=Q 9. Nxd1" }
+      - { delayMoves: 15, trickiness: 0.483, combined: 22.2, endReason: "insufficient-material", avgMoveTimeMs: 572, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd5 Kf3 5. Nc3 Ke3 6. Nd1+ Ke2 7. Nb2 Ke3 8. Kg6 Kd4 9. Kf5 Kc3 10. Nd1+ Kc2 11. Ne3+ Kd3 12. Nd1 Ke2 13. Nc3+ Kd3 14. Nd1 Ke2 15. Nb2 d1=Q 16. Nxd1" }
+      - { delayMoves: 13, trickiness: 0.482, combined: 19.3, endReason: "insufficient-material", avgMoveTimeMs: 534, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Kg7 d3 2. Ng6 d2 3. Nf4+ Kg4 4. Nd5 Kf3 5. Nc3 Ke3 6. Kg6 Kd3 7. Nd1 Ke2 8. Nb2 Ke3 9. Kf5 Kd4 10. Kf4 Kc3 11. Nd1+ Kc2 12. Ne3+ Kd3 13. Kf3 d1=Q+ 14. Nxd1" }
+  - fen: "8/6k1/8/1p6/2b5/2K5/2N1p3/8 w - - 0 1"
+    category: "/♗ vs ♞"
+    goal: "draw"
+    men: 6
+    delayMoves: 8.7
+    trickiness: 0.609
+    earlyTrickiness: 0.65
+    combined: 13.9
+    avgMoveTimeMs: 584
+    tablebaseMovesPct: 100
+    tablebaseLookups: 8.7
+    playouts:
+      - { delayMoves: 9, trickiness: 0.611, combined: 14.5, endReason: "stalemate", avgMoveTimeMs: 585, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc2 Kc4 7. Kc1 Kd3 8. Kd1 c2+ 9. Kc1 Kc3" }
+      - { delayMoves: 9, trickiness: 0.611, combined: 14.5, endReason: "stalemate", avgMoveTimeMs: 585, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc2 Kc4 7. Kc1 Kd3 8. Kd1 c2+ 9. Kc1 Kc3" }
+      - { delayMoves: 8, trickiness: 0.606, combined: 12.8, endReason: "stalemate", avgMoveTimeMs: 558, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc1 Kd3 7. Kd1 c2+ 8. Kc1 Kc3" }
+      - { delayMoves: 9, trickiness: 0.611, combined: 14.5, endReason: "stalemate", avgMoveTimeMs: 629, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc2 Kc4 7. Kc1 Kd3 8. Kd1 c2+ 9. Kc1 Kc3" }
+      - { delayMoves: 9, trickiness: 0.611, combined: 14.5, endReason: "stalemate", avgMoveTimeMs: 540, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc2 Kc4 7. Kc1 Kd3 8. Kd1 c2+ 9. Kc1 Kc3" }
+      - { delayMoves: 8, trickiness: 0.606, combined: 12.8, endReason: "stalemate", avgMoveTimeMs: 609, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Kd2 Kf6 2. Ne3 Ke5 3. Nxc4+ bxc4 4. Kxe2 Kd4 5. Kd2 c3+ 6. Kc1 Kd3 7. Kd1 c2+ 8. Kc1 Kc3" }
+  - fen: "8/8/pK6/Pp5p/1B4k1/8/8/8 b - - 1 43"
+    category: "/♗ vs Pawns"
+    goal: "win"
+    men: 7
+    delayMoves: 13.5
+    trickiness: 0.469
+    earlyTrickiness: 0.508
+    combined: 19.8
+    avgMoveTimeMs: 478
+    tablebaseMovesPct: 100
+    tablebaseLookups: 17
+    playouts:
+      - { delayMoves: 7, trickiness: 0.564, combined: 10.9, endReason: "material-truncated", avgMoveTimeMs: 482, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb7 b3 5. Be5 b2 6. Bxb2 h2 7. a6 h1=Q+ 8. Kb8" }
+      - { delayMoves: 7, trickiness: 0.443, combined: 10.1, endReason: "material-truncated", avgMoveTimeMs: 512, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb5 b3 5. Be5 h2 6. Bxh2 b2 7. a6 b1=Q+ 8. Kc6" }
+      - { delayMoves: 18, trickiness: 0.424, combined: 25.6, endReason: "material-truncated", avgMoveTimeMs: 444, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb5 b3 5. Be5 b2 6. Bxb2 h2 7. a6 h1=Q 8. Bd4 Qd5+ 9. Bc5 Kf4 10. a7 Ke5 11. Kb6 Qd8+ 12. Kb7 Qd7+ 13. Kb6 Qc8 14. Bg1 Kd5 15. Kb5 Qb7+ 16. Bb6 Qc6+ 17. Ka6 Kc4 18. a8=Q Qxa8+ 19. Ba7" }
+      - { delayMoves: 15, trickiness: 0.494, combined: 22.4, endReason: "checkmate", avgMoveTimeMs: 547, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb5 b3 5. Be5 b2 6. Bxb2 Kf5 7. a6 h2 8. a7 h1=Q 9. Bd4 Qa8 10. Kb6 Qc8 11. Bc5 Ke4 12. Bd6 Kd5 13. Bc7 Qa8 14. Bb8 Qc6+ 15. Ka5 Kc4 16. a8=Q Qb5#" }
+      - { delayMoves: 18, trickiness: 0.416, combined: 25.5, endReason: "material-truncated", avgMoveTimeMs: 448, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb5 b3 5. Be5 b2 6. Bxb2 h2 7. a6 h1=Q 8. Bd4 Qd5+ 9. Bc5 Kf5 10. a7 Ke5 11. Kb6 Qd8+ 12. Kb7 Qd7+ 13. Kb6 Qc8 14. Bg1 Kd5 15. Kb5 Qb7+ 16. Bb6 Qc6+ 17. Ka6 Kc4 18. a8=Q Qxa8+ 19. Ba7" }
+      - { delayMoves: 16, trickiness: 0.472, combined: 23.6, endReason: "checkmate", avgMoveTimeMs: 465, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1... h4 2. Kxa6 h3 3. Bd6 b4 4. Kb5 b3 5. Be5 b2 6. Bxb2 Kf5 7. a6 h2 8. a7 h1=Q 9. Bd4 Qb7+ 10. Bb6 Ke4 11. Kc5 Qd5+ 12. Kb4 Kd3 13. Ka4 Kc4 14. Ka3 Qd1 15. Kb2 Qe2+ 16. Ka3 Qc2 17. a8=Q Qb3#" }
+  - fen: "1k6/8/1b2pp2/6p1/2P4p/5K1P/2B5/8 w - - 0 1"
+    category: "/♗ vs ♝/Opposite Colour"
+    goal: "draw"
+    men: 10
+    delayMoves: 21.3
+    trickiness: 0.217
+    earlyTrickiness: 0.386
+    combined: 26
+    avgMoveTimeMs: 779
+    tablebaseMovesPct: 45
+    tablebaseLookups: 9.5
+    playouts:
+      - { delayMoves: 45, trickiness: 0.207, combined: 54.3, endReason: "insufficient-material", avgMoveTimeMs: 773, tablebaseMovesPct: 64, tablebaseLookups: 29, moves: "1. c5 Bxc5 2. Bb3 e5 3. Be6 Kc7 4. Ke4 Kd6 5. Bc8 Ke7 6. Kd5 Bd4 7. Bf5 Kf7 8. Be6+ Kg6 9. Ke4 Kg7 10. Bg4 Kf7 11. Bf5 Ke7 12. Kd5 Kf7 13. Bg4 Kg6 14. Ke4 Kf7 15. Kd5 Kg6 16. Ke4 f5+ 17. Bxf5+ Kf6 18. Bd7 Ke7 19. Bc8 Kf6 20. Bf5 Ke7 21. Bg4 Kf6 22. Be2 Ke6 23. Bd1 Kf6 24. Bc2 g4 25. hxg4 Kg5 26. Kf3 Bc3 27. Kg2 Kxg4 28. Ba4 h3+ 29. Kh2 e4 30. Bd7+ Kh4 31. Bxh3 e3 32. Bf1 Kg4 33. Be2+ Kf4 34. Kg2 Ke4 35. Kg3 Be5+ 36. Kg4 Kd4 37. Kf3 Bd6 38. Ba6 Bc5 39. Kg4 Kc3 40. Kf3 Kd2 41. Bf1 Ke1 42. Be2 Kd2 43. Bc4 Bd4 44. Ke4 e2 45. Bxe2 Kxe2" }
+      - { delayMoves: 16, trickiness: 0.279, combined: 20.5, endReason: "threefold-repetition", avgMoveTimeMs: 734, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. c5 Bxc5 2. Bb3 e5 3. Ke4 Kc7 4. Bd1 Kc6 5. Kf5 Be7 6. Ke4 Kc5 7. Bg4 Kd6 8. Bc8 Bd8 9. Bg4 Ke7 10. Kd5 Ba5 11. Bd1 Bd2 12. Bf3 Bf4 13. Bg4 Kf7 14. Bf5 Ke7 15. Bg4 Kf7 16. Ke4 Ke7 17. Kd5" }
+      - { delayMoves: 10, trickiness: 0.172, combined: 11.7, endReason: "threefold-repetition", avgMoveTimeMs: 773, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. c5 Bxc5 2. Bb3 e5 3. Ke4 Kc7 4. Bd1 Kd6 5. Kf5 Ke7 6. Ke4 Bd4 7. Bg4 Kd6 8. Kf5 Ke7 9. Ke4 Kd6 10. Kf5 Ke7 11. Ke4" }
+      - { delayMoves: 31, trickiness: 0.209, combined: 37.5, endReason: "stalemate", avgMoveTimeMs: 819, tablebaseMovesPct: 90, tablebaseLookups: 28, moves: "1. c5 Bxc5 2. Bb3 e5 3. Ke4 g4 4. hxg4 Kc7 5. g5 fxg5 6. Kxe5 h3 7. Bd5 h2 8. Bg2 Be3 9. Ke6 Kb6 10. Kd5 Kb5 11. Ke4 Bf4 12. Kd4 Kb4 13. Kd3 Kc5 14. Ke2 Kd4 15. Kf2 g4 16. Bh1 Ke5 17. Bc6 Kd4 18. Bh1 Ke5 19. Ba8 Kd4 20. Ke2 Ke5 21. Kd3 Kf5 22. Ke2 Kg5 23. Kf1 Kh4 24. Bh1 Kg3 25. Ba8 Be3 26. Bh1 Bg1 27. Bb7 Kf4 28. Kg2 g3 29. Bc6 Bf2 30. Bf3 Ke3 31. Kh1 Kxf3" }
+      - { delayMoves: 14, trickiness: 0.23, combined: 17.2, endReason: "threefold-repetition", avgMoveTimeMs: 785, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. c5 Bxc5 2. Bb3 e5 3. Ke4 Kc7 4. Be6 Kd6 5. Bc8 Ke7 6. Kd5 Bd4 7. Bf5 Kf7 8. Bc8 Kg6 9. Ke4 Kf7 10. Bd7 Ke7 11. Bc8 Kd6 12. Kf5 Ke7 13. Ke4 Kd6 14. Kf5 Ke7 15. Ke4" }
+      - { delayMoves: 12, trickiness: 0.207, combined: 14.5, endReason: "threefold-repetition", avgMoveTimeMs: 753, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. c5 Bxc5 2. Bb3 e5 3. Be6 Kc7 4. Ke4 Kd6 5. Bc8 Ke7 6. Kd5 Bd4 7. Bf5 Kf7 8. Ke4 Ke7 9. Bg4 Kd6 10. Kf5 Ke7 11. Ke4 Kd6 12. Kf5 Ke7 13. Ke4" }
+  - fen: "8/1pp1k3/6p1/4K3/1PP5/6P1/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 8
+    delayMoves: 11.5
+    trickiness: 0.325
+    earlyTrickiness: 0.565
+    combined: 15.2
+    avgMoveTimeMs: 491
+    tablebaseMovesPct: 100
+    tablebaseLookups: 13.5
+    playouts:
+      - { delayMoves: 11, trickiness: 0.385, combined: 15.2, endReason: "material-truncated", avgMoveTimeMs: 574, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. c5 Kf7 2. b5 Ke7 3. g4 Kf7 4. b6 c6 5. Kd6 Kf6 6. g5+ Kxg5 7. Kc7 Kf5 8. Kxb7 g5 9. Kxc6 g4 10. b7 g3 11. b8=Q g2" }
+      - { delayMoves: 13, trickiness: 0.36, combined: 17.7, endReason: "material-truncated", avgMoveTimeMs: 371, tablebaseMovesPct: 100, tablebaseLookups: 17, moves: "1. c5 Kf7 2. g4 Ke7 3. b5 Kf7 4. b6 cxb6 5. cxb6 Ke7 6. g5 Kf7 7. Kd6 Ke8 8. Kc7 Ke7 9. Kxb7 Ke6 10. Kc6 Kf5 11. Kd5 Kxg5 12. b7 Kh4 13. b8=Q g5" }
+      - { delayMoves: 15, trickiness: 0.346, combined: 20.2, endReason: "checkmate", avgMoveTimeMs: 464, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1. c5 Kf7 2. g4 Ke7 3. b5 b6 4. cxb6 cxb6 5. g5 Kf7 6. Kd5 Ke7 7. Kc6 Ke6 8. Kxb6 Kf5 9. Kc5 Kxg5 10. b6 Kh4 11. b7 g5 12. b8=Q g4 13. Kd4 g3 14. Ke5 g2 15. Kf4 g1=Q 16. Qh8#" }
+      - { delayMoves: 10, trickiness: 0.27, combined: 12.7, endReason: "material-truncated", avgMoveTimeMs: 505, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1. c5 c6 2. g4 Kf7 3. Kd6 Kf6 4. Kc7 Kg5 5. Kxb7 Kxg4 6. Kxc6 g5 7. Kd5 Kf3 8. c6 g4 9. c7 g3 10. c8=Q g2" }
+      - { delayMoves: 10, trickiness: 0.27, combined: 12.7, endReason: "material-truncated", avgMoveTimeMs: 540, tablebaseMovesPct: 100, tablebaseLookups: 12, moves: "1. c5 c6 2. g4 Kf7 3. Kd6 Kf6 4. Kc7 Kg5 5. Kxb7 Kxg4 6. Kxc6 g5 7. Kd5 Kf3 8. c6 g4 9. c7 g3 10. c8=Q g2" }
+      - { delayMoves: 10, trickiness: 0.321, combined: 13.2, endReason: "material-truncated", avgMoveTimeMs: 554, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. c5 Kf7 2. g4 Ke7 3. b5 Kf7 4. b6 c6 5. Kd6 Kf6 6. Kc7 Kg5 7. Kxb7 Kxg4 8. Kxc6 g5 9. b7 Kf3 10. b8=Q g4" }
+  - fen: "8/8/8/4P3/2k5/6K1/8/2n5 w - - 0 1"
+    category: "/♘ vs Pawns"
+    goal: "win"
+    men: 4
+    delayMoves: 4.8
+    trickiness: 0.442
+    earlyTrickiness: 0.431
+    combined: 7
+    avgMoveTimeMs: 540
+    tablebaseMovesPct: 100
+    tablebaseLookups: 18.2
+    playouts:
+      - { delayMoves: 5, trickiness: 0.436, combined: 7.2, endReason: "material-truncated", avgMoveTimeMs: 591, tablebaseMovesPct: 100, tablebaseLookups: 18, moves: "1. e6 Ne2+ 2. Kh2 Nd4 3. e7 Nf3+ 4. Kg3 Nd4 5. e8=Q Kd3" }
+      - { delayMoves: 5, trickiness: 0.418, combined: 7.1, endReason: "material-truncated", avgMoveTimeMs: 503, tablebaseMovesPct: 100, tablebaseLookups: 19, moves: "1. e6 Ne2+ 2. Kh2 Nd4 3. e7 Nf3+ 4. Kg3 Nd4 5. e8=Q Kd5" }
+      - { delayMoves: 5, trickiness: 0.418, combined: 7.1, endReason: "material-truncated", avgMoveTimeMs: 574, tablebaseMovesPct: 100, tablebaseLookups: 17, moves: "1. e6 Ne2+ 2. Kh2 Nd4 3. e7 Nf3+ 4. Kg3 Nd4 5. e8=Q Kd3" }
+      - { delayMoves: 5, trickiness: 0.418, combined: 7.1, endReason: "material-truncated", avgMoveTimeMs: 605, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. e6 Ne2+ 2. Kh2 Nd4 3. e7 Nf3+ 4. Kg3 Nd4 5. e8=Q Kd3" }
+      - { delayMoves: 5, trickiness: 0.418, combined: 7.1, endReason: "material-truncated", avgMoveTimeMs: 474, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. e6 Ne2+ 2. Kh2 Nd4 3. e7 Nf3+ 4. Kg3 Nd4 5. e8=Q Kd5" }
+      - { delayMoves: 4, trickiness: 0.545, combined: 6.2, endReason: "material-truncated", avgMoveTimeMs: 516, tablebaseMovesPct: 100, tablebaseLookups: 19, moves: "1. e6 Ne2+ 2. Kh2 Nf4 3. e7 Nd5 4. e8=Q Kd4" }
+  - fen: "8/6p1/7p/4k3/8/1K3PP1/6P1/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 7
+    delayMoves: 14.3
+    trickiness: 0.337
+    earlyTrickiness: 0.497
+    combined: 19.2
+    avgMoveTimeMs: 445
+    tablebaseMovesPct: 100
+    tablebaseLookups: 17.5
+    playouts:
+      - { delayMoves: 12, trickiness: 0.357, combined: 16.3, endReason: "material-truncated", avgMoveTimeMs: 394, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. Kc3 h5 2. Kc4 g5 3. Kd3 Kd5 4. f4 g4 5. Ke3 Ke6 6. Ke4 Kf6 7. f5 Kg5 8. Ke5 h4 9. gxh4+ Kxh4 10. f6 Kg3 11. f7 Kxg2 12. f8=Q g3" }
+      - { delayMoves: 17, trickiness: 0.343, combined: 22.8, endReason: "auto-win", avgMoveTimeMs: 564, tablebaseMovesPct: 100, tablebaseLookups: 21, moves: "1. Kc3 h5 2. Kc4 g5 3. Kd3 Kd5 4. f4 gxf4 5. gxf4 h4 6. Ke3 Ke6 7. Ke4 Kf6 8. f5 Kf7 9. Kf4 Kf6 10. Kg4 h3 11. gxh3 Kg7 12. h4 Kf6 13. h5 Kg7 14. Kg5 Kh7 15. f6 Kg8 16. h6 Kf7 17. h7 Ke6" }
+      - { delayMoves: 16, trickiness: 0.323, combined: 21.2, endReason: "material-truncated", avgMoveTimeMs: 469, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. Kc3 Kd5 2. g4 Ke5 3. g3 Kd5 4. Kd2 Kd4 5. Ke2 g6 6. Kd2 Kc4 7. Ke3 Kd5 8. Kd3 g5 9. f4 gxf4 10. gxf4 Ke6 11. Ke4 Kf6 12. f5 Kg5 13. Ke5 Kxg4 14. f6 h5 15. f7 h4 16. f8=Q Kg3" }
+      - { delayMoves: 13, trickiness: 0.42, combined: 18.5, endReason: "material-truncated", avgMoveTimeMs: 347, tablebaseMovesPct: 100, tablebaseLookups: 18, moves: "1. Kc3 h5 2. Kc4 h4 3. gxh4 Kf4 4. Kd4 Kg3 5. h5 Kh4 6. h6 gxh6 7. f4 Kg4 8. Ke5 Kg3 9. f5 Kxg2 10. Ke4 h5 11. f6 h4 12. f7 h3 13. f8=Q h2" }
+      - { delayMoves: 18, trickiness: 0.236, combined: 22.3, endReason: "checkmate", avgMoveTimeMs: 402, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. Kc3 g5 2. Kd3 Kd5 3. g4 Ke5 4. Ke3 Kf6 5. g3 Ke6 6. Ke4 Kf6 7. Kd5 Kf7 8. Ke5 Kg6 9. f4 gxf4 10. gxf4 Kf7 11. f5 Ke7 12. f6+ Kf7 13. Kf5 Kf8 14. Ke6 Ke8 15. f7+ Kf8 16. Kf6 h5 17. g5 h4 18. g6 h3 19. g7#" }
+      - { delayMoves: 10, trickiness: 0.345, combined: 13.4, endReason: "auto-win", avgMoveTimeMs: 490, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kc3 h5 2. Kc4 h4 3. gxh4 Kf4 4. Kd5 Kg3 5. h5 Kh4 6. g4 Kg3 7. g5 Kh4 8. h6 gxh6 9. gxh6 Kg5 10. h7 Kf4" }
+  - fen: "8/8/8/1P6/p1Pb2B1/6pp/2k3P1/7K w - - 0 1"
+    category: "/♗ vs ♝/Opposite Colour"
+    goal: "draw"
+    men: 10
+    delayMoves: 8.5
+    trickiness: 0.409
+    earlyTrickiness: 0.517
+    combined: 12
+    avgMoveTimeMs: 691
+    tablebaseMovesPct: 88
+    tablebaseLookups: 7.5
+    playouts:
+      - { delayMoves: 11, trickiness: 0.306, combined: 14.4, endReason: "insufficient-material", avgMoveTimeMs: 680, tablebaseMovesPct: 91, tablebaseLookups: 10, moves: "1. c5 Bxc5 2. gxh3 a3 3. Be6 Kb2 4. h4 a2 5. Bxa2 Kxa2 6. h5 Be3 7. b6 Bxb6 8. h6 Bd4 9. Kg2 Be5 10. h7 Kb3 11. h8=Q Bxh8 12. Kxg3" }
+      - { delayMoves: 9, trickiness: 0.408, combined: 12.7, endReason: "insufficient-material", avgMoveTimeMs: 709, tablebaseMovesPct: 89, tablebaseLookups: 8, moves: "1. c5 Bxc5 2. gxh3 a3 3. Be6 Kb2 4. b6 Bxb6 5. h4 a2 6. Bxa2 Kxa2 7. h5 Be3 8. Kg2 Bf4 9. h6 Bxh6 10. Kxg3" }
+      - { delayMoves: 5, trickiness: 0.51, combined: 7.6, endReason: "stalemate", avgMoveTimeMs: 738, tablebaseMovesPct: 80, tablebaseLookups: 4, moves: "1. c5 Bxc5 2. Bxh3 a3 3. Be6 Kb2 4. b6 Bxb6 5. Ba2 Kxa2" }
+      - { delayMoves: 9, trickiness: 0.466, combined: 13.2, endReason: "insufficient-material", avgMoveTimeMs: 656, tablebaseMovesPct: 89, tablebaseLookups: 8, moves: "1. c5 Bxc5 2. gxh3 a3 3. Be6 Kb2 4. b6 Bxb6 5. Kg2 Bc7 6. h4 a2 7. Bxa2 Kxa2 8. h5 Bf4 9. h6 Bxh6 10. Kxg3" }
+      - { delayMoves: 11, trickiness: 0.312, combined: 14.4, endReason: "insufficient-material", avgMoveTimeMs: 649, tablebaseMovesPct: 91, tablebaseLookups: 10, moves: "1. c5 Bxc5 2. gxh3 a3 3. Be6 Kb2 4. h4 a2 5. Bxa2 Kxa2 6. h5 Be3 7. b6 Bxb6 8. Kg2 Bc7 9. h6 Be5 10. h7 Kb3 11. h8=Q Bxh8 12. Kxg3" }
+      - { delayMoves: 6, trickiness: 0.451, combined: 8.7, endReason: "auto-draw", avgMoveTimeMs: 774, tablebaseMovesPct: 83, tablebaseLookups: 5, moves: "1. c5 Bxc5 2. gxh3 a3 3. Be6 Kb2 4. Kg2 Bf2 5. b6 Bxb6 6. Kxg3 a2" }
+  - fen: "8/8/8/8/6pR/5p1p/5K1k/8 b - - 1 73"
+    category: "/♖ vs Pawns"
+    goal: "win"
+    men: 6
+    delayMoves: 5
+    trickiness: 0.263
+    earlyTrickiness: 0.288
+    combined: 6.3
+    avgMoveTimeMs: 656
+    tablebaseMovesPct: 100
+    tablebaseLookups: 5
+    playouts:
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 657, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 661, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 655, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 654, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 657, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+      - { delayMoves: 5, trickiness: 0.263, combined: 6.3, endReason: "auto-win", avgMoveTimeMs: 655, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1... g3+ 2. Kxf3 g2 3. Rg4 g1=Q 4. Rxg1 Kxg1 5. Kg3 h2 6. Kf4" }
+  - fen: "7R/8/1p5P/p1k5/P1P5/7r/4K3/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 9
+    delayMoves: 14.2
+    trickiness: 0.234
+    earlyTrickiness: 0.453
+    combined: 17.5
+    avgMoveTimeMs: 564
+    tablebaseMovesPct: 89
+    tablebaseLookups: 16.2
+    playouts:
+      - { delayMoves: 7, trickiness: 0.271, combined: 8.9, endReason: "material-truncated", avgMoveTimeMs: 569, tablebaseMovesPct: 82, tablebaseLookups: 9, moves: "1. h7 Kb4 2. c5 Kxa4 3. cxb6 Rh2+ 4. Kf3 Ka3 5. b7 Rh3+ 6. Kg4 Rb3 7. b8=Q Rb4+" }
+      - { delayMoves: 28, trickiness: 0.271, combined: 35.6, endReason: "auto-win", avgMoveTimeMs: 569, tablebaseMovesPct: 94, tablebaseLookups: 30, moves: "1. h7 Kb4 2. c5 Kxc5 3. Rc8+ Kb4 4. h8=Q Rxh8 5. Rxh8 Kxa4 6. Kd1 b5 7. Kd2 Kb3 8. Kc1 b4 9. Rc8 a4 10. Rh8 Ka2 11. Rh2+ Ka3 12. Kc2 b3+ 13. Kc1 Kb4 14. Re2 a3 15. Re3 Kc4 16. Rf3 Kb4 17. Rf8 Kc3 18. Ra8 a2 19. Rc8+ Kb4 20. Kb2 Kb5 21. Ra8 Kb4 22. Re8 Kc4 23. Re7 Kb4 24. Re6 Kc4 25. Ra6 Kb4 26. Ra7 Kc4 27. Ra4+ Kb5 28. Kxb3 Kc5" }
+      - { delayMoves: 9, trickiness: 0.214, combined: 10.9, endReason: "material-truncated", avgMoveTimeMs: 629, tablebaseMovesPct: 85, tablebaseLookups: 11, moves: "1. h7 Kb4 2. c5 Kxa4 3. cxb6 Rh2+ 4. Kf3 Rh3+ 5. Kg4 Rh1 6. b7 Rg1+ 7. Kf3 Rf1+ 8. Ke2 Rb1 9. b8=Q Rb2+" }
+      - { delayMoves: 23, trickiness: 0.189, combined: 27.4, endReason: "auto-win", avgMoveTimeMs: 558, tablebaseMovesPct: 92, tablebaseLookups: 23, moves: "1. h7 Kb4 2. c5 Kxc5 3. Rc8+ Kb4 4. h8=Q Rxh8 5. Rxh8 Kxa4 6. Rc8 b5 7. Kd2 Kb3 8. Kc1 b4 9. Rf8 a4 10. Rf2 a3 11. Rf3+ Ka4 12. Rh3 b3 13. Rh4+ Kb5 14. Kb1 Ka5 15. Rh8 Kb4 16. Ra8 a2+ 17. Kb2 Kc4 18. Rb8 a1=Q+ 19. Kxa1 Kc3 20. Kb1 Kc4 21. Kc1 Kc3 22. Rb7 Kc4 23. Kb2 Kd4" }
+      - { delayMoves: 9, trickiness: 0.244, combined: 11.2, endReason: "material-truncated", avgMoveTimeMs: 548, tablebaseMovesPct: 85, tablebaseLookups: 11, moves: "1. h7 Kb4 2. c5 Kxa4 3. cxb6 Rh2+ 4. Kf3 Rh3+ 5. Kg4 Rh1 6. b7 Rg1+ 7. Kf3 Rf1+ 8. Ke2 Rb1 9. b8=Q Rb2+" }
+      - { delayMoves: 9, trickiness: 0.214, combined: 10.9, endReason: "material-truncated", avgMoveTimeMs: 521, tablebaseMovesPct: 87, tablebaseLookups: 13, moves: "1. h7 Kb4 2. c5 Kxa4 3. cxb6 Rh2+ 4. Kf3 Rh3+ 5. Kg4 Rh1 6. b7 Rg1+ 7. Kf3 Rf1+ 8. Ke2 Rb1 9. b8=Q Rb2+" }
+  - fen: "7K/8/6k1/7p/8/8/7P/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 4
+    delayMoves: 10
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 16.5
+    avgMoveTimeMs: 471
+    tablebaseMovesPct: 100
+    tablebaseLookups: 10
+    playouts:
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 491, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kg3 h2 11. Kf2" }
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 451, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kg3 h2 11. Kf2" }
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 491, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kg3 h2 11. Kf2" }
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 491, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kf1 h2 11. Kf2" }
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 451, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kg3 h2 11. Kf2" }
+      - { delayMoves: 10, trickiness: 0.65, combined: 16.5, endReason: "stalemate", avgMoveTimeMs: 451, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Kg8 h4 2. Kf8 Kf6 3. Ke8 h3 4. Kd7 Ke5 5. Kc6 Ke4 6. Kc5 Kf3 7. Kd4 Kg2 8. Ke3 Kxh2 9. Kf2 Kh1 10. Kf1 h2 11. Kf2" }
+  - fen: "8/8/8/1rB5/4k3/5p2/8/5K2 w - - 0 1"
+    category: "/♖ vs ♝"
+    goal: "draw"
+    men: 5
+    delayMoves: 12.8
+    trickiness: 0.564
+    earlyTrickiness: 0.644
+    combined: 20.1
+    avgMoveTimeMs: 788
+    tablebaseMovesPct: 100
+    tablebaseLookups: 12.8
+    playouts:
+      - { delayMoves: 8, trickiness: 0.456, combined: 11.6, endReason: "threefold-repetition", avgMoveTimeMs: 845, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ke1 Re2+ 4. Kf1 Ke4 5. Bf2 Kd3 6. Bg1 Ke4 7. Bf2 Kd3 8. Bg1 Ke4 9. Bf2" }
+      - { delayMoves: 5, trickiness: 0.65, combined: 8.3, endReason: "threefold-repetition", avgMoveTimeMs: 842, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ke1 Ke4 4. Kf1 Kd3 5. Ke1 Ke4 6. Kf1" }
+      - { delayMoves: 5, trickiness: 0.65, combined: 8.3, endReason: "threefold-repetition", avgMoveTimeMs: 846, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ba7 Ke4 4. Bc5 Kd3 5. Ba7 Ke4" }
+      - { delayMoves: 16, trickiness: 0.599, combined: 25.6, endReason: "insufficient-material", avgMoveTimeMs: 765, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ba7 Ke4 4. Bc5 Kd3 5. Ke1 Re2+ 6. Kf1 Ke4 7. Ba7 Kf4 8. Bb8+ Ke3 9. Ba7+ Kf4 10. Bb6 Kg3 11. Bc7+ Kg4 12. Bb6 Rb2 13. Bd4 Rd2 14. Be3 Re2 15. Bc5 f2 16. Kxe2 f1=Q+ 17. Kxf1" }
+      - { delayMoves: 11, trickiness: 0.589, combined: 17.5, endReason: "threefold-repetition", avgMoveTimeMs: 689, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ba7 Ke4 4. Bc5 Kd3 5. Ke1 Re2+ 6. Kf1 Ke4 7. Ba7 Kf4 8. Bb8+ Ke3 9. Ba7+ Kf4 10. Bb8+ Ke3 11. Ba7+ Kf4" }
+      - { delayMoves: 32, trickiness: 0.444, combined: 46.2, endReason: "threefold-repetition", avgMoveTimeMs: 803, tablebaseMovesPct: 100, tablebaseLookups: 32, moves: "1. Ba7 Rb2 2. Bc5 Kd3 3. Ba7 Ke4 4. Bc5 Kd3 5. Ke1 Re2+ 6. Kf1 Ke4 7. Ba7 Kf4 8. Bc5 Ke4 9. Ba7 Kf4 10. Bb6 Kg3 11. Bc7+ Kg4 12. Bb6 Rb2 13. Bd4 Rd2 14. Bb6 f2 15. Kg2 f1=Q+ 16. Kxf1 Kf3 17. Ke1 Rb2 18. Bc5 Rc2 19. Bd4 Re2+ 20. Kd1 Ra2 21. Kc1 Ke4 22. Kb1 Rg2 23. Bb2 Kd3 24. Bh8 Kc4 25. Kc1 Kb3 26. Be5 Re2 27. Bg7 Rg2 28. Be5 Re2 29. Bh8 Rh2 30. Bf6 Rf2 31. Bh8 Rh2 32. Bg7 Rg2 33. Be5" }
+  - fen: "1k6/8/1P6/4K3/2BpP3/3P4/8/2r5 b - - 0 59"
+    category: "/♖ vs ♝"
+    goal: "win"
+    men: 8
+    delayMoves: 9
+    trickiness: 0.333
+    earlyTrickiness: 0.331
+    combined: 12
+    avgMoveTimeMs: 505
+    tablebaseMovesPct: 100
+    tablebaseLookups: 14
+    playouts:
+      - { delayMoves: 15, trickiness: 0.226, combined: 18.4, endReason: "material-truncated", avgMoveTimeMs: 548, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1... Rxc4 2. Kd5 Rc3 3. Kxd4 Rc6 4. Kd5 Kb7 5. e5 Rxb6 6. d4 Kc8 7. Kc5 Kc7 8. d5 Ra6 9. Kd4 Ra2 10. Kc5 Re2 11. e6 Rd2 12. Kc4 Rf2 13. Kc5 Rf5 14. Kd4 Kd6 15. Ke4 Rxd5 16. e7" }
+      - { delayMoves: 13, trickiness: 0.449, combined: 18.8, endReason: "material-truncated", avgMoveTimeMs: 590, tablebaseMovesPct: 100, tablebaseLookups: 14, moves: "1... Rxc4 2. Kd5 Rc3 3. Kxd4 Rc8 4. Kd5 Kb7 5. e5 Kxb6 6. d4 Rd8+ 7. Ke4 Kc6 8. e6 Ra8 9. Ke5 Ra1 10. d5+ Kc5 11. e7 Re1+ 12. Kf6 Kd6 13. Kf7 Rxe7+ 14. Kf6" }
+      - { delayMoves: 5, trickiness: 0.364, combined: 6.8, endReason: "material-truncated", avgMoveTimeMs: 402, tablebaseMovesPct: 100, tablebaseLookups: 15, moves: "1... Rxc4 2. dxc4 d3 3. c5 Kb7 4. Kd6 d2 5. e5 d1=Q+ 6. Ke7" }
+      - { delayMoves: 4, trickiness: 0.311, combined: 5.2, endReason: "material-truncated", avgMoveTimeMs: 536, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1... Rxc4 2. dxc4 d3 3. c5 d2 4. c6 d1=Q 5. Ke6" }
+      - { delayMoves: 11, trickiness: 0.302, combined: 14.3, endReason: "material-truncated", avgMoveTimeMs: 517, tablebaseMovesPct: 100, tablebaseLookups: 17, moves: "1... Rxc4 2. Kd5 Rc3 3. Kxd4 Rc6 4. Kd5 Rxb6 5. d4 Rb1 6. Kd6 Kb7 7. e5 Rd1 8. d5 Rd4 9. e6 Kc8 10. e7 Re4 11. Kc6 Rxe7 12. Kd6" }
+      - { delayMoves: 6, trickiness: 0.346, combined: 8.1, endReason: "material-truncated", avgMoveTimeMs: 421, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1... Rxc4 2. dxc4 d3 3. c5 Kb7 4. Kd6 d2 5. c6+ Kxb6 6. c7 d1=Q+ 7. Ke7" }
+  - fen: "8/8/p3k3/1p2p3/4P1pP/3K2P1/P7/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 10
+    delayMoves: 13.8
+    trickiness: 0.114
+    earlyTrickiness: 0.311
+    combined: 15.4
+    avgMoveTimeMs: 408
+    tablebaseMovesPct: 72
+    tablebaseLookups: 12.3
+    playouts:
+      - { delayMoves: 21, trickiness: 0.06, combined: 22.3, endReason: "auto-win", avgMoveTimeMs: 436, tablebaseMovesPct: 76, tablebaseLookups: 16, moves: "1. a4 bxa4 2. Kc3 a5 3. Kb2 Kd6 4. h5 Ke6 5. Ka3 Kf6 6. Kxa4 Kg5 7. Kxa5 Kxh5 8. Kb6 Kg6 9. Kc5 Kf7 10. Kd5 Kf6 11. Kd6 Kf7 12. Kxe5 Ke7 13. Kf5 Kf7 14. e5 Ke7 15. e6 Ke8 16. Kxg4 Ke7 17. Kf5 Ke8 18. g4 Ke7 19. g5 Kf8 20. g6 Ke7 21. g7 Kd6" }
+      - { delayMoves: 14, trickiness: 0.114, combined: 15.6, endReason: "material-truncated", avgMoveTimeMs: 419, tablebaseMovesPct: 79, tablebaseLookups: 11, moves: "1. a4 bxa4 2. Kc3 Kf6 3. Kb4 a5+ 4. Kxa4 Kg6 5. Kxa5 Kf6 6. Kb5 Kg6 7. Kc5 Kf6 8. Kd5 Kg6 9. Kxe5 Kh5 10. Kf6 Kh6 11. e5 Kh5 12. e6 Kh6 13. e7 Kh5 14. e8=Q+ Kh6" }
+      - { delayMoves: 13, trickiness: 0.119, combined: 14.6, endReason: "material-truncated", avgMoveTimeMs: 403, tablebaseMovesPct: 65, tablebaseLookups: 11, moves: "1. a4 b4 2. a5 Kf6 3. Kc4 Kg6 4. Kxb4 Kf6 5. h5 Kg5 6. Kc5 Kxh5 7. Kb6 Kg5 8. Kxa6 Kf6 9. Kb5 Kg5 10. Kc5 Kf6 11. a6 Kg5 12. a7 Kf6 13. a8=Q Kg5" }
+      - { delayMoves: 15, trickiness: 0.095, combined: 16.4, endReason: "material-truncated", avgMoveTimeMs: 445, tablebaseMovesPct: 80, tablebaseLookups: 12, moves: "1. a4 bxa4 2. Kc3 Kf6 3. Kb4 Kg6 4. Kxa4 Kf6 5. Ka5 Kg6 6. Kxa6 Kf6 7. Kb5 Kg6 8. Kc6 Kf6 9. Kd6 Kg6 10. Kxe5 Kh5 11. Kf6 Kh6 12. e5 Kh5 13. e6 Kh6 14. e7 Kh5 15. e8=Q+ Kh6" }
+      - { delayMoves: 12, trickiness: 0.129, combined: 13.6, endReason: "material-truncated", avgMoveTimeMs: 345, tablebaseMovesPct: 65, tablebaseLookups: 11, moves: "1. a4 b4 2. a5 Kf6 3. Kc4 Kg6 4. Kxb4 Kf6 5. h5 Kg5 6. Kc5 Kxh5 7. Kb6 Kg5 8. Kxa6 Kf6 9. Kb6 Kg5 10. a6 Kf6 11. a7 Kg5 12. a8=Q Kf6" }
+      - { delayMoves: 8, trickiness: 0.164, combined: 9.3, endReason: "material-truncated", avgMoveTimeMs: 400, tablebaseMovesPct: 68, tablebaseLookups: 13, moves: "1. a4 bxa4 2. Kc3 a5 3. Kb2 Kd6 4. Ka3 Kc5 5. h5 Kd4 6. h6 Kxe4 7. h7 Kf3 8. h8=Q e4" }
+  - fen: "8/8/8/8/R7/1P6/K1qk4/8 w - - 0 1"
+    category: "/♕ vs ♜"
+    goal: "draw"
+    men: 5
+    delayMoves: 3
+    trickiness: 0.582
+    earlyTrickiness: 0.582
+    combined: 4.7
+    avgMoveTimeMs: 683
+    tablebaseMovesPct: 100
+    tablebaseLookups: 3
+    playouts:
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 681, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 683, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 685, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 680, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 686, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+      - { delayMoves: 3, trickiness: 0.582, combined: 4.7, endReason: "stalemate", avgMoveTimeMs: 682, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. Ka1 Qxb3 2. Rd4+ Kc3 3. Rd3+ Kxd3" }
+  - fen: "7k/7P/7K/2p3P1/2P5/1n6/8/8 w - - 0 49"
+    category: "/♘ vs Pawns"
+    goal: "win"
+    men: 7
+    delayMoves: 1
+    trickiness: 0.512
+    earlyTrickiness: 0.512
+    combined: 1.5
+    avgMoveTimeMs: 27
+    tablebaseMovesPct: 100
+    tablebaseLookups: 1
+    playouts:
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 30, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 27, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 26, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 27, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 26, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+      - { delayMoves: 1, trickiness: 0.512, combined: 1.5, endReason: "checkmate", avgMoveTimeMs: 27, tablebaseMovesPct: 100, tablebaseLookups: 1, moves: "1. g6 Nd4 2. g7#" }
+  - fen: "8/8/6R1/8/2k3K1/4P3/8/5r2 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 22.5
+    trickiness: 0.408
+    earlyTrickiness: 0.638
+    combined: 31.7
+    avgMoveTimeMs: 759
+    tablebaseMovesPct: 100
+    tablebaseLookups: 27.5
+    playouts:
+      - { delayMoves: 20, trickiness: 0.439, combined: 28.8, endReason: "material-truncated", avgMoveTimeMs: 740, tablebaseMovesPct: 100, tablebaseLookups: 25, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd4 Kc6 5. e5 Kc5 6. Rd2 Kc6 7. e6 Re1 8. Kf5 Rf1+ 9. Kg6 Re1 10. Kf7 Rf1+ 11. Ke8 Kc7 12. e7 Rf3 13. Rc2+ Kb7 14. Rc5 Kb6 15. Kd8 Rd3+ 16. Kc8 Re3 17. Rc7 Re1 18. Rd7 Kc6 19. Kd8 Ra1 20. e8=Q Ra8+" }
+      - { delayMoves: 25, trickiness: 0.405, combined: 35.1, endReason: "material-truncated", avgMoveTimeMs: 778, tablebaseMovesPct: 100, tablebaseLookups: 34, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd5 Kc6 5. Rd4 Kc5 6. Rd8 Kc6 7. e5 Kc7 8. Rd4 Kc6 9. e6 Re1 10. Kf5 Rf1+ 11. Kg6 Re1 12. Kf7 Rf1+ 13. Ke8 Kc5 14. Rd8 Kc6 15. e7 Kc7 16. Rd5 Rf2 17. Rd3 Rf1 18. Rc3+ Kb7 19. Rc5 Kb6 20. Kd7 Rd1+ 21. Kc8 Re1 22. Rc7 Re2 23. Rd7 Kc6 24. Kd8 Ra2 25. e8=Q Ra8+" }
+      - { delayMoves: 25, trickiness: 0.431, combined: 35.8, endReason: "material-truncated", avgMoveTimeMs: 755, tablebaseMovesPct: 100, tablebaseLookups: 30, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd2 Kc6 5. Kg5 Kc7 6. e5 Rf8 7. e6 Rf1 8. Rd5 Kc6 9. Rd4 Re1 10. Kf5 Rf1+ 11. Kg6 Re1 12. Kf6 Rf1+ 13. Kg7 Re1 14. Kf7 Kc5 15. Rd2 Rf1+ 16. Ke8 Kc6 17. e7 Kc7 18. Rc2+ Kb7 19. Rc5 Kb6 20. Kd7 Rd1+ 21. Kc8 Re1 22. Rc7 Re2 23. Rd7 Kc6 24. Kd8 Ra2 25. e8=Q Ra8+" }
+      - { delayMoves: 23, trickiness: 0.41, combined: 32.4, endReason: "material-truncated", avgMoveTimeMs: 710, tablebaseMovesPct: 100, tablebaseLookups: 30, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd4 Kc6 5. Rd3 Kc5 6. Rd2 Kc6 7. e5 Kc7 8. Rd3 Kc6 9. e6 Re1 10. Kf5 Re2 11. Rd1 Kc7 12. Kf6 Rf2+ 13. Kg7 Re2 14. Kf7 Rf2+ 15. Ke8 Re2 16. e7 Re3 17. Rd7+ Kc8 18. Rd8+ Kc7 19. Kf7 Rf3+ 20. Kg6 Rg3+ 21. Kf5 Rf3+ 22. Ke4 Rf1 23. e8=Q Re1+" }
+      - { delayMoves: 20, trickiness: 0.419, combined: 28.4, endReason: "auto-win", avgMoveTimeMs: 780, tablebaseMovesPct: 100, tablebaseLookups: 22, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd4 Kc6 5. e5 Kc5 6. Rd2 Kc6 7. e6 Re1 8. Kf5 Rf1+ 9. Kg5 Re1 10. Kf6 Rf1+ 11. Ke7 Kc7 12. Rc2+ Kb6 13. Kd7 Rd1+ 14. Ke8 Re1 15. e7 Kb7 16. Rf2 Kc7 17. Kf8 Kd7 18. Rf4 Rxe7 19. Rd4+ Ke6 20. Re4+ Kf6" }
+      - { delayMoves: 22, trickiness: 0.343, combined: 29.6, endReason: "auto-win", avgMoveTimeMs: 796, tablebaseMovesPct: 100, tablebaseLookups: 24, moves: "1. Rd6 Kc5 2. Rd8 Kc6 3. e4 Kc7 4. Rd4 Kc6 5. Rd2 Rf8 6. e5 Kc7 7. Kg5 Rf1 8. e6 Re1 9. Kf6 Rf1+ 10. Kg7 Re1 11. Kf7 Rf1+ 12. Ke8 Rh1 13. e7 Rf1 14. Rh2 Rf3 15. Rc2+ Kb7 16. Rc4 Rf1 17. Kd7 Rd1+ 18. Ke6 Re1+ 19. Kf6 Rf1+ 20. Ke5 Re1+ 21. Re4 Rxe4+ 22. Kxe4 Kc6" }
+  - fen: "8/1p3pp1/p1krpn1p/P6P/2P2PP1/2B5/1PK5/4R3 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 18
+    delayMoves: 9.3
+    trickiness: 0.345
+    earlyTrickiness: 0.479
+    combined: 12.6
+    avgMoveTimeMs: 583
+    tablebaseMovesPct: 22
+    tablebaseLookups: 3.5
+    playouts:
+      - { delayMoves: 12, trickiness: 0.376, combined: 16.5, endReason: "checkmate", avgMoveTimeMs: 580, tablebaseMovesPct: 0, tablebaseLookups: 0, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kc5 4. g5 fxg5 5. fxg5 hxg5 6. h6 g4 7. h7 g3 8. h8=Q Kxc4 9. Qc3+ Kb5 10. Kc2 g2 11. Kb3 g1=Q 12. Qc4+ Kxa5 13. Qb4#" }
+      - { delayMoves: 8, trickiness: 0.352, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 534, tablebaseMovesPct: 33, tablebaseLookups: 5, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kc5 4. g5 fxg5 5. fxg5 hxg5 6. h6 g4 7. h7 g3 8. h8=Q Kxc4" }
+      - { delayMoves: 8, trickiness: 0.344, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 591, tablebaseMovesPct: 21, tablebaseLookups: 3, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kc5 4. g5 fxg5 5. fxg5 hxg5 6. h6 g4 7. h7 g3 8. h8=Q g2" }
+      - { delayMoves: 9, trickiness: 0.222, combined: 11, endReason: "material-truncated", avgMoveTimeMs: 582, tablebaseMovesPct: 7, tablebaseLookups: 1, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kc5 4. g5 fxg5 5. fxg5 Kd6 6. gxh6 f5 7. h7 Kc5 8. h6 Kxc4 9. h8=Q Kd5" }
+      - { delayMoves: 8, trickiness: 0.354, combined: 10.8, endReason: "material-truncated", avgMoveTimeMs: 655, tablebaseMovesPct: 52, tablebaseLookups: 11, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kc5 4. g5 fxg5 5. fxg5 hxg5 6. h6 g4 7. h7 g3 8. h8=Q Kxc4" }
+      - { delayMoves: 11, trickiness: 0.42, combined: 15.6, endReason: "material-truncated", avgMoveTimeMs: 537, tablebaseMovesPct: 5, tablebaseLookups: 1, moves: "1. Bxf6 gxf6 2. Rd1 Rxd1 3. Kxd1 Kd7 4. g5 fxg5 5. fxg5 hxg5 6. h6 g4 7. h7 g3 8. h8=Q g2 9. Qh2 e5 10. Ke2 g1=Q 11. Qxg1 Ke6" }
+  - fen: "3k4/8/2PP4/4K3/1b6/3B4/8/8 w - - 0 1"
+    category: "/♗ vs ♝/Opposite Colour"
+    goal: "win"
+    men: 6
+    delayMoves: 3
+    trickiness: 0.399
+    earlyTrickiness: 0.399
+    combined: 4.2
+    avgMoveTimeMs: 37
+    tablebaseMovesPct: 100
+    tablebaseLookups: 3
+    playouts:
+      - { delayMoves: 3, trickiness: 0.395, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 97, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+      - { delayMoves: 3, trickiness: 0.395, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 25, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+      - { delayMoves: 3, trickiness: 0.396, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 26, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+      - { delayMoves: 3, trickiness: 0.395, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 25, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+      - { delayMoves: 3, trickiness: 0.407, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 25, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+      - { delayMoves: 3, trickiness: 0.407, combined: 4.2, endReason: "checkmate", avgMoveTimeMs: 25, tablebaseMovesPct: 100, tablebaseLookups: 3, moves: "1. c7+ Kd7 2. Bb5+ Kc8 3. Ba6+ Kd7 4. c8=Q#" }
+  - fen: "8/6p1/5p1p/p2P1k2/2K5/7P/5PP1/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 10
+    delayMoves: 9.8
+    trickiness: 0.519
+    earlyTrickiness: 0.523
+    combined: 14.9
+    avgMoveTimeMs: 457
+    tablebaseMovesPct: 77
+    tablebaseLookups: 11.7
+    playouts:
+      - { delayMoves: 11, trickiness: 0.589, combined: 17.5, endReason: "material-truncated", avgMoveTimeMs: 407, tablebaseMovesPct: 82, tablebaseLookups: 14, moves: "1. f4 h5 2. Kb5 g5 3. fxg5 fxg5 4. g4+ hxg4 5. hxg4+ Ke5 6. Kc6 a4 7. d6 a3 8. d7 a2 9. d8=Q a1=Q 10. Qh8+ Kf4 11. Qxa1 Kxg4" }
+      - { delayMoves: 8, trickiness: 0.505, combined: 12, endReason: "material-truncated", avgMoveTimeMs: 474, tablebaseMovesPct: 80, tablebaseLookups: 12, moves: "1. f4 h5 2. Kb5 g5 3. fxg5 Ke5 4. gxf6 Kxf6 5. d6 Ke6 6. Kc6 a4 7. d7 a3 8. d8=Q a2" }
+      - { delayMoves: 7, trickiness: 0.523, combined: 10.7, endReason: "material-truncated", avgMoveTimeMs: 670, tablebaseMovesPct: 50, tablebaseLookups: 5, moves: "1. f4 a4 2. g4+ Kxf4 3. d6 a3 4. Kb3 Ke5 5. d7 a2 6. Kxa2 Kf4 7. d8=Q Kg3" }
+      - { delayMoves: 11, trickiness: 0.589, combined: 17.5, endReason: "material-truncated", avgMoveTimeMs: 413, tablebaseMovesPct: 81, tablebaseLookups: 13, moves: "1. f4 h5 2. Kb5 g5 3. fxg5 fxg5 4. g4+ hxg4 5. hxg4+ Ke5 6. Kc6 a4 7. d6 a3 8. d7 a2 9. d8=Q a1=Q 10. Qh8+ Kf4 11. Qxa1 Kxg4" }
+      - { delayMoves: 11, trickiness: 0.321, combined: 14.5, endReason: "material-truncated", avgMoveTimeMs: 426, tablebaseMovesPct: 76, tablebaseLookups: 13, moves: "1. f4 h5 2. Kb5 a4 3. Kxa4 h4 4. Kb4 g5 5. fxg5 fxg5 6. Kc5 g4 7. d6 gxh3 8. gxh3 Ke6 9. Kc6 Kf5 10. d7 Kf4 11. d8=Q Kg3" }
+      - { delayMoves: 11, trickiness: 0.589, combined: 17.5, endReason: "material-truncated", avgMoveTimeMs: 439, tablebaseMovesPct: 81, tablebaseLookups: 13, moves: "1. f4 h5 2. Kb5 g5 3. fxg5 fxg5 4. g4+ hxg4 5. hxg4+ Ke5 6. Kc6 a4 7. d6 a3 8. d7 a2 9. d8=Q a1=Q 10. Qh8+ Kf4 11. Qxa1 Kxg4" }
+  - fen: "8/8/3R4/2k5/4P1r1/4K3/8/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 20.5
+    trickiness: 0.36
+    earlyTrickiness: 0.65
+    combined: 27.9
+    avgMoveTimeMs: 752
+    tablebaseMovesPct: 100
+    tablebaseLookups: 23.8
+    playouts:
+      - { delayMoves: 21, trickiness: 0.299, combined: 27.3, endReason: "material-truncated", avgMoveTimeMs: 725, tablebaseMovesPct: 100, tablebaseLookups: 23, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd8 Kc6 4. e6 Ra7 5. Kf4 Rh7 6. Kg5 Kc7 7. Rd1 Rh2 8. Kf5 Rf2+ 9. Kg6 Re2 10. Kf6 Rf2+ 11. Ke7 Rf3 12. Rc1+ Kb6 13. Ke8 Re3 14. e7 Kb7 15. Rf1 Rh3 16. Re1 Kc7 17. Kf8 Rf3+ 18. Kg7 Rg3+ 19. Kf7 Rf3+ 20. Ke6 Rh3 21. e8=Q Rh6+" }
+      - { delayMoves: 11, trickiness: 0.431, combined: 15.7, endReason: "auto-win", avgMoveTimeMs: 797, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd8 Kc6 4. e6 Ra7 5. Kf4 Re7 6. Ke5 Kc7 7. Rf8 Kc6 8. Kf6 Rh7 9. e7 Rh6+ 10. Kg5 Re6 11. Rf6 Kd7" }
+      - { delayMoves: 21, trickiness: 0.42, combined: 29.8, endReason: "auto-win", avgMoveTimeMs: 764, tablebaseMovesPct: 100, tablebaseLookups: 23, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd8 Kc6 4. e6 Ra7 5. Kg4 Re7 6. Kf5 Kc7 7. Rd5 Rh7 8. Kg6 Rh1 9. Rd2 Re1 10. Kf5 Rf1+ 11. Kg5 Re1 12. Kf6 Rf1+ 13. Ke7 Rh1 14. Rc2+ Kb6 15. Kd7 Rd1+ 16. Ke8 Re1 17. e7 Kb7 18. Rf2 Kc7 19. Kf7 Kd7 20. e8=Q+ Rxe8 21. Rd2+ Kc6" }
+      - { delayMoves: 27, trickiness: 0.292, combined: 34.9, endReason: "auto-win", avgMoveTimeMs: 772, tablebaseMovesPct: 100, tablebaseLookups: 39, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd7 Kc6 4. e6 Ra1 5. Kf4 Re1 6. Kf5 Rf1+ 7. Ke5 Re1+ 8. Kf6 Rf1+ 9. Ke7 Rh1 10. Rd3 Rh7+ 11. Kf8 Rh8+ 12. Kg7 Rh1 13. e7 Rg1+ 14. Kf6 Rf1+ 15. Ke6 Re1+ 16. Kf7 Rf1+ 17. Ke8 Kc7 18. Rc3+ Kb7 19. Rg3 Kc7 20. Rg4 Rf2 21. Rc4+ Kb7 22. Kd7 Rd2+ 23. Ke6 Re2+ 24. Kf6 Rf2+ 25. Ke5 Re2+ 26. Re4 Rxe4+ 27. Kxe4 Kc6" }
+      - { delayMoves: 25, trickiness: 0.283, combined: 32.1, endReason: "auto-win", avgMoveTimeMs: 728, tablebaseMovesPct: 100, tablebaseLookups: 27, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd8 Kc6 4. e6 Ra7 5. Kf4 Rh7 6. Kf5 Kc7 7. Rd1 Rh2 8. e7 Re2 9. Kf6 Rf2+ 10. Ke6 Re2+ 11. Kf7 Rf2+ 12. Ke8 Rf3 13. Rd7+ Kc8 14. Rd6 Kc7 15. Rh6 Rf1 16. Rh2 Rf3 17. Re2 Rf1 18. Rc2+ Kb7 19. Rc4 Rf2 20. Kd7 Rd2+ 21. Ke6 Re2+ 22. Kd6 Rd2+ 23. Ke5 Re2+ 24. Re4 Rxe4+ 25. Kxe4 Kc6" }
+      - { delayMoves: 18, trickiness: 0.438, combined: 25.9, endReason: "auto-win", avgMoveTimeMs: 735, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. e5 Rh4 2. Kf3 Ra4 3. Rd7 Kc6 4. e6 Ra1 5. Kf4 Re1 6. Kf5 Rf1+ 7. Kg5 Rf2 8. Rd3 Re2 9. Kf6 Rf2+ 10. Kg6 Re2 11. Kf7 Rf2+ 12. Ke8 Rh2 13. e7 Rh8+ 14. Kf7 Rh7+ 15. Kf6 Rh6+ 16. Kg7 Re6 17. Kf7 Re1 18. e8=Q+ Rxe8" }
+  - fen: "8/8/8/8/4B3/1k6/p6r/K7 w - - 0 1"
+    category: "/♖ vs ♝"
+    goal: "draw"
+    men: 5
+    delayMoves: 2
+    trickiness: 0.65
+    earlyTrickiness: 0.65
+    combined: 3.3
+    avgMoveTimeMs: 618
+    tablebaseMovesPct: 100
+    tablebaseLookups: 2
+    playouts:
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 623, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 616, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 616, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 619, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 612, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+      - { delayMoves: 2, trickiness: 0.65, combined: 3.3, endReason: "stalemate", avgMoveTimeMs: 621, tablebaseMovesPct: 100, tablebaseLookups: 2, moves: "1. Bd5+ Ka3 2. Bg2 Rxg2" }
+  - fen: "8/7r/3k4/5P2/8/6K1/4R3/8 w - - 0 1"
+    category: "/♖ vs ♜"
+    goal: "win"
+    men: 5
+    delayMoves: 17.3
+    trickiness: 0.339
+    earlyTrickiness: 0.472
+    combined: 23.2
+    avgMoveTimeMs: 741
+    tablebaseMovesPct: 100
+    tablebaseLookups: 19.3
+    playouts:
+      - { delayMoves: 14, trickiness: 0.292, combined: 18.1, endReason: "auto-win", avgMoveTimeMs: 759, tablebaseMovesPct: 100, tablebaseLookups: 18, moves: "1. Kf4 Rh1 2. f6 Rf1+ 3. Kg5 Rg1+ 4. Kh6 Kd7 5. f7 Rf1 6. Kg7 Rg1+ 7. Kf8 Rg3 8. Re1 Rg2 9. Re4 Rg1 10. Rh4 Rg2 11. Rh7 Rg1 12. Rg7 Rf1 13. Kg8 Ke7 14. f8=Q+ Ke6" }
+      - { delayMoves: 20, trickiness: 0.304, combined: 26.1, endReason: "auto-win", avgMoveTimeMs: 710, tablebaseMovesPct: 100, tablebaseLookups: 20, moves: "1. Kf4 Rh1 2. Kg5 Rg1+ 3. Kh6 Rf1 4. Kg6 Rg1+ 5. Kh7 Rf1 6. Re6+ Kd7 7. Kg6 Rg1+ 8. Kf6 Rf1 9. Re2 Rf3 10. Kg6 Rg3+ 11. Kf7 Rf3 12. Rd2+ Kc6 13. f6 Kc7 14. Kg7 Rg3+ 15. Kf8 Rf3 16. Rc2+ Kd6 17. f7 Ke6 18. Ke8 Rxf7 19. Re2+ Kf6 20. Rf2+ Ke6" }
+      - { delayMoves: 16, trickiness: 0.39, combined: 22.2, endReason: "auto-win", avgMoveTimeMs: 706, tablebaseMovesPct: 100, tablebaseLookups: 16, moves: "1. Kf4 Rh1 2. Kg4 Rg1+ 3. Kh4 Kd7 4. Kh5 Kd6 5. Re3 Rg2 6. Kh6 Kd7 7. f6 Rf2 8. Kg7 Rg2+ 9. Kf8 Rf2 10. f7 Rf1 11. Rh3 Ke6 12. Rh6+ Kd7 13. Rh2 Ke6 14. Ke8 Rxf7 15. Re2+ Kf6 16. Rf2+ Ke6" }
+      - { delayMoves: 17, trickiness: 0.417, combined: 24.1, endReason: "auto-win", avgMoveTimeMs: 769, tablebaseMovesPct: 100, tablebaseLookups: 21, moves: "1. Kf4 Rh1 2. Kg4 Rg1+ 3. Kh5 Kd7 4. Re4 Kd6 5. Re6+ Kd7 6. Re2 Rg8 7. Kh6 Rg1 8. f6 Rf1 9. Kg6 Rg1+ 10. Kf7 Rg3 11. Kf8 Rf3 12. f7 Rf1 13. Rg2 Ke6 14. Rg6+ Kd7 15. Kg8 Ke7 16. Rg7 Ke6 17. f8=Q Rxf8+" }
+      - { delayMoves: 13, trickiness: 0.282, combined: 16.7, endReason: "auto-win", avgMoveTimeMs: 829, tablebaseMovesPct: 100, tablebaseLookups: 13, moves: "1. Kf4 Rh1 2. Kg5 Rg1+ 3. Kh5 Kd7 4. f6 Rf1 5. Kg6 Rg1+ 6. Kf7 Rg3 7. Rh2 Rg1 8. Rh7 Kd6 9. Kf8 Rf1 10. f7 Ke6 11. Kg8 Rg1+ 12. Rg7 Rf1 13. f8=Q Rxf8+" }
+      - { delayMoves: 24, trickiness: 0.351, combined: 32.4, endReason: "auto-win", avgMoveTimeMs: 710, tablebaseMovesPct: 100, tablebaseLookups: 28, moves: "1. Kf4 Rh1 2. Kg5 Rg1+ 3. Kh6 Kd7 4. Kh7 Rf1 5. Kg6 Kd8 6. Kg5 Kd7 7. f6 Kd8 8. Re6 Kd7 9. Re7+ Kd8 10. Re5 Rg1+ 11. Kf5 Rf1+ 12. Kg6 Rg1+ 13. Rg5 Rf1 14. f7 Ke7 15. Re5+ Kd6 16. Re4 Rg1+ 17. Kh7 Rf1 18. Kg7 Rg1+ 19. Kf8 Kd7 20. Rh4 Rg2 21. Rh7 Rg1 22. Rg7 Rf1 23. Kg8 Ke7 24. f8=Q+ Ke6" }
+  - fen: "8/8/8/p7/8/1k6/3K4/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 3
+    delayMoves: 5
+    trickiness: 0.642
+    earlyTrickiness: 0.638
+    combined: 8.2
+    avgMoveTimeMs: 456
+    tablebaseMovesPct: 100
+    tablebaseLookups: 5
+    playouts:
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 483, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kb3 a2 6. Kc2" }
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 402, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kb3 a2 6. Kc2" }
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 403, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kc1 a2 6. Kc2" }
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 483, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kc1 a2 6. Kc2" }
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 483, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kc1 a2 6. Kc2" }
+      - { delayMoves: 5, trickiness: 0.642, combined: 8.2, endReason: "stalemate", avgMoveTimeMs: 483, tablebaseMovesPct: 100, tablebaseLookups: 5, moves: "1. Kc1 Ka2 2. Kc2 a4 3. Kc3 a3 4. Kc2 Ka1 5. Kc1 a2 6. Kc2" }
+  - fen: "8/8/p7/P3k3/1KP5/8/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 5
+    delayMoves: 7.3
+    trickiness: 0.126
+    earlyTrickiness: 0.042
+    combined: 8.3
+    avgMoveTimeMs: 403
+    tablebaseMovesPct: 100
+    tablebaseLookups: 8
+    playouts:
+      - { delayMoves: 7, trickiness: 0.236, combined: 8.7, endReason: "auto-win", avgMoveTimeMs: 467, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc5 Ke6 2. Kb6 Kd6 3. Kxa6 Kc6 4. c5 Kxc5 5. Kb7 Kb5 6. a6 Kc5 7. a7 Kd6" }
+      - { delayMoves: 7, trickiness: 0.144, combined: 8, endReason: "material-truncated", avgMoveTimeMs: 300, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. Kc5 Ke6 2. Kc6 Ke7 3. c5 Kd8 4. Kb7 Kd7 5. c6+ Kd6 6. c7 Kc5 7. c8=Q+ Kb5" }
+      - { delayMoves: 7, trickiness: 0.116, combined: 7.8, endReason: "auto-win", avgMoveTimeMs: 409, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc5 Ke6 2. Kb6 Kd6 3. c5+ Kd7 4. c6+ Kc8 5. c7 Kd7 6. Kb7 Kd6 7. c8=Q Kd5" }
+      - { delayMoves: 7, trickiness: 0.116, combined: 7.8, endReason: "auto-win", avgMoveTimeMs: 409, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc5 Ke6 2. Kb6 Kd6 3. c5+ Kd7 4. c6+ Kc8 5. c7 Kd7 6. Kb7 Kd6 7. c8=Q Kd5" }
+      - { delayMoves: 9, trickiness: 0.116, combined: 10, endReason: "auto-win", avgMoveTimeMs: 376, tablebaseMovesPct: 100, tablebaseLookups: 9, moves: "1. Kc5 Ke6 2. Kb6 Kd7 3. c5 Kc8 4. Kxa6 Kc7 5. Kb5 Kb7 6. a6+ Ka7 7. c6 Kb8 8. Kc5 Kc7 9. a7 Kd8" }
+      - { delayMoves: 7, trickiness: 0.029, combined: 7.2, endReason: "auto-win", avgMoveTimeMs: 523, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc5 Ke6 2. Kb6 Kd6 3. c5+ Kd7 4. Kb7 Kd8 5. c6 Ke7 6. c7 Kd6 7. c8=Q Kd5" }
+  - fen: "5k2/8/1p2K3/p4P1p/P1P5/1P6/8/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "win"
+    men: 9
+    delayMoves: 30.2
+    trickiness: 0.297
+    earlyTrickiness: 0.65
+    combined: 39.1
+    avgMoveTimeMs: 530
+    tablebaseMovesPct: 97
+    tablebaseLookups: 34
+    playouts:
+      - { delayMoves: 30, trickiness: 0.337, combined: 40.1, endReason: "material-truncated", avgMoveTimeMs: 523, tablebaseMovesPct: 97, tablebaseLookups: 35, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qf8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qe5+ 12. Kc6 Qe6+ 13. Kb7 Qd7+ 14. Kb6 Qd4+ 15. Kxa5 Qc5+ 16. Ka6 Qc6+ 17. Ka7 Qc7+ 18. Ka8 Qc6+ 19. Kb8 Qb6+ 20. Kc8 Qc6+ 21. Kd8 Qd6+ 22. Ke8 Qb8+ 23. Ke7 Qe5+ 24. Kf8 h4 25. Qg6 h3 26. Kg8 Qd5 27. Kh7 Qd7 28. Qf6+ Kg3 29. Qg7+ Kh2 30. f8=Q Qd3+" }
+      - { delayMoves: 29, trickiness: 0.278, combined: 37.1, endReason: "material-truncated", avgMoveTimeMs: 517, tablebaseMovesPct: 97, tablebaseLookups: 35, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qh8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qe5+ 12. Kc6 Qe6+ 13. Kc5 Qe7+ 14. Kb5 Qb7+ 15. Kxa5 Qa7+ 16. Kb5 Qb7+ 17. Kc4 Qc6+ 18. Kd3 Qd5+ 19. Kc2 Qc4+ 20. Kd2 Qd4+ 21. Ke1 Qe3+ 22. Kf1 Qf3+ 23. Kg1 Qe3+ 24. Kh2 Qf2+ 25. Qg2 Qh4+ 26. Kg1 Qe1+ 27. Qf1+ Qxf1+ 28. Kxf1 h4 29. f8=Q+ Kg3" }
+      - { delayMoves: 34, trickiness: 0.3, combined: 44.2, endReason: "material-truncated", avgMoveTimeMs: 545, tablebaseMovesPct: 97, tablebaseLookups: 38, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qf8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qf6+ 12. Kc5 Qc3+ 13. Kb6 Qb4+ 14. Ka6 Qc4+ 15. Kxa5 Qc5+ 16. Ka6 Qc6+ 17. Ka7 Qc7+ 18. Ka8 Qc6+ 19. Kb8 Qb6+ 20. Kc8 Qc6+ 21. Kd8 Qd6+ 22. Ke8 Qe6+ 23. Kf8 h4 24. Kg7 Qg4+ 25. Kh6 Qe6+ 26. Kh7 Qf5+ 27. Qg6 Qd7 28. Qf6+ Kg3 29. Qg7+ Kh2 30. f8=Q Qd3+ 31. Kh8 Qg3 32. Qd4 h3 33. Qff2+ Qxf2 34. Qxf2+ Kh1" }
+      - { delayMoves: 29, trickiness: 0.287, combined: 37.3, endReason: "material-truncated", avgMoveTimeMs: 562, tablebaseMovesPct: 97, tablebaseLookups: 32, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qh8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qe5+ 12. Kc6 Qe6+ 13. Kb5 Qf5+ 14. Kb6 Qf6+ 15. Kxa5 Qe5+ 16. Ka6 Qe6+ 17. Kb7 Qd5+ 18. Kc8 Qc6+ 19. Kd8 Qd6+ 20. Ke8 Qe6+ 21. Kf8 Qd6+ 22. Kg7 Qe5+ 23. Kh6 Qf6+ 24. Kh7 Qf5+ 25. Qg6 Qd7 26. Kh8 Qd4+ 27. Qg7 Qd8+ 28. f8=Q+ Qxf8+ 29. Qxf8+ Kg3" }
+      - { delayMoves: 28, trickiness: 0.258, combined: 35.2, endReason: "material-truncated", avgMoveTimeMs: 495, tablebaseMovesPct: 97, tablebaseLookups: 33, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qf8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qf6+ 12. Kc5 Qe5+ 13. Kb6 Qd6+ 14. Kxa5 Qc5+ 15. Ka6 Qc6+ 16. Ka7 Qc7+ 17. Ka8 Qc6+ 18. Kb8 Qb6+ 19. Kc8 Qc6+ 20. Kd8 Qd6+ 21. Ke8 Qe6+ 22. Kf8 Qd6+ 23. Kg7 Qe5+ 24. Kh7 Qf5+ 25. Kh8 Qf6+ 26. Qg7 Qd8+ 27. f8=R+ Qxf8+ 28. Qxf8+ Kg4" }
+      - { delayMoves: 31, trickiness: 0.324, combined: 41, endReason: "material-truncated", avgMoveTimeMs: 538, tablebaseMovesPct: 97, tablebaseLookups: 31, moves: "1. b4 axb4 2. a5 bxa5 3. c5 b3 4. c6 b2 5. c7 b1=Q 6. c8=Q+ Kg7 7. f6+ Kh6 8. Qh8+ Kg5 9. Qg8+ Kf4 10. f7 Qf5+ 11. Kd6 Qf6+ 12. Kc5 Qc3+ 13. Kb6 Qb4+ 14. Ka6 Qc4+ 15. Kxa5 Qc5+ 16. Ka6 Qc6+ 17. Ka7 Qc7+ 18. Ka8 Qc6+ 19. Kb8 Qb6+ 20. Kc8 Qc6+ 21. Kd8 Qd6+ 22. Ke8 Qb8+ 23. Ke7 Qe5+ 24. Kf8 h4 25. Qg6 h3 26. Kg8 Qd5 27. Kh7 Qd7 28. Qf6+ Kg4 29. Qg7+ Kh4 30. f8=Q Qxg7+ 31. Qxg7 h2" }
+  - fen: "2Bb4/8/3k4/3pp3/8/4K3/8/8 w - - 0 1"
+    category: "/♗ vs ♝/Opposite Colour"
+    goal: "draw"
+    men: 6
+    delayMoves: 7.7
+    trickiness: 0.594
+    earlyTrickiness: 0.599
+    combined: 12.2
+    avgMoveTimeMs: 820
+    tablebaseMovesPct: 100
+    tablebaseLookups: 7.7
+    playouts:
+      - { delayMoves: 4, trickiness: 0.6, combined: 6.4, endReason: "insufficient-material", avgMoveTimeMs: 825, tablebaseMovesPct: 100, tablebaseLookups: 4, moves: "1. Bf5 Bg5+ 2. Kd3 Kc5 3. Bg6 e4+ 4. Bxe4 dxe4+ 5. Kxe4" }
+      - { delayMoves: 8, trickiness: 0.618, combined: 12.9, endReason: "insufficient-material", avgMoveTimeMs: 817, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Bf5 Bg5+ 2. Kf3 Kc5 3. Bb1 Kd4 4. Ba2 e4+ 5. Kf2 Ke5 6. Bb1 d4 7. Ke2 d3+ 8. Bxd3 exd3+ 9. Kxd3" }
+      - { delayMoves: 8, trickiness: 0.589, combined: 12.7, endReason: "insufficient-material", avgMoveTimeMs: 825, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Bf5 Bg5+ 2. Kf3 Kc5 3. Bb1 Kd4 4. Ba2 e4+ 5. Ke2 Ke5 6. Bb3 d4 7. Bc2 d3+ 8. Bxd3 exd3+ 9. Kxd3" }
+      - { delayMoves: 10, trickiness: 0.574, combined: 15.7, endReason: "insufficient-material", avgMoveTimeMs: 818, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. Bf5 Bb6+ 2. Kf3 Kc5 3. Bb1 Kd4 4. Ke2 e4 5. Ba2 Ke5 6. Bb1 d4 7. Kd2 Ba5+ 8. Ke2 Kf4 9. Bc2 d3+ 10. Bxd3 exd3+ 11. Kxd3" }
+      - { delayMoves: 8, trickiness: 0.595, combined: 12.8, endReason: "insufficient-material", avgMoveTimeMs: 819, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Bf5 Bg5+ 2. Kf3 Kc5 3. Bb1 Kd4 4. Ke2 e4 5. Ba2 Ke5 6. Bb1 d4 7. Bc2 d3+ 8. Bxd3 exd3+ 9. Kxd3" }
+      - { delayMoves: 8, trickiness: 0.589, combined: 12.7, endReason: "insufficient-material", avgMoveTimeMs: 819, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. Bf5 Bg5+ 2. Kf3 Kc5 3. Bb1 Kd4 4. Ba2 e4+ 5. Ke2 Ke5 6. Bb3 d4 7. Bc2 d3+ 8. Bxd3 exd3+ 9. Kxd3" }
+  - fen: "8/pp6/8/1PP1k3/7p/8/P5K1/8 w - - 0 1"
+    category: "/Pawn Endgames"
+    goal: "draw"
+    men: 8
+    delayMoves: 10.3
+    trickiness: 0.503
+    earlyTrickiness: 0.551
+    combined: 15.5
+    avgMoveTimeMs: 500
+    tablebaseMovesPct: 100
+    tablebaseLookups: 10.3
+    playouts:
+      - { delayMoves: 11, trickiness: 0.49, combined: 16.4, endReason: "insufficient-material", avgMoveTimeMs: 555, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg4 Ka5 6. Kf5 Ka4 7. Ke5 Ka3 8. Kd4 Kxa2 9. Kc5 Kb3 10. Kb5 Kc3 11. Kb6 Kc4 12. Kxb7" }
+      - { delayMoves: 10, trickiness: 0.515, combined: 15.1, endReason: "insufficient-material", avgMoveTimeMs: 489, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg5 Ka5 6. Kf6 Ka4 7. Ke6 Ka3 8. Kd6 Kxa2 9. Kc5 Kb3 10. Kb6 Kc4 11. Kxb7" }
+      - { delayMoves: 11, trickiness: 0.492, combined: 16.4, endReason: "insufficient-material", avgMoveTimeMs: 519, tablebaseMovesPct: 100, tablebaseLookups: 11, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg4 Ka5 6. Kf5 Ka4 7. Ke5 Ka3 8. Kd6 Kxa2 9. Kc5 Kb3 10. Kb5 Kc3 11. Kb6 Kc4 12. Kxb7" }
+      - { delayMoves: 10, trickiness: 0.494, combined: 14.9, endReason: "insufficient-material", avgMoveTimeMs: 450, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg5 Ka5 6. Kf4 Ka4 7. Ke4 Ka3 8. Kd5 Kxa2 9. Kc5 Kb3 10. Kb6 Kc4 11. Kxb7" }
+      - { delayMoves: 10, trickiness: 0.515, combined: 15.1, endReason: "insufficient-material", avgMoveTimeMs: 450, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg5 Ka5 6. Kf5 Ka4 7. Ke5 Ka3 8. Kd6 Kxa2 9. Kc5 Kb3 10. Kb6 Kc4 11. Kxb7" }
+      - { delayMoves: 10, trickiness: 0.515, combined: 15.1, endReason: "insufficient-material", avgMoveTimeMs: 530, tablebaseMovesPct: 100, tablebaseLookups: 10, moves: "1. b6 axb6 2. cxb6 Kd5 3. Kh3 Kc6 4. Kxh4 Kxb6 5. Kg5 Ka5 6. Kf5 Ka4 7. Ke5 Ka3 8. Kd6 Kxa2 9. Kc5 Kb3 10. Kb6 Kc4 11. Kxb7" }
+  - fen: "8/8/8/P7/1P6/1K2b3/8/3k4 w - - 0 1"
+    category: "/♗ vs Pawns"
+    goal: "win"
+    men: 5
+    delayMoves: 7.3
+    trickiness: 0.403
+    earlyTrickiness: 0.505
+    combined: 10.3
+    avgMoveTimeMs: 779
+    tablebaseMovesPct: 100
+    tablebaseLookups: 7.3
+    playouts:
+      - { delayMoves: 8, trickiness: 0.432, combined: 11.5, endReason: "auto-win", avgMoveTimeMs: 765, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. b5 Bd2 2. a6 Be3 3. Kc4 Kc2 4. Kd5 Kb3 5. Kc6 Kb4 6. b6 Ka5 7. a7 Bxb6 8. a8=Q+ Kb4" }
+      - { delayMoves: 8, trickiness: 0.428, combined: 11.4, endReason: "auto-win", avgMoveTimeMs: 767, tablebaseMovesPct: 100, tablebaseLookups: 8, moves: "1. b5 Kd2 2. b6 Kd3 3. Kb4 Kd4 4. a6 Bd2+ 5. Kb5 Kd5 6. b7 Bf4 7. a7 Ke6 8. b8=Q Bxb8" }
+      - { delayMoves: 7, trickiness: 0.423, combined: 10, endReason: "auto-win", avgMoveTimeMs: 815, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc4 Kc2 2. b5 Kb2 3. b6 Ka3 4. Kb5 Kb3 5. a6 Bxb6 6. Kxb6 Kc4 7. a7 Kd4" }
+      - { delayMoves: 7, trickiness: 0.423, combined: 10, endReason: "auto-win", avgMoveTimeMs: 814, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc4 Kc2 2. b5 Kb2 3. b6 Ka3 4. Kb5 Kb3 5. a6 Bxb6 6. Kxb6 Kc4 7. a7 Kd5" }
+      - { delayMoves: 7, trickiness: 0.423, combined: 10, endReason: "auto-win", avgMoveTimeMs: 758, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. Kc4 Kc2 2. b5 Kb2 3. b6 Ka3 4. Kb5 Kb3 5. a6 Bxb6 6. Kxb6 Kc4 7. a7 Kd4" }
+      - { delayMoves: 7, trickiness: 0.286, combined: 9, endReason: "auto-win", avgMoveTimeMs: 757, tablebaseMovesPct: 100, tablebaseLookups: 7, moves: "1. b5 Kd2 2. Kc4 Kc2 3. b6 Kb2 4. Kb5 Kb3 5. a6 Bxb6 6. Kxb6 Kc4 7. a7 Kd5" }

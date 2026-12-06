@@ -11,6 +11,8 @@ import { useLocale } from '@/composables/useLocale'
 import { useWakeLock } from '@/composables/useWakeLock'
 import { useHideItemsUntilPageFits } from '@/composables/useHideItemsUntilPageFits'
 import { useCategoryTreeExpansion } from '@/composables/useCategoryTreeExpansion'
+import { SELECTOR_ABLATION_NAMES } from '@/composables/useMoveSelector'
+import type { SelectorAblationMoves } from '@/composables/useSelectorAblations'
 import { playerPiecesSortedByValue, type PieceName } from '@/utils/chess'
 import { applyTransformCode } from '@/utils/fenTransform'
 import { puzzleDifficultyBand } from '@/utils/puzzleDifficultyColor'
@@ -165,7 +167,9 @@ const analysisSettings = ref<AnalysisSettings>({
   numLines: 3,
   showBestArrow: true,
   showTablebaseArrow: true,
+  selectorAblations: [...SELECTOR_ABLATION_NAMES],
 })
+const analysisAblationMoves = ref<SelectorAblationMoves>({})
 
 // Suppresses URL writes from the watcher during programmatic navigation.
 let suppressUrlUpdate = false
@@ -603,6 +607,10 @@ function onAnalysisUpdate(
   analysisFen.value = fen
 }
 
+function onAblationUpdate(moves: SelectorAblationMoves): void {
+  analysisAblationMoves.value = moves
+}
+
 function onAnalysisSettingsChange(settings: AnalysisSettings): void {
   analysisSettings.value = settings
 }
@@ -718,6 +726,7 @@ defineExpose({
             @game-over="onGameOver"
             @goal-evaluated="onGoalEvaluated"
             @analysis-update="onAnalysisUpdate"
+            @ablation-update="onAblationUpdate"
           />
           <Transition name="wrong-solution-flash">
             <div v-if="isWrongSolutionFlashVisible" class="wrong-solution-flash">
@@ -766,6 +775,7 @@ defineExpose({
             :tablebase-expanded="analysisTablebaseExpanded"
             :fen="analysisFen"
             :settings="analysisSettings"
+            :ablation-moves="analysisAblationMoves"
             @leave-analysis="onLeaveAnalysis"
             @settings-change="onAnalysisSettingsChange"
             @execute-move="onExecuteMove"

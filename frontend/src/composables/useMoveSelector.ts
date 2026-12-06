@@ -6,6 +6,7 @@ import type {
   EngineLineWithDTD,
   GameResult,
   PlayerColor,
+  SelectorAblation,
   TablebaseResult,
 } from '@/types'
 import {
@@ -26,6 +27,7 @@ import {
 import { scoreToOutcome } from '@/utils/puzzleEvaluation'
 import { engineMaintainFraction } from '@/utils/maintainFraction'
 import { EPSILON, weightedSample } from '@/utils/weightedSample'
+import { proposeHumanCandidates, type HumanMovePolicy } from '@/utils/humanMovePolicy'
 import { positionKey } from '@/utils/repetitionLoops'
 import {
   hasPawnsOnBoard,
@@ -108,6 +110,21 @@ export interface MoveSelectionResult {
   // position is just being shuffled. Null when the move came from somewhere other than
   // the engine's lines (a tablebase fallback, an injected zeroing move).
   selectedLine: EngineLine | null
+  // The chance each move had of being the one played, by UCI — the tempered sampling
+  // distribution bestmove was drawn from. A move chosen outright has 1; no move, no entries.
+  // Lets the human benchmark score the selection without re-rolling its dice.
+  moveProbabilities: ReadonlyMap<string, number>
+}
+
+// The sampling temperature the board selects with: accurate where pawns leave structural
+// traps, looser in pawnless positions — and looser still once a puzzle is being retried
+export function selectionTemperature(fen: string, isRatedAttempt: boolean): number {
+  if (hasPawnsOnBoard(fen)) return TEMPERATURE
+  return isRatedAttempt ? TEMPERATURE_PAWNLESS_FIRST_TRY : TEMPERATURE_PAWNLESS_RETRY
+}
+
+export function certainMove(bestmove: string | null): ReadonlyMap<string, number> {
+  return new Map(bestmove === null ? [] : [[bestmove, 1]])
 }
 
 function uciToSan(fen: string, uci: string): string {
@@ -179,7 +196,7 @@ interface CandidateSamplingPlan {
 /**
  * Variations of the selection the measurements play out as alternative defenders, so a
  * design question ("is the Trickster worth its search time?") is answered by a measured
- * comparison rather than by argument. The app always runs `PRODUCTION_TUNING`.
+ * comparison rather than by argument. The app plays `PRODUCTION_TUNING`.
  */
 export interface SelectorTuning {
   // With the Trickster off, a lost position is sampled by the delayer alone and a drawn
@@ -202,9 +219,38 @@ export interface SelectorTuning {
   // Probe only this many candidates, the ones the delayer rates highest, giving each a
   // proportionally longer search so the Trickster costs the same. null probes them all.
   tricksterProbedCandidates: number | null
+  // Where the candidate moves come from. `engine-multipv` takes the engine's top lines;
+  // `human-policy` takes the moves a human move model (Maia-3) would seriously consider, and
+  // keeps the engine and the tablebase only as the judge of whether each holds the outcome —
+  // falling back to the engine's lines when none of them does, or when no model is loaded.
+  candidateSource: 'engine-multipv' | 'human-policy'
+  // Whether a lost position weights its candidates by how long they hold out. Off, every
+  // candidate starts out equal and the Trickster and the human prior decide alone.
+  delayer: boolean
+  // The power the human model's probability of each candidate is raised to before it is
+  // multiplied into the weights; 0 ignores it. Only meaningful with `human-policy`.
+  humanPriorExponent: number
+  // With `human-policy`, how a lost position is defended once its tablebase answer arrived in
+  // time with a DTM for every holding move. There the delayer knows the exact distances, and
+  // the longest defense is often one the human model doesn't propose.
+  //   `human-candidates`  — nothing changes: the human model proposes as anywhere else.
+  //   `engine-candidates` — the engine's lines are defended from instead, without the human
+  //     prior, so the delayer finds the longest defense.
+  //   `human-candidates-with-longest-defense` — the human model proposes, and when every
+  //     move it proposes resolves sooner than the longest defense, that defense joins them
+  //     with the prior of the human model's favourite: the delayer then weighs it against
+  //     the natural moves on distance alone, rather than the human model vetoing it.
+  // Without that answer (offline, too slow, or DTZ only) the human model proposes in all three.
+  exactDistanceLosses:
+    | 'human-candidates'
+    | 'engine-candidates'
+    | 'human-candidates-with-longest-defense'
 }
 
-export const PRODUCTION_TUNING: SelectorTuning = {
+// What shipped until Maia-3 arrived: the engine's MultiPV proposes, the delayer and the
+// Trickster choose. Still the comparison base the engine-playout baselines were measured
+// against (its `move-selector` defender), and what the app falls back to without the model.
+export const ENGINE_LED_TUNING: SelectorTuning = {
   trickster: true,
   delayerFallback: 'score-gap',
   zeroingDistance: true,
@@ -215,7 +261,48 @@ export const PRODUCTION_TUNING: SelectorTuning = {
   // most of the gain, which makes it run-to-run drift rather than the change. See the
   // engine-playout README.
   tricksterProbedCandidates: null,
+  candidateSource: 'engine-multipv',
+  delayer: true,
+  humanPriorExponent: 0,
+  exactDistanceLosses: 'human-candidates',
 }
+
+const HUMAN_CANDIDATES_TUNING: SelectorTuning = {
+  ...ENGINE_LED_TUNING,
+  candidateSource: 'human-policy',
+  humanPriorExponent: 1,
+}
+
+/**
+ * The selections measured against each other in the Maia-3 ablation (see the engine-playout
+ * README). The measurement plays them out as defenders; analysis mode can show the move each
+ * would pick, so they can also be judged by eye.
+ */
+export const SELECTOR_ABLATIONS = {
+  stockfish: ENGINE_LED_TUNING,
+  'maia-hybrid': { ...HUMAN_CANDIDATES_TUNING, exactDistanceLosses: 'engine-candidates' },
+  'maia-hybrid-alt': {
+    ...HUMAN_CANDIDATES_TUNING,
+    exactDistanceLosses: 'human-candidates-with-longest-defense',
+  },
+  'maia-full': HUMAN_CANDIDATES_TUNING,
+  'maia-no-trickster': { ...HUMAN_CANDIDATES_TUNING, trickster: false },
+  'maia-no-delayer': { ...HUMAN_CANDIDATES_TUNING, delayer: false },
+  'maia-pure': { ...HUMAN_CANDIDATES_TUNING, trickster: false, delayer: false },
+} satisfies Record<SelectorAblation, SelectorTuning>
+
+export type { SelectorAblation }
+
+export const SELECTOR_ABLATION_NAMES = Object.keys(SELECTOR_ABLATIONS) as SelectorAblation[]
+
+// Maia's candidates throughout, weighed by the delayer, the Trickster and Maia's own
+// probabilities, plus the tablebase's longest defense in lost positions with exact distances
+// whenever Maia's candidates all resolve sooner. Harder problems in drawn positions than the
+// engine-led selection, and a longer defense than `maia-full` where Maia alone rarely finds
+// the DTM-longest move, at almost none of the human-likeness `maia-hybrid` gave up there (the
+// engine-playout README's "The Maia-3 ablation"). Without a loaded model it plays as
+// ENGINE_LED_TUNING.
+export const PRODUCTION_TUNING: SelectorTuning = SELECTOR_ABLATIONS['maia-hybrid-alt']
 
 // The engine is injectable so the engine-playout measurement
 // (src/measurements/engine-playout/) can drive this exact selection logic from
@@ -224,6 +311,9 @@ export const PRODUCTION_TUNING: SelectorTuning = {
 export function useMoveSelector(
   engine: StockfishEngine = useStockfishEngine(),
   tuning: SelectorTuning = PRODUCTION_TUNING,
+  // Required for `candidateSource: 'human-policy'`; without one that tuning plays as
+  // `engine-multipv`
+  humanPolicy: HumanMovePolicy | null = null,
 ) {
   const tablebase = useLichessTablebase()
 
@@ -619,6 +709,21 @@ export function useMoveSelector(
     return normalizeWeights(products)
   }
 
+  // Multiplies in how likely a strong human is to play each candidate, so the Trickster and
+  // the delayer choose among natural moves rather than overruling the human model outright
+  function withHumanPrior(weights: number[], humanPriors: number[] | null): number[] {
+    if (humanPriors === null || tuning.humanPriorExponent === 0) return weights
+    const products = weights.map(
+      (weight, i) => weight * humanPriors[i]! ** tuning.humanPriorExponent,
+    )
+    if (products.every((product) => product === 0)) return weights
+    return normalizeWeights(products)
+  }
+
+  function describeHumanPrior(humanPriors: number[] | null, index: number): string {
+    return humanPriors === null ? '' : `p_human=${asPercent(humanPriors[index]!)} `
+  }
+
   // Maximize the distance to done so the user has to actually
   // convert. Exponential at the start (trivial distances get almost no weight), softening
   // to quadratic once the path is long enough that the user can't calculate to the end
@@ -765,13 +870,17 @@ export function useMoveSelector(
     halfmoveClock: number,
     isStalledDraw: boolean,
     shouldAbort: (() => boolean) | undefined,
+    humanPriors: number[] | null,
   ): Promise<CandidateSamplingPlan> {
     // Holding a draw offers no distance to maximize, so without the trickster every
     // outcome-retaining move is equally good and the sampling is uniform
     const trickster = tuning.trickster
       ? await getSamplingWeightsTrickster(candidatesWithDtd, currentFen, 'draw', shouldAbort)
       : null
-    let weights = trickster?.weights ?? normalizeWeights(candidatesWithDtd.map(() => 1))
+    let weights = withHumanPrior(
+      trickster?.weights ?? normalizeWeights(candidatesWithDtd.map(() => 1)),
+      humanPriors,
+    )
     const zeroingFlags = candidatesWithDtd.map((c) => isZeroingMove(currentFen, c.moves[0]!))
     let zeroingBoost = 1
     if (isStalledDraw) {
@@ -786,6 +895,7 @@ export function useMoveSelector(
       header: `Move candidates (draw, halfmove clock ${halfmoveClock}) ${currentFen}:`,
       weights,
       describeCandidate: (i) =>
+        describeHumanPrior(humanPriors, i) +
         `(fault_potential=${trickster ? faultPotential(trickster.lineProducts[i]) : 'n/a'.padStart(6)}, ` +
         `${dtdWithReason(candidatesWithDtd[i]!)})` +
         (zeroingFlags[i] ? ` zeroing_boost=x${zeroingBoost.toFixed(0)}` : ''),
@@ -796,8 +906,11 @@ export function useMoveSelector(
     candidatesWithDtd: EngineLineWithDTD[],
     currentFen: string,
     shouldAbort: (() => boolean) | undefined,
+    humanPriors: number[] | null,
   ): Promise<CandidateSamplingPlan> {
-    const delayerWeights = getSamplingWeightsDelayer(candidatesWithDtd)
+    const delayerWeights = tuning.delayer
+      ? getSamplingWeightsDelayer(candidatesWithDtd)
+      : normalizeWeights(candidatesWithDtd.map(() => 1))
     // In a pawnless lost position the trickster adds nothing but noise — pure piece
     // play offers no structural traps worth steering into, so the delayer decides alone
     const trickster =
@@ -807,16 +920,18 @@ export function useMoveSelector(
             currentFen,
             'loss',
             shouldAbort,
-            delayerWeights,
+            tuning.delayer ? delayerWeights : null,
           )
         : null
     return {
       header: `Move candidates (loss) ${currentFen}:`,
-      weights: trickster
-        ? combineDelayerAndTrickster(delayerWeights, trickster.weights)
-        : delayerWeights,
+      weights: withHumanPrior(
+        trickster ? combineDelayerAndTrickster(delayerWeights, trickster.weights) : delayerWeights,
+        humanPriors,
+      ),
       describeCandidate: (i) =>
-        `w_delayer=${asPercent(delayerWeights[i]!)} ` +
+        describeHumanPrior(humanPriors, i) +
+        `w_delayer=${tuning.delayer ? asPercent(delayerWeights[i]!) : 'n/a'.padStart(6)} ` +
         `w_trickster=${trickster ? asPercent(trickster.weights[i]!) : 'n/a'.padStart(6)} ` +
         `(fault_potential=${trickster ? faultPotential(trickster.lineProducts[i]) : 'n/a'.padStart(6)}, ` +
         `${dtdWithReason(candidatesWithDtd[i]!)})`,
@@ -828,7 +943,7 @@ export function useMoveSelector(
     plan: CandidateSamplingPlan,
     currentFen: string,
     temperature: number,
-  ): number {
+  ): { chosenIndex: number; temperedWeights: number[] } {
     const [temperedWeights, chosenIndex] = weightedSample(plan.weights, temperature)
     console.log(plan.header + '\n')
     const byWeightDescending = [...candidatesWithDtd.keys()].sort(
@@ -843,7 +958,83 @@ export function useMoveSelector(
           plan.describeCandidate(i),
       )
     }
-    return chosenIndex
+    return { chosenIndex, temperedWeights }
+  }
+
+  /**
+   * The human model's candidates that hold the outcome, each as an engine line, in the
+   * model's order. The engine's own MultiPV search stays the authority on what the position
+   * is worth — a search confined to the human moves would report the best of *those*, and a
+   * drawn position whose natural moves all lose would read as lost, with nothing left to
+   * gate against. So that search is reused for whichever human moves it already covers, and
+   * only the rest get a search of their own, restricted to them (`searchmoves`) — one more
+   * default-length search on the reply's wait whenever the model proposes a move outside the
+   * engine's top lines. With the tablebase answer at hand, moves that drop the outcome are
+   * discarded before searching.
+   */
+  async function gatherHumanCandidates(
+    humanProbabilities: Map<string, number>,
+    startFen: string,
+    moves: string[],
+    engineLines: EngineLine[],
+    retainsOutcome: (line: EngineLine) => boolean,
+    tablebaseRetainingUcis: Set<string> | null,
+    longestDefenses: string[],
+  ): Promise<{
+    candidates: EngineLine[]
+    searchedLines: EngineLine[]
+    humanPriorOf: (uci: string) => number
+  }> {
+    const humanProposed = proposeHumanCandidates(humanProbabilities).filter(
+      (uci) => tablebaseRetainingUcis === null || tablebaseRetainingUcis.has(uci),
+    )
+    const addedLongestDefenses = longestDefenses.some((uci) => humanProposed.includes(uci))
+      ? []
+      : longestDefenses
+    if (addedLongestDefenses.length > 0) {
+      console.log(
+        'Human candidates all resolve sooner, adding the longest defense',
+        addedLongestDefenses,
+      )
+    }
+    const proposed = [...humanProposed, ...addedLongestDefenses]
+    const favouriteProbability = humanProbabilities.get(humanProposed[0] ?? '') ?? 1
+    const humanPriorOf = (uci: string): number =>
+      addedLongestDefenses.includes(uci) ? favouriteProbability : (humanProbabilities.get(uci) ?? 0)
+    const lineByMove = new Map(engineLines.map((line) => [line.moves[0]!, line]))
+    const unsearched = proposed.filter((uci) => !lineByMove.has(uci))
+    const searchedLines =
+      unsearched.length === 0
+        ? []
+        : (
+            (await Promise.race([
+              engine
+                .getBestMoves(startFen, moves, undefined, unsearched.length, unsearched)
+                .catch((): EngineLine[] => []),
+              createSafetyTimeout(),
+            ])) ?? []
+          ).map((line, i) => ({ ...line, multipvIndex: engineLines.length + i + 1 }))
+    for (const line of searchedLines) {
+      if (line.moves[0] !== undefined) lineByMove.set(line.moves[0], line)
+    }
+    const candidates = proposed.flatMap((uci) => {
+      const line = lineByMove.get(uci)
+      return line && retainsOutcome(line) ? [line] : []
+    })
+    return { candidates, searchedLines, humanPriorOf }
+  }
+
+  // The holding moves the tablebase says resolve last, by the same distance the delayer reads
+  function longestTablebaseDefenses(
+    tbOutcome: OutcomeRetainingResult,
+    metric: DecisiveDistanceMetric,
+  ): string[] {
+    const withDistance = tbOutcome.outcomeRetainingMoves.flatMap((move) => {
+      const distance = decisiveDistance(move, metric.zeroingIsDecisive, metric.scale)
+      return distance === null ? [] : [{ uci: move.uci, distance }]
+    })
+    const longest = Math.max(...withDistance.map(({ distance }) => distance))
+    return withDistance.filter(({ distance }) => distance === longest).map(({ uci }) => uci)
   }
 
   async function getBestMove(
@@ -867,6 +1058,16 @@ export function useMoveSelector(
         })
     }
 
+    // Started alongside the engine search, which the forward pass is far cheaper than. Null
+    // whenever the engine's lines decide alone.
+    const humanProbabilitiesPromise: Promise<Map<string, number> | null> =
+      tuning.candidateSource === 'human-policy' && humanPolicy?.isReady() && !options.isPremove
+        ? humanPolicy.getMoveProbabilities(currentFen).catch((error: unknown) => {
+            console.warn('Human move model failed, selecting from the engine lines', error)
+            return null
+          })
+        : Promise.resolve(null)
+
     const enginePromise = engine
       .getBestMoves(
         startFen,
@@ -876,21 +1077,35 @@ export function useMoveSelector(
       )
       .catch((): EngineLine[] => [])
 
-    const lines = await Promise.race([enginePromise, createSafetyTimeout()])
+    const searchResult = await Promise.race([enginePromise, createSafetyTimeout()])
     const tbOutcome = tbState.outcome
     const tbData = tbOutcome?.result ?? null
-    if (lines === null || lines.length === 0 || lines[0]!.moves.length === 0) {
-      return { bestmove: null, scoreCP: null, scoreMate: null, tbData, selectedLine: null }
+    if (searchResult === null || searchResult.length === 0 || searchResult[0]!.moves.length === 0) {
+      return {
+        bestmove: null,
+        scoreCP: null,
+        scoreMate: null,
+        tbData,
+        selectedLine: null,
+        moveProbabilities: certainMove(null),
+      }
     }
+    // Grows by the human candidates' own searches, so the line behind any move played can
+    // still be reported
+    const lines = [...searchResult]
 
     const scoreCP = lines[0]!.scoreCP
     const scoreMate = lines[0]!.scoreMate
-    const selectionOf = (bestmove: string | null): MoveSelectionResult => ({
+    const selectionOf = (
+      bestmove: string | null,
+      moveProbabilities: ReadonlyMap<string, number> = certainMove(bestmove),
+    ): MoveSelectionResult => ({
       bestmove,
       scoreCP,
       scoreMate,
       tbData,
       selectedLine: lines.find((line) => line.moves[0] === bestmove) ?? null,
+      moveProbabilities,
     })
 
     if (options.isPremove) {
@@ -913,10 +1128,14 @@ export function useMoveSelector(
     // authoritatively via tablebase when available, otherwise by the engine's own scores
     let outcomeWithBestUserPlay: GameResult
     let candidates: EngineLine[]
+    let retainsOutcome: (line: EngineLine) => boolean
+    let tablebaseRetainingUcis: Set<string> | null = null
     if (tbOutcome) {
       outcomeWithBestUserPlay = tbOutcome.bestOutcome
       const retainingUcis = new Set(tbOutcome.outcomeRetainingMoves.map((m) => m.uci))
-      candidates = lines.filter((l) => retainingUcis.has(l.moves[0]!))
+      tablebaseRetainingUcis = retainingUcis
+      retainsOutcome = (line) => retainingUcis.has(line.moves[0]!)
+      candidates = lines.filter(retainsOutcome)
       if (candidates.length === 0) {
         const fallback = tbOutcome.outcomeRetainingMoves[0]?.uci ?? null
         console.warn(
@@ -931,7 +1150,62 @@ export function useMoveSelector(
         return selectionOf(lines[0]!.moves[0]!)
       }
       outcomeWithBestUserPlay = engineOutcome
-      candidates = lines.filter((l) => scoreToOutcome(l.scoreCP, l.scoreMate) === engineOutcome)
+      retainsOutcome = (line) => scoreToOutcome(line.scoreCP, line.scoreMate) === engineOutcome
+      candidates = lines.filter(retainsOutcome)
+    }
+
+    // A won position is converted with the engine's strongest line (below), so the human
+    // model only proposes when the computer is defending
+    const hasExactLossDistances =
+      outcomeWithBestUserPlay === 'loss' &&
+      tbOutcome !== null &&
+      tbOutcome.outcomeRetainingMoves.every((move) => move.dtm !== null)
+    const engineLinesDefendExactly =
+      tuning.exactDistanceLosses === 'engine-candidates' && hasExactLossDistances
+    if (engineLinesDefendExactly && tuning.candidateSource === 'human-policy') {
+      console.log('Exact tablebase distances available, selecting from the engine lines')
+    }
+    // Only meaningful when the user is winning: the tablebase distances measure how long the
+    // user's conversion takes, and a drawn position has no conversion to time. The scale
+    // spans the whole known-move set so every consumer keys the same move identically.
+    const metric: DecisiveDistanceMetric = {
+      zeroingIsDecisive:
+        tuning.zeroingDistance &&
+        outcomeWithBestUserPlay === 'loss' &&
+        isZeroingAsDecisiveAsMate(currentFen, options.playerColor),
+      scale: tbOutcome ? decisiveDistanceScale(tbOutcome.result.moves) : 1,
+    }
+    const humanProbabilities =
+      outcomeWithBestUserPlay === 'win' || engineLinesDefendExactly
+        ? null
+        : await humanProbabilitiesPromise
+    let humanPriorOf: ((uci: string) => number) | null = humanProbabilities
+      ? (uci) => humanProbabilities.get(uci) ?? 0
+      : null
+    // Gathering the human candidates may start a search of its own, and an abandoned selection
+    // must not: it would abort the search the board started next
+    if (humanProbabilities && options.shouldAbort?.() !== true) {
+      const longestDefenses =
+        tuning.exactDistanceLosses === 'human-candidates-with-longest-defense' &&
+        hasExactLossDistances
+          ? longestTablebaseDefenses(tbOutcome!, metric)
+          : []
+      const human = await gatherHumanCandidates(
+        humanProbabilities,
+        startFen,
+        moves,
+        lines,
+        retainsOutcome,
+        tablebaseRetainingUcis,
+        longestDefenses,
+      )
+      lines.push(...human.searchedLines)
+      if (human.candidates.length > 0) {
+        candidates = human.candidates
+        humanPriorOf = human.humanPriorOf
+      } else {
+        console.warn('No human candidate holds the outcome, selecting from the engine lines')
+      }
     }
 
     // When lost, prefer moves that recreate a position already seen in this game: the
@@ -984,16 +1258,6 @@ export function useMoveSelector(
       lines[0]!.moves,
       options.playerColor,
     )
-    // Only meaningful when the user is winning: the tablebase distances below measure how
-    // long the user's conversion takes, and a drawn position has no conversion to time. The
-    // scale spans the whole known-move set so every consumer keys the same move identically.
-    const metric: DecisiveDistanceMetric = {
-      zeroingIsDecisive:
-        tuning.zeroingDistance &&
-        outcomeWithBestUserPlay === 'loss' &&
-        isZeroingAsDecisiveAsMate(currentFen, options.playerColor),
-      scale: tbOutcome ? decisiveDistanceScale(tbOutcome.result.moves) : 1,
-    }
     // Verifying captures is the one part of the distance calculation that costs engine
     // time, so it runs against a deadline measured from the whole selection — including
     // the search that got us here, since that is the wait the user is already sitting
@@ -1020,6 +1284,9 @@ export function useMoveSelector(
       })
     }
     clampDistancesToTablebaseOrdering(candidatesWithDtd, tbOutcome, metric)
+    const humanPriors = humanPriorOf
+      ? candidatesWithDtd.map((line) => humanPriorOf(line.moves[0]!))
+      : null
 
     const plan =
       outcomeWithBestUserPlay === 'draw'
@@ -1029,17 +1296,22 @@ export function useMoveSelector(
             halfmoveClock,
             isStalledDraw,
             options.shouldAbort,
+            humanPriors,
           )
-        : await getLossSamplingPlan(candidatesWithDtd, currentFen, options.shouldAbort)
-    const chosenIndex = sampleAndLogCandidates(
+        : await getLossSamplingPlan(candidatesWithDtd, currentFen, options.shouldAbort, humanPriors)
+    const { chosenIndex, temperedWeights } = sampleAndLogCandidates(
       candidatesWithDtd,
       plan,
       currentFen,
       options.temperature,
     )
 
-    const chosen = candidates[chosenIndex]!
-    return selectionOf(chosen.moves[0]!)
+    const moveProbabilities = new Map<string, number>()
+    candidates.forEach((line, i) => {
+      const uci = line.moves[0]!
+      moveProbabilities.set(uci, (moveProbabilities.get(uci) ?? 0) + temperedWeights[i]!)
+    })
+    return selectionOf(candidates[chosenIndex]!.moves[0]!, moveProbabilities)
   }
 
   return { getBestMove }

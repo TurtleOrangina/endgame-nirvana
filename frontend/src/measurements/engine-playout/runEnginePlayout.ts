@@ -66,6 +66,14 @@ export async function runEnginePlayout(options: PlayoutMeasurementOptions): Prom
     'move-selector': 'useMoveSelector',
     'engine-best-move': 'bare 800 ms multipv-1 search, no tablebase',
     offline: 'useMoveSelector with every tablebase request failing (offline)',
+    'maia-full': 'useMoveSelector, Maia-3 candidates + delayer + Trickster',
+    'maia-no-trickster': 'useMoveSelector, Maia-3 candidates + delayer, no Trickster',
+    'maia-no-delayer': 'useMoveSelector, Maia-3 candidates + Trickster, no delayer',
+    'maia-pure': 'useMoveSelector, Maia-3 candidates only (no delayer, no Trickster)',
+    'maia-hybrid':
+      'useMoveSelector, maia-full, but engine lines in lost positions with tablebase DTM',
+    'maia-hybrid-alt':
+      'useMoveSelector, maia-full, plus the longest defense in lost positions with tablebase DTM',
   }[config.defenderKind]
   console.log(
     `Playing out ${runner.puzzles.length} puzzles × ${config.playoutsPerPuzzle} ` +

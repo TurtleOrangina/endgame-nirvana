@@ -87,3 +87,9 @@ export function createUciSearchCollector(): UciSearchCollector {
 
   return { consumeInfo, finish, reset }
 }
+
+// The tail of a `go` command restricting the search to the given root moves; empty means
+// the whole position is searched
+export function searchMovesClause(searchMoves: string[]): string {
+  return searchMoves.length > 0 ? ` searchmoves ${searchMoves.join(' ')}` : ''
+}

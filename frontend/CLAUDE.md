@@ -163,6 +163,33 @@ solved, attempted_at}` per attempt (`PendingAttempt`) and computes its own optim
   Localization below.
 - `src/composables/useStockfishEngine.ts` — wraps the Stockfish WASM worker;
   exposes `getBestMove` and multi-line `getAnalysis`. Single shared instance.
+- `src/composables/useMoveSelector.ts` — picks the computer's reply. Ships `maia-hybrid-alt`
+  (`PRODUCTION_TUNING`): Maia-3 proposes human candidates, the engine and
+  tablebase gate them on the outcome, the delayer and the Trickster choose, weighted by
+  Maia's probabilities. In lost positions with exact tablebase distances, the longest
+  defense joins Maia's candidates when they all resolve sooner. `SELECTOR_ABLATIONS` holds every variant measured in the
+  Maia-3 ablation (see the engine-playout README). Until the model has loaded (or if it fails
+  to) the selection plays as `ENGINE_LED_TUNING`.
+- `src/composables/useMaia3Policy.ts` + `src/workers/maia3.worker.ts` — runs Maia-3 through
+  onnxruntime-web in a Web Worker, one thread. The ~44 MB model is too big for Cloudflare's
+  25 MiB per-file limit, so `vite.config.ts`'s `maiaModelPlugin` downloads the pinned model at
+  build time (`scripts/maiaModelAssets.ts`, revision + SHA-256 checked, cached in
+  `.maia-models/`) and splits it into 20 MiB parts under `public/models/<hash>/`, which the
+  worker fetches and joins. A build that cannot get the model fails rather than shipping
+  without it. The download only starts once Stockfish is ready. Both the parts and
+  onnxruntime's `.wasm` bypass the service worker (its stale-while-revalidate would
+  re-download them on every visit) and are served `immutable` (`public/_headers`), so the
+  HTTP cache keeps them available offline. Maia-3 is AGPL-3.0.
+- `src/composables/useSelectorAblations.ts` — the debugging aid behind Settings → Debugging:
+  in analysis, asks every `SELECTOR_ABLATIONS` variant which move it would play (at minimum
+  temperature) and draws each as its own arrow. The variants run one after another on a
+  per-pass engine wrapper that answers repeated searches from memory, so the whole set costs
+  little more than one selection. They run before the analysis search, since both need the
+  one engine. While they are shown they replace the engine and tablebase arrows, and
+  selections agreeing on a move share one wider arrow striped in their colours (SVG patterns
+  in `ChessBoard.vue`'s template; Chessground just gets a `url(#…)` brush colour). Other
+  analysis arrows that share a move, such as the hover arrow, are fanned out sideways by
+  `stackAnalysisArrows` instead of being drawn on top of each other.
 - `src/composables/useLichessTablebase.ts` — queries the Lichess online tablebase,
   ranks/sorts moves, and selects the opponent's move (deterministic fastest win,
   weighted-random defense). Exports `CATEGORY_RANK` / `CATEGORY_FLIP`.
@@ -334,12 +361,21 @@ engine adapters in `src/measurements/shared/`.
   saturated CPU and its committed baseline/puzzle-set YAMLs must not be casually
   regenerated → **read [`src/measurements/engine-playout/CLAUDE.md`](src/measurements/engine-playout/CLAUDE.md)
   before working in there.**
+- **`human-benchmark/`** — scores each selector in `SELECTOR_ABLATIONS` against human
+  judgments: `human-benchmark.txt` lists positions with the replies a person accepts, and a
+  selector's accuracy is the probability its sampling distribution (at the rated-attempt
+  temperature) gives those replies, averaged over repeated runs. ~15 minutes.
+  Run: `vp run measure-human-benchmark` → see
+  [`src/measurements/human-benchmark/README.md`](src/measurements/human-benchmark/README.md).
 
 It is Node-side tooling that imports app modules, so it has its own TypeScript project
 (`tsconfig.measurements.json`, referenced from `tsconfig.json`) — `tsconfig.app.json`
 excludes it, since app code must not see Node's globals. Nothing in `src/` imports it,
-so it never reaches the bundle. Four seams in the app exist for it and should stay:
-`useMoveSelector(engine?)` takes an injectable engine (Node has no Web Worker),
+so it never reaches the bundle. Five seams in the app exist for it and should stay:
+`useMoveSelector(engine?, tuning?, humanPolicy?)` takes an injectable engine (Node has no Web
+Worker) and an injectable `HumanMovePolicy` (`src/utils/humanMovePolicy.ts`, Maia-3: the app's
+runs in a Web Worker, the measurement's on onnxruntime-node), `src/utils/maia3Encoding.ts`
+holds Maia-3's input/output encoding as pure functions shared by every inference runtime,
 `src/utils/uciSearchCollector.ts` holds the UCI `info`-line parsing shared by the WASM
 worker and the native binary, `src/utils/autoResolve.ts` holds the auto-win/auto-draw
 verdicts as pure functions (`ChessBoard.vue` passes its own state in as context), and

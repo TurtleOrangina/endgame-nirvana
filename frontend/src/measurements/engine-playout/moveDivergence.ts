@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { useMoveSelector } from '@/composables/useMoveSelector'
 import { MIN_TEMPERATURE } from '@/utils/weightedSample'
@@ -6,7 +6,9 @@ import { countPieces } from '@/measurements/shared/puzzleCatalog'
 import { createWasmStockfishEngine } from '@/measurements/shared/wasmStockfishEngine'
 import { createTablebaseClient } from '@/measurements/shared/tablebaseClient'
 import { formatYaml, type YamlValue } from './yaml'
-import { SELECTOR_TUNINGS, type DefenderKind } from './enginePlayout'
+import { createOnnxMaia3Policy, maia3ModelPath } from '@/measurements/shared/onnxHumanPolicy'
+import { needsHumanPolicy, SELECTOR_TUNINGS, type DefenderKind } from './enginePlayout'
+import { readRunDetail } from './playoutRunStore'
 import { MAX_TABLEBASE_MEN, type PlayoutPuzzle } from './playoutPuzzleSelection'
 
 /**
@@ -88,12 +90,6 @@ function collectCandidatePositions(
   return candidates
 }
 
-// The run store's JSONL: a config header, then one finished puzzle per line (playoutRunStore)
-function readRunDetail(filePath: string): DetailMeasurement[] {
-  const [, ...rows] = readFileSync(filePath, 'utf8').split('\n')
-  return rows.flatMap((row) => (row.trim() === '' ? [] : [JSON.parse(row) as DetailMeasurement]))
-}
-
 export interface DivergenceResult {
   candidates: number
   divergent: number
@@ -103,7 +99,8 @@ export interface DivergenceResult {
 export async function findDivergentPositions(
   options: DivergenceOptions,
 ): Promise<DivergenceResult> {
-  const measurements = readRunDetail(path.join(options.frontendRoot, options.detailFile))
+  const measurements =
+    readRunDetail(path.join(options.frontendRoot, options.detailFile))?.measurements ?? []
   const candidates = collectCandidatePositions(measurements, options)
 
   const tablebase = createTablebaseClient(path.join(options.frontendRoot, '.tablebase-cache'))
@@ -111,8 +108,12 @@ export async function findDivergentPositions(
   const engine = createWasmStockfishEngine(options.frontendRoot)
   await engine.waitForReady()
 
-  const selectors = [options.baselineKind, options.variantKind].map((kind) =>
-    useMoveSelector(engine, SELECTOR_TUNINGS[kind]),
+  const kinds = [options.baselineKind, options.variantKind]
+  const humanPolicy = kinds.some(needsHumanPolicy)
+    ? await createOnnxMaia3Policy(maia3ModelPath(options.frontendRoot))
+    : null
+  const selectors = kinds.map((kind) =>
+    useMoveSelector(engine, SELECTOR_TUNINGS[kind], humanPolicy),
   )
 
   const divergent: PlayoutPuzzle[] = []
