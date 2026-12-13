@@ -407,6 +407,10 @@ html {
      even though nothing is visibly overflowing — clip it at the root instead of
      chasing every individual source. */
   overflow-x: hidden;
+  /* Browsers with classic (non-overlay) scrollbars, e.g. Chromium-based ones, would
+     otherwise narrow the page whenever content starts to overflow — like an expanded
+     tablebase move list — shifting the centered board sideways on every move. */
+  scrollbar-gutter: stable;
 }
 
 body {

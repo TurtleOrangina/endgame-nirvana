@@ -87,7 +87,7 @@
     {
       "fen": "8/8/8/8/8/Q3K3/6k1/7q_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2146
+      "difficulty": 2107
     },
     {
       "fen": "Q7/1K6/8/2k5/8/8/8/1q6_w_-_-_0_1",
@@ -215,7 +215,7 @@
     {
       "fen": "4k3/5r2/4K3/4B3/8/8/7R/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2335
+      "difficulty": 2284
     },
     {
       "fen": "8/8/4b3/4kr2/8/3RK3/8/8_w_-_-_0_1",
@@ -814,7 +814,7 @@
     {
       "fen": "8/8/1k1p4/3P1K2/8/8/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 1480,
+      "difficulty": 1452,
       "tags": [
         "Mined Squares"
       ]
@@ -1467,7 +1467,7 @@
     {
       "fen": "8/8/3k1p2/1p5K/1P4P1/1P6/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2002,
+      "difficulty": 1977,
       "tags": [
         "Outflanking"
       ]
@@ -1659,7 +1659,7 @@
     {
       "fen": "8/6pp/1pp1k3/8/PK6/8/2P3PP/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2050,
+      "difficulty": 2017,
       "tags": [
         "Outside Passed Pawn"
       ]
@@ -1955,7 +1955,7 @@
     {
       "fen": "8/8/6p1/1p2k3/p5P1/4K3/PP6/8_w_-_-_0_1",
       "expected_result": "draw",
-      "difficulty": 2090,
+      "difficulty": 2057,
       "tags": [
         "Pawn Race"
       ]
@@ -2051,7 +2051,7 @@
     {
       "fen": "8/p7/8/7P/2P3pk/4Kp2/P7/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2064,
+      "difficulty": 2033,
       "tags": [
         "Pawn Race"
       ]
@@ -2259,7 +2259,7 @@
     {
       "fen": "8/6p1/pp4p1/2pPkp2/P1P5/2P4P/1K4P1/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 1785,
+      "difficulty": 1818,
       "tags": [
         "Protected Passed Pawn"
       ]
@@ -2699,7 +2699,7 @@
     {
       "fen": "8/8/3p4/1P1kp3/8/3P4/5P2/7K_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2066,
+      "difficulty": 2098,
       "tags": [
         "Self-Protecting Pawns"
       ]
@@ -3563,7 +3563,7 @@
     {
       "fen": "8/4kp2/8/4pp1p/3P3P/5PP1/5K2/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2061,
+      "difficulty": 2031,
       "tags": [
         "Floating Square"
       ]
@@ -4378,7 +4378,7 @@
     {
       "fen": "8/5p2/4p3/4P1k1/K5P1/8/5N2/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2127
+      "difficulty": 2154
     },
     {
       "fen": "8/7K/3N4/8/8/p7/8/k7_w_-_-_0_1",
@@ -4388,7 +4388,7 @@
     {
       "fen": "8/7K/5n1P/8/8/k7/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2065
+      "difficulty": 2035
     },
     {
       "fen": "8/8/1n6/8/8/5k1p/7P/6K1_w_-_-_0_1",
@@ -5563,7 +5563,7 @@
     {
       "fen": "4K3/3PB3/1bk5/8/8/8/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2095
+      "difficulty": 2062
     },
     {
       "fen": "5k2/2K5/3P4/1b5B/8/8/8/8_w_-_-_0_1",
@@ -5945,7 +5945,7 @@
     {
       "fen": "8/4b3/4P3/4K1k1/8/6P1/4N3/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2091
+      "difficulty": 2122
     },
     {
       "fen": "8/4bP2/8/4N3/3K4/8/5k2/8_w_-_-_0_1",
@@ -6010,7 +6010,7 @@
     {
       "fen": "8/8/2N5/8/p3b3/2k5/8/2K5_w_-_-_0_1",
       "expected_result": "draw",
-      "difficulty": 1781
+      "difficulty": 1724
     },
     {
       "fen": "8/8/2p5/3k3K/1n3B1P/8/8/8_w_-_-_0_1",
@@ -6896,7 +6896,7 @@
     {
       "fen": "3R4/8/2K5/6p1/5k2/8/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2138,
+      "difficulty": 2100,
       "tags": [
         "Shouldering"
       ]
@@ -7158,12 +7158,12 @@
     {
       "fen": "7r/7P/7R/8/P2k1K2/2p5/5PP1/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 1900
+      "difficulty": 1971
     },
     {
       "fen": "8/5p2/2P5/p2K1kp1/8/7r/7p/7R_w_-_-_0_1",
       "expected_result": "draw",
-      "difficulty": 2350
+      "difficulty": 2218
     },
     {
       "fen": "r5k1/p4p2/Pp4p1/1Pp3Pp/2P4P/8/2KR4/8_w_-_-_0_1",
@@ -8003,7 +8003,7 @@
     {
       "fen": "8/8/8/8/1kp5/8/7r/2K3R1_w_-_-_0_1",
       "expected_result": "draw",
-      "difficulty": 1858
+      "difficulty": 1911
     },
     {
       "fen": "8/8/8/R7/4p3/5k2/1r6/4K3_w_-_-_0_1",
@@ -8338,7 +8338,7 @@
     {
       "fen": "r7/P6R/8/8/8/6k1/8/6K1_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 1790
+      "difficulty": 1819
     },
     {
       "fen": "R7/P7/5K2/8/5k2/8/8/r7_w_-_-_0_1",
@@ -8348,7 +8348,7 @@
     {
       "fen": "r7/P7/8/5k2/3K4/8/8/R7_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 1781
+      "difficulty": 1747
     },
     {
       "fen": "1r2k3/R3p3/8/3PPK2/8/8/8/8_w_-_-_0_1",
@@ -8849,6 +8849,11 @@
       "fen": "8/5p2/5Rp1/5r1p/1P6/3K1k2/5P2/8_w_-_-_2_51",
       "expected_result": "win",
       "difficulty": 1293
+    },
+    {
+      "fen": "8/4r2p/4p2R/R2rPp2/1P3K2/2Pp4/2kP2PP/8_w_-_-_0_1",
+      "expected_result": "win",
+      "difficulty": 2000
     }
   ],
   "/♖ vs ♞": [
@@ -8880,7 +8885,7 @@
     {
       "fen": "4r3/7P/7K/3Nk3/4P3/8/8/8_w_-_-_0_1",
       "expected_result": "win",
-      "difficulty": 2150
+      "difficulty": 2177
     },
     {
       "fen": "6K1/4N3/3Pp3/8/4rk2/8/8/8_w_-_-_0_1",

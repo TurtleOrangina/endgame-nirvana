@@ -345,6 +345,10 @@ A CLI wrapper around the bundled engine is available for ad-hoc position analysi
 (printf 'uci\nsetoption name MultiPV value 5\nposition fen 8/3k4/7p/2KP3P/8/8/8/8 b - - 3 2\ngo movetime 400\n'; sleep 1) | node scripts/stockfish-cli.mjs | tail -n 6
 ```
 
+Do not pipe in `setoption name Threads`: the CLI already sets the thread count on startup
+(`defaultWasmEngineThreads()`), and the WASM build deadlocks — no output, no CPU — when a
+second Threads change arrives while the first is still rebuilding the thread pool.
+
 ## Measuring the move selector
 
 `src/measurements/` holds the measurement of `useMoveSelector`, so the opponent can be
